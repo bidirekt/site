@@ -103,7 +103,7 @@ The provider has no deployment in the target environment, whatever it published.
 
 ### `<participant> calls <operation> <field>, but <graph> can't be built in <environment>`
 
-The subgraphs of the graph deployed in the environment do not compose. The lines under the break list every composition error, one per line, such as `petstore_api 1.4.0 and petstore_reviews 2.0.0 both resolve Pet.name without @shareable` ([Composition](graphs.md#composition)), and the last one links the graph page. One break per field the participant calls:
+The subgraphs of the graph deployed in the environment do not compose. The lines under the break list the composition errors, one per line, such as `petstore_api 1.4.0 and petstore_reviews 2.0.0 both resolve Pet.name without @shareable` ([Composition](graphs.md#composition)): at most 5, then `and N more`. The last line links the graph page. One break per field the participant calls:
 
 ```error title="can-i-deploy output"
     - petstore_web calls query pet, but petstore_graph can't be built in production
@@ -124,7 +124,7 @@ The participant no longer declares the field, and a consumer deployed in the env
 
 ### `<participant> (via <graph>) makes <graph> fail to compose in <environment>, and <counterpart> calls <operation> <field>`
 
-The subgraph under check makes the graph fail to compose in the environment, where it composes with the subgraph's deployed version, or without it. A consumer deployed there calls the graph. The lines under the break list every composition error and link the graph page, as above.
+The subgraph under check makes the graph fail to compose in the environment, where it composes with the subgraph's deployed version, or without it. A consumer deployed there calls the graph. The lines under the break list the composition errors and link the graph page, as above.
 
 - Fix of `<participant>`: `make <graph> compose`
 
