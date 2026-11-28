@@ -46,7 +46,7 @@ Pet:
 
 ## Names
 
-A property name, a schema name or the key of a [union member](enums-and-unions.md#unions) must not be empty, must not contain `.`, `[`, `]`, `{`, `}`, `;`, `(` or `)`, and must not contain control characters. The eight characters are reserved for the paths the broker compares and shows ([Reading a property block](../ship/can-i-deploy.md#reading-a-property-block)). Any other name is valid, such as `content-type`, `@type`, `$ref` or `first name`. A name with a reserved character is rejected at publish:
+A property name, a schema name or the key of a [union member](enums-and-unions.md#unions) must not be empty, must not contain `.`, `[`, `]`, `{`, `}`, `;`, `(` or `)`, and must not contain control characters. The eight characters are reserved for the paths the broker compares and shows ([Reading a property block](../ship/can-i-deploy.md#reading-a-property-block)). Any other name is valid, such as `content-type`, `@type`, `$ref` or `first name`, except `__typename`, which is reserved to GraphQL: it is an `enum` of type names ([Reading the type name](../graphql/resources.md#reading-the-type-name)), rejected with another type and in a schema that a REST resource reaches. A name with a reserved character is rejected at publish:
 
 ```error title="publish error"
 contract validation failed

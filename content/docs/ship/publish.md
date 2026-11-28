@@ -12,7 +12,7 @@ petstore_api contract publish successful
 
 - `file or folder...`: one or more contract files, YAML (`.yaml` or `.yml`) or GraphQL schemas (`.graphql`, `.graphqls` or `.gql`), or folders that hold them. All of them publish together as one contract ([Several files](../contracts/the-contract-file.md#several-files)); the shell expands globs.
 - `--participant`: the participant the contract belongs to. It must exist, or the publish fails with `participant "petstore_api" not found → create it with: bidirekt create-participant petstore_api`, before the broker checks any file.
-- `--version`: any label, usually a commit hash or a release tag. Publish from a commit that holds the contract files: a version never changes, so files that are not committed yet should not take the hash of the commit before them. Commit first, then publish.
+- `--version`: any label, usually a commit hash or a release tag. Publish from a commit that holds the contract files: a version never changes, so files that are not committed yet should not take the hash of the commit before them. Commit first, then publish. A version with whitespace or a control character anywhere is refused with `cannot post contract to broker: version "1.0 beta" has whitespace or a control character`; build metadata, as in `1.0.0+build.5`, is accepted ([Version](../concepts/how-the-broker-works.md#version)).
 
 ## Folders
 
