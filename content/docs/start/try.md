@@ -21,7 +21,7 @@ The broker runs with Docker. Without it, the CLI and the skill are still install
 
 ## The seven steps
 
-It ends with `Bidirekt is set up. Next:` and the steps below, the same for every project. `<service>` is the participant's name, `<version>` the version you build, and `<files>` the contract files.
+It ends with `Bidirekt is set up. Next:` and the steps below, the same for every project. `<service>` is the participant's name, `<version>` the version you build, and `contracts/` the folder that holds the contract files ([The contracts folder](../ship/publish.md#the-contracts-folder)).
 
 1. **Start the broker and create the admin**, on `localhost:8080`, as in [Run the broker](run-the-broker.md#local):
 
@@ -54,7 +54,7 @@ It ends with `Bidirekt is set up. Next:` and the steps below, the same for every
 5. **Publish the contract**, as in [publish](../ship/publish.md):
 
    ```
-   $ bidirekt publish <files> --participant <service> --version <version>
+   $ bidirekt publish contracts/ --participant <service> --version <version>
    ```
 
 6. **Check before you deploy**, as in [can-i-deploy](../ship/can-i-deploy.md):

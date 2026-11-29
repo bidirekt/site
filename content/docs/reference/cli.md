@@ -26,9 +26,9 @@ Available Commands:
   list-participants  List the participants on the broker
   login              Sign in to a broker with an API key and save both in a profile
   logout             Remove the API key from a profile in the config file
-  publish            Publish one or more contract files or folders to the broker
+  publish            Publish contract files to the broker, from the contracts/ folder when none is given
   record-deployment  Record a deployment of a participant version to an environment
-  validate           Validate contract files or folders, and compare them with an environment, without publishing them
+  validate           Validate contract files, and compare them with an environment, without publishing them
   version            Print the bidirekt version
 
 Flags:
@@ -143,8 +143,8 @@ Success lines go to stdout and failures to stderr, except the `can-i-deploy` and
 - [`login`](#login) — sign in to a broker with an API key and save both in a profile.
 - [`create-participant`](#create-participant) — create a new participant on the broker.
 - [`create-environment`](#create-environment) — create a new environment on the broker.
-- [`validate`](../ship/validate.md) — validate contract files or folders, and compare them with an environment, without publishing them.
-- [`publish`](../ship/publish.md) — publish one or more contract files or folders to the broker.
+- [`validate`](../ship/validate.md) — validate contract files, from the `contracts/` folder when none is given, and compare them with an environment, without publishing them. Its report says `local contract` in place of a version, and `petstore_api (local candidate)` for the subgraph under check in a graph.
+- [`publish`](../ship/publish.md) — publish contract files to the broker, from the `contracts/` folder when none is given.
 - [`can-i-deploy`](../ship/can-i-deploy.md) — check whether a participant version can be deployed to an environment.
 - [`record-deployment`](../ship/record-deployment.md) — record a deployment of a participant version to an environment.
 - [`list-participants`](#list-participants) — list the participants on the broker.
