@@ -106,6 +106,7 @@ What composes:
 - Arguments and input fields intersect, and non-null wins.
 - An enum used only as output joins, one used only as input intersects, and one used as both must be the same in every subgraph.
 - An `@inaccessible` element leaves the graph, and stays when the subgraph is called directly.
+- A field, an optional argument or an optional input field whose type is `@inaccessible` leaves the graph with it. An object, input or enum left with no field or value, or a union or interface left with no member, leaves the graph too, with every field, optional argument and optional input field of its type, and with its place in the unions and interfaces it belongs to. This repeats until nothing else is left empty: `type Audit { entries: Int @inaccessible }` takes `Pet.audit: Audit` out of the graph. A consumer that reads a field that left breaks on that field, and one that doesn't read it passes. A root field that leaves is one the graph doesn't provide.
 - A field that a subgraph marks `@external` is resolved by the other subgraphs. When no subgraph resolves it, it is not in the graph, and a consumer that reads it breaks on that field.
 - A field with `@override(from: "<subgraph>")` is resolved only by the subgraph that overrides it, and has its type there. The `from` names a subgraph by its participant name: `@override(from: "petstore_api")`.
 - A field with `@override(from: "petstore_api", label: "percent(50)")`, a progressive override, is resolved by both subgraphs while the migration runs. So its type is the join of both sides: `String` in one and `String!` in the other compose as `String`, and `String` in one and `Int` in the other do not compose. Every query that reaches the field must reach each subgraph that serves it, otherwise the graph is refused: `query pet.name can't be resolved: no resolvable @key leads from petstore_api 1.4.0 to petstore_reviews 2.0.0 on Pet`.
@@ -122,9 +123,9 @@ The errors name the subgraphs, their versions and the element, one text per rule
 | a required argument or input field that another subgraph does not declare | `petstore_api 1.4.0 requires Query.pets(limit:), which petstore_reviews 2.0.0 doesn't declare` |
 | an argument that one subgraph fills from a context and another requires | `petstore_greetings 2.0.0 requires Pet.greeting(name:), which petstore_api 1.4.0 fills from a context with @fromContext` |
 | a required argument or input field that is `@inaccessible` | `petstore_api 1.4.0 requires Query.pet(debug:), which is @inaccessible` |
+| a required argument or input field whose type is `@inaccessible` | `petstore_api 1.4.0 requires Query.pets(filter:), whose type PetFilter is @inaccessible` |
+| a required argument or input field whose type has nothing left in the graph | `petstore_api 1.4.0 requires Query.pets(filter:), whose type PetFilter has nothing left in the graph` |
 | an enum used as input and output that differs | `petstore_api 1.4.0 and petstore_reviews 2.0.0 declare different values for Status, used as input and output` |
-| a visible element whose type is `@inaccessible` | `petstore_api 1.4.0 declares Pet.audit as Audit, which is @inaccessible` |
-| an object, input or enum with nothing left in the graph | `Size has no value left in the graph of petstore_api 1.4.0 and petstore_reviews 2.0.0` |
 | a root with another name beside a type with the default name | `petstore_api 1.4.0 has a type named Query, but its query root is RootQuery` |
 | a query that can't be resolved | `query pet.reviews can't be resolved: no resolvable @key leads from petstore_api 1.4.0 to petstore_reviews 2.0.0 on Pet` |
 | a `@requires` whose fields can't be reached | `query pet.shippingCost can't be resolved: no resolvable @key leads from petstore_shipping 2.0.0 to what its @requires(fields: "dimensions { weight }") selects on Pet` |
