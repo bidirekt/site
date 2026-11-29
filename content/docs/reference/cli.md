@@ -112,6 +112,14 @@ A key without the permission the command needs, such as a `read` key running `pu
 the API key can't do this — check its permission at https://broker.example.com/profile
 ```
 
+A `--version` with whitespace or a control character anywhere, such as `1.0 beta`, is refused by `publish`, `can-i-deploy` and `record-deployment`, each after its own prefix:
+
+```error title="CLI error"
+cannot post contract to broker: version "1.0 beta" has whitespace or a control character
+```
+
+`can-i-deploy` prints it after `cannot query can-i-deploy from broker:`, and `record-deployment` after `cannot post deployment to broker:`. A version with build metadata, such as `1.0.0+build.5`, is accepted ([Version](../concepts/how-the-broker-works.md#version)).
+
 A broker that no longer works with this version of the CLI answers before doing anything, with the versions in its message. Install the version it names, or a newer one:
 
 ```error title="CLI error"

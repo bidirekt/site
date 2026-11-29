@@ -137,7 +137,7 @@ schemas:
 - The name under `consumes` is the provider's participant name, or the name of a graph ([Graphs](graphs.md#consuming-a-graph)).
 - `subscription` under `graphql`, and `graph` under `consumes.<provider>.graphql`, are unknown keys.
 - A root field that starts with `__`, such as `__schema` or `__type`, is introspection, served by the GraphQL library and not by the provider's contract. It publishes and is never stored, compared or broken.
-- `__typename`, read on an object, an interface or a union, is always provided.
+- `__typename` is read as an `enum` of the type names the consumer reads ([Reading the type name](#reading-the-type-name)).
 
 ## Fields with arguments
 
@@ -199,6 +199,52 @@ Node:
 
 A field that leaves the interface breaks a consumer that reads it on the interface, and a type that stops implementing it breaks a consumer that reads it as a member. A union with `properties` exists only in GraphQL: in a schema that a REST resource reaches, it is rejected at publish.
 
+## Reading the type name
+
+A consumer that reads `__typename` declares it as an `enum` of the type names it reads, written in place:
+
+```yaml
+schemas:
+  Pet:
+    type: object
+    properties:
+      __typename:
+        type: enum
+        members: [Pet]
+      name:
+        type: string
+```
+
+or as a `ref` to an `enum` schema, which compares the same:
+
+```yaml
+schemas:
+  Pet:
+    type: object
+    properties:
+      __typename:
+        ref: PetTypename
+      name:
+        type: string
+  PetTypename:
+    type: enum
+    members: [Pet]
+```
+
+The provider's schema has no `__typename` to write: at each check, the broker takes it from the provider's type. An object gives its own name, and a union or an interface gives the names of its members or of the types that implement it, without the `@inaccessible` ones when the provider is a graph. The names then compare as the values of any enum ([Enums and unions](../schemas/enums-and-unions.md#how-they-compare)). With `petstore_api 1.4.0` deployed after renaming `Pet` to `Animal`, with the same fields, `petstore_web` breaks:
+
+```error title="can-i-deploy output"
+petstore_api (1.4.0, deployed):
+  Pet.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
+    → petstore_web: stop reading "Pet"
+    → petstore_api: provide "Pet" there
+      · query pet returns at "$.__typename" (petstore_api: Animal.__typename)
+```
+
+An object that reads only `__typename` reads a union too: `search { __typename }`, with `__typename: {type: enum, members: [Person, Pet]}`, breaks when `SearchResult` no longer has `Pet`. A consumer that does not declare `__typename` is not affected by a rename that keeps the fields.
+
+`__typename` with another type than `enum`, such as `type: string`, written in place or reached through a `ref`, is rejected at publish with the code `schema.typename_not_enum`, and `__typename` in a schema that a REST resource reaches with `schema.typename_not_allowed`.
+
 ## How types compare
 
 The rules of [Which side decides](../contracts/the-contract-file.md#which-side-decides) hold, with the rules of GraphQL on top:
@@ -210,7 +256,7 @@ The rules of [Which side decides](../contracts/the-contract-file.md#which-side-d
 - **Enums and unions** compare as in [How they compare](../schemas/enums-and-unions.md#how-they-compare): every value and member the consumer declares must be declared by the provider.
 - **Input coercion.** In an argument or an input field, an `integer` or a `number` sent to a `Float` passes, and so does an `integer` sent to an `ID`. A single value sent to a list passes too: a `string` sent to `[String!]`. An `integer` sent to a `String` still breaks.
 - **Named input types.** An argument or an input field is typed by name in the schema, and two named types are two types even when they accept the same values. So a provider whose new version changes the named type of an argument or an input field that a deployed consumer sends, such as `ID` to `String`, or a renamed input or enum, breaks that consumer, even with the same shape. The consumer does not write these names: they come from the provider's deployed version, compared with the new one, so the break appears only in the provider's check, and once the provider deploys the change, the consumer's own check no longer sees it. When the change also breaks the shape, as `ID` to `Int`, only the break of the shape is reported.
-- **Output type names** are not compared: renaming an output type that keeps its shape breaks no consumer.
+- **Output type names** are compared only where the consumer reads them: in `__typename` ([Reading the type name](#reading-the-type-name)) and as the members of a union. Renaming an output type that keeps its shape breaks no other consumer.
 
 A provider that changes an output field from `Float` to `Int` breaks a consumer that reads it as `float`, but not one that reads it as `number`.
 

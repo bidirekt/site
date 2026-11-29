@@ -1,6 +1,6 @@
 ---
 title: Graphs
-description: How subgraphs declare a federated graph, how the broker composes it in each environment, how a consumer of the graph and a subgraph are checked, what composition checks and does not check, the graph page, and the known gaps.
+description: How subgraphs declare a federated graph, how the broker composes it in each environment, how a consumer of the graph and a subgraph are checked, what composition checks, the graph page, and the known gaps.
 ---
 
 A federated graph is the API that a router serves by composing several subgraphs, each a participant that publishes its own GraphQL schema. In Bidirekt the graph is only a name, declared by its subgraphs; nobody creates it and it is not a participant. A consumer calls the graph by that name, and the broker checks it against the graph composed from the subgraphs deployed in the environment.
@@ -29,7 +29,7 @@ $ bidirekt publish graph.yaml schema.graphqls --participant petstore_reviews --v
 petstore_reviews contract publish successful
 ```
 
-- Any `v2.x` of the federation spec is read. Another version is refused with its position: `schema.graphqls:1:15: federation v3.0 is not supported; supported: v2.x`.
+- Any `v2.x` of the federation spec is read, with the definitions of the newest one. Another version is refused with its position: `schema.graphqls:1:15: federation v3.0 is not supported; supported: v2.x`.
 - A Federation 1 schema, without `@link`, publishes in a contract that declares `graph`, with `@key`, `@external`, `@requires`, `@provides`, `@extends` and `@tag` by their own names.
 - A subgraph may extend a type that only another subgraph defines.
 - A subgraph is still a GraphQL provider of its own: a consumer may call it directly by its participant name.
@@ -95,58 +95,41 @@ A subgraph that leaves the graph, with a version without `graph`, is checked aga
 
 ## Composition
 
-The broker composes the graph with the rules of Apollo Federation 2. Only `@key`, `@shareable`, `@inaccessible`, `@external`, `@override`, `@provides` and `@interfaceObject` count; every other directive is accepted and ignored, except `@fromContext`: an argument marked with it is left out of the contract, since the router fills it and a client never sends it. The definitions that a subgraph library prints next to the `@link`, such as `_service`, `_entities`, `_Any`, `_Entity`, `_Service`, `FieldSet` and `link__*`, are not part of the contract nor of the graph.
+Bidirekt checks that the subgraphs deployed in the environment, composed, serve what each consumer of the graph declares. The graph may be partial: when only some subgraphs of a graph are deployed in an environment, a consumer that reads a field of a missing subgraph breaks on that field, and deploying the missing subgraphs fixes it. How a subgraph is written, such as its directives `@shareable` and `@external` or its default values, is checked by Apollo's rover in the provider's pipeline ([rover supergraph](https://www.apollographql.com/docs/rover/commands/supergraphs)).
+
+The broker refuses to compose only when an element has no single shape across the subgraphs, or a field can't be reached. Only `@key`, `@inaccessible`, `@external`, `@override`, `@provides`, `@requires`, `@interfaceObject`, `@context`, `@fromContext` and `@extends` count; every other directive is accepted and ignored. An argument marked `@fromContext` is left out of the contract, since the router fills it and a client never sends it. When another subgraph declares that argument optional, it leaves the graph; when another subgraph requires it, the graph is refused. The definitions that a subgraph library prints next to the `@link`, such as `_service`, `_entities`, `_Any`, `_Entity`, `_Service`, `FieldSet` and `link__*`, are not part of the contract nor of the graph.
 
 What composes:
 
-- A field resolved by more than one subgraph needs `@shareable` in each, except the fields of a `@key`, the fields of an interface, and every field of a Federation 1 subgraph.
-- Output fields join, and are nullable when any subgraph has them nullable. Two compatible output types join as the wider one: `Holder.item: Node` in one subgraph and `Thing`, which implements `Node`, in the other compose as `Node`. A shared field can also return a union or an interface in one subgraph and one of its members in another: `search: SearchResult`, with `union SearchResult = Pet | Review`, and `search: Pet`. When two or more subgraphs return the union or the interface itself, they must return at least one member in common.
+- A field resolved by more than one subgraph has its types joined, with or without `@shareable`.
+- Output fields join, and are nullable when any subgraph has them nullable. Two compatible output types join as the wider one: `Holder.item: Node` in one subgraph and `Thing`, which implements `Node`, in the other compose as `Node`. A shared field can also return a union or an interface in one subgraph and one of its members in another: `search: SearchResult`, with `union SearchResult = Pet | Review`, and `search: Pet`.
 - Arguments and input fields intersect, and non-null wins.
 - An enum used only as output joins, one used only as input intersects, and one used as both must be the same in every subgraph.
 - An `@inaccessible` element leaves the graph, and stays when the subgraph is called directly.
-- A field with `@override(from: "<subgraph>")` is resolved only by the subgraph that overrides it, without `@shareable`. The `label` of a progressive override counts as a full override. The `from` names a subgraph by its participant name: `@override(from: "petstore_api")`.
+- A field that a subgraph marks `@external` is resolved by the other subgraphs. When no subgraph resolves it, it is not in the graph, and a consumer that reads it breaks on that field.
+- A field with `@override(from: "<subgraph>")` is resolved only by the subgraph that overrides it, and has its type there. The `from` names a subgraph by its participant name: `@override(from: "petstore_api")`.
+- A field with `@override(from: "petstore_api", label: "percent(50)")`, a progressive override, is resolved by both subgraphs while the migration runs. So its type is the join of both sides: `String` in one and `String!` in the other compose as `String`, and `String` in one and `Int` in the other do not compose. Every query that reaches the field must reach each subgraph that serves it, otherwise the graph is refused: `query pet.name can't be resolved: no resolvable @key leads from petstore_api 1.4.0 to petstore_reviews 2.0.0 on Pet`.
 - An `@interfaceObject` composes as the interface, and every type that implements it gets its fields.
 - The graph has only the roots that some subgraph declares.
-- Every query the graph allows must be resolvable from its root fields, through the jumps that the `@key`s allow and the fields that a `@provides` on the path selects.
+- Every query the graph allows must be resolvable from its root fields, through the jumps that the `@key`s allow and the fields that a `@provides` on the path selects. A field with `@requires(fields: "…")` is resolvable only where what it selects can be reached from the subgraph that resolves the field. An argument with `@fromContext` is resolvable only where a type above its field in the query sets the context with `@context`.
 
 The errors name the subgraphs, their versions and the element, one text per rule:
 
 | Rule | Error |
 |---|---|
-| a field in two subgraphs without `@shareable` | `petstore_api 1.4.0 and petstore_orders 1.0.0 both resolve Money.amount without @shareable` |
 | output types that do not join | `petstore_api 1.4.0 resolves Pet.age as Int, but petstore_reviews 2.0.0 as String` |
+| argument or input field types that do not intersect | `petstore_api 1.4.0 and petstore_search 2.0.0 disagree on Query.pets(limit:): Int in petstore_api, String in petstore_search` |
 | a required argument or input field that another subgraph does not declare | `petstore_api 1.4.0 requires Query.pets(limit:), which petstore_reviews 2.0.0 doesn't declare` |
-| an enum used as input and output that differs | `petstore_api 1.4.0 and petstore_reviews 2.0.0 declare different values for Status, used as input and output` |
-| a query that can't be resolved | `query pet.reviews can't be resolved: no resolvable @key leads from petstore_api 1.4.0 to petstore_reviews 2.0.0 on Pet` |
-| an `@override` from the subgraph itself | `petstore_reviews 2.0.0 overrides Pet.rating from itself` |
-| an `@override` of a field whose origin overrides it too | `petstore_reviews 2.0.0 overrides Pet.rating from petstore_api, which overrides it too` |
-| a root with another name beside a type with the default name | `petstore_api 1.4.0 has a type named Query, but its query root is RootQuery (ROOT_QUERY_USED)` |
+| an argument that one subgraph fills from a context and another requires | `petstore_greetings 2.0.0 requires Pet.greeting(name:), which petstore_api 1.4.0 fills from a context with @fromContext` |
 | a required argument or input field that is `@inaccessible` | `petstore_api 1.4.0 requires Query.pet(debug:), which is @inaccessible` |
+| an enum used as input and output that differs | `petstore_api 1.4.0 and petstore_reviews 2.0.0 declare different values for Status, used as input and output` |
 | a visible element whose type is `@inaccessible` | `petstore_api 1.4.0 declares Pet.audit as Audit, which is @inaccessible` |
 | an object, input or enum with nothing left in the graph | `Size has no value left in the graph of petstore_api 1.4.0 and petstore_reviews 2.0.0` |
-| a field that exists only as `@external` | `petstore_reviews 2.0.0 marks Pet.weight @external, but no subgraph resolves it` |
-| a shared field whose union or interface has no member in common across subgraphs (`SHAREABLE_HAS_MISMATCHED_RUNTIME_TYPES`) | `query search can't be resolved: petstore_api 1.4.0 and petstore_reviews 2.0.0 share no type of SearchResult: Pet in petstore_api 1.4.0, Review in petstore_reviews 2.0.0` |
+| a root with another name beside a type with the default name | `petstore_api 1.4.0 has a type named Query, but its query root is RootQuery` |
+| a query that can't be resolved | `query pet.reviews can't be resolved: no resolvable @key leads from petstore_api 1.4.0 to petstore_reviews 2.0.0 on Pet` |
+| a `@requires` whose fields can't be reached | `query pet.shippingCost can't be resolved: no resolvable @key leads from petstore_shipping 2.0.0 to what its @requires(fields: "dimensions { weight }") selects on Pet` |
+| a `@fromContext` whose context no type above it sets | `query pet.greeting can't be resolved: petstore_api 1.4.0 fills an argument of Pet.greeting from the context owner, which no type above it in the query sets` |
 | any other conflict, such as a type of another kind | `petstore_api 1.4.0 and petstore_reviews 2.0.0 disagree on Pet: object in petstore_api, interface in petstore_reviews` |
-
-An `@override(from:)` that names no subgraph of the graph is ignored, as Apollo ignores it. When another subgraph also resolves the field without `@shareable`, the error says so:
-
-```
-petstore_api 1.4.0 and petstore_reviews 2.0.0 both resolve Pet.rating without @shareable: the @override(from: "petstore_legacy") of petstore_reviews 2.0.0 names no member of petstore_graph, whose members are petstore_api and petstore_reviews
-```
-
-### What composition does not check
-
-These Apollo rules are not checked, so a graph that breaks only one of them composes in Bidirekt:
-
-- the fields that `@requires` and `@provides` select (`REQUIRES_FIELDS_MISSING_EXTERNAL`, `REQUIRES_INVALID_FIELDS`, `PROVIDES_FIELDS_MISSING_EXTERNAL`, `PROVIDES_INVALID_FIELDS`), the `@requires` on the path of a query, and the `@shareable` that Apollo asks of the subgraph that owns a field a `@provides` selects;
-- the rules of `@external`: `EXTERNAL_TYPE_MISMATCH`, `EXTERNAL_UNUSED`, `EXTERNAL_ARGUMENT_MISSING`;
-- the rules of `@inaccessible`: `IMPLEMENTED_BY_INACCESSIBLE`, `QUERY_ROOT_TYPE_INACCESSIBLE`, `DEFAULT_VALUE_USES_INACCESSIBLE`, `DISALLOWED_INACCESSIBLE`;
-- default values that differ between subgraphs: `FIELD_ARGUMENT_DEFAULT_MISMATCH`, `INPUT_FIELD_DEFAULT_MISMATCH`;
-- the keys of interfaces: `INTERFACE_FIELD_NO_IMPLEM`, `INTERFACE_KEY_MISSING_IMPLEMENTATION_TYPE`, `INTERFACE_KEY_NOT_ON_IMPLEMENTATION`, `KEY_UNSUPPORTED_ON_INTERFACE`, `INTERFACE_OBJECT_USAGE_ERROR`;
-- a `@key` on a list, an interface or a union (`KEY_FIELDS_SELECT_INVALID_TYPE`): publish checks only that its fields exist and form a valid field set;
-- a graph without any query (`NO_QUERIES`), which composes empty;
-- the federation linked twice (`INVALID_LINK_DIRECTIVE_USAGE`);
-- an implementation that declares a field its `@interfaceObject` already brings (`INVALID_FIELD_SHARING`).
 
 ## The graph page
 
@@ -156,4 +139,3 @@ These Apollo rules are not checked, so a graph that breaks only one of them comp
 
 - The graph page composes only the deployed subgraphs. The `deployed graph: /graphs/<graph>` of a subgraph's check opens a page that can say the graph composes, while the error comes from the version under check, which only the check composes.
 - A subgraph's name in the graph is its participant name. An `@override(from:)` that uses another name, such as the subgraph name of an Apollo router configuration, names no subgraph and is ignored.
-- Composition follows Apollo Federation 2 only in part: the rules above that it does not check let a graph compose that Apollo would refuse.

@@ -103,12 +103,12 @@ The provider has no deployment in the target environment, whatever it published.
 
 ### `<participant> calls <operation> <field>, but <graph> can't be built in <environment>`
 
-The subgraphs of the graph deployed in the environment do not compose. The lines under the break list the composition errors, one per line, such as `petstore_api 1.4.0 and petstore_reviews 2.0.0 both resolve Pet.name without @shareable` ([Composition](graphs.md#composition)): at most 5, then `and N more`. The last line links the graph page. One break per field the participant calls:
+The subgraphs of the graph deployed in the environment do not compose. The lines under the break list the composition errors, one per line, such as `petstore_api 1.4.0 resolves Pet.age as Int, but petstore_reviews 2.0.0 as String` ([Composition](graphs.md#composition)): at most 5, then `and N more`. The last line links the graph page. One break per field the participant calls:
 
 ```error title="can-i-deploy output"
     - petstore_web calls query pet, but petstore_graph can't be built in production
-      petstore_api 1.4.0 and petstore_orders 1.0.0 both resolve Money.amount without @shareable
-      petstore_api 1.4.0 and petstore_orders 1.0.0 both resolve Money.currency without @shareable
+      petstore_api 1.4.0 resolves Money.amount as String, but petstore_orders 1.0.0 as Int
+      petstore_api 1.4.0 resolves Money.currency as String, but petstore_orders 1.0.0 as Int
       → petstore_graph subgraphs: make it compose
       deployed graph: /graphs/petstore_graph
 ```
@@ -168,7 +168,7 @@ The property breaks of GraphQL follow [Property breaks](../ship/property-breaks.
 
 #### `<participant> reads "<member>", but <counterpart> doesn't provide it`
 
-`<member>` is an enum value, or a union member named by its type.
+`<member>` is an enum value, a union member named by its type, or a type name read in `__typename`, as when the provider renames `Pet` to `Animal`: `Pet.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it` ([Reading the type name](resources.md#reading-the-type-name)).
 
 - Fix of `<participant>`: `stop reading "<member>"`
 - Fix of `<counterpart>`: `provide "<member>"`

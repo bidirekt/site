@@ -83,7 +83,7 @@ Any other key in a member, such as `type`, is an unknown key, and a `ref` to a n
 
 Two rules decide ([Which side decides](../contracts/the-contract-file.md#which-side-decides)):
 
-- **The side that reads a body decides if what it receives fits.** A `string` reader accepts an `enum`, and an `enum` reader of a `string` is a type mismatch. An enum against any other type is a type mismatch too, and in REST so is a union against anything but a union. In GraphQL, an `object` reader also accepts a union that declares `properties`, the fields of an interface ([Unions and interfaces](../graphql/resources.md#unions-and-interfaces)), and any union when it reads only `__typename`. A report prints their types as `enum` and `union`, without their values or members.
+- **The side that reads a body decides if what it receives fits.** A `string` reader accepts an `enum`, and an `enum` reader of a `string` is a type mismatch. An enum against any other type is a type mismatch too, and in REST so is a union against anything but a union. In GraphQL, an `object` reader also accepts a union that declares `properties`, the fields of an interface ([Unions and interfaces](../graphql/resources.md#unions-and-interfaces)), and a union when it reads only `__typename`, whose names must then be members of the union ([Reading the type name](../graphql/resources.md#reading-the-type-name)). A report prints their types as `enum` and `union`, without their values or members.
 - **The provider owns how a property is provided.** Every value and member that the consumer declares must be declared by the provider, whichever side produces the body. A value or a member that only the provider declares never breaks.
 
 When the consumer produces the body (in REST, a request):
