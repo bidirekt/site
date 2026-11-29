@@ -1,18 +1,25 @@
-import type { MouseEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { ComponentType, MouseEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useRouter } from '@tanstack/react-router'
 import { docsMarkdownHref } from '#/docsPaths'
 import type { DocsPageContent } from '#/docs'
-import { COPY_CODE_ATTRIBUTE, COPY_LABEL } from '#/markdown'
+import { COPY_CODE_ATTRIBUTE, COPY_LABEL, DIAGRAM_ATTRIBUTE } from '#/markdown'
 import type { TocEntry } from '#/markdown'
 import { DocsTocInline } from '#/Contextual/DocsToc'
 import { PrevNext } from '../PrevNext'
 import { EditFooter } from '../EditFooter'
 import { NotWrittenYet } from '../NotWrittenYet'
+import { DeploySequence } from '../DeploySequence'
 
 type ArticleProps = {
   page: DocsPageContent
   html: string
   toc: Array<TocEntry>
+}
+
+const DIAGRAMS: Record<string, ComponentType | undefined> = {
+  'deploy-sequence': DeploySequence,
 }
 
 const COPIED_LABEL = 'Copied'
@@ -25,6 +32,16 @@ const copyFeedbackTimers = new WeakMap<
 
 export function Article({ page, html, toc }: ArticleProps) {
   const router = useRouter()
+  const article = useRef<HTMLElement>(null)
+  const [slots, setSlots] = useState<Array<HTMLElement>>([])
+
+  useEffect(() => {
+    const element = article.current
+    if (element === null) return
+    setSlots([
+      ...element.querySelectorAll<HTMLElement>(`[${DIAGRAM_ATTRIBUTE}]`),
+    ])
+  }, [html])
 
   function onArticleClick(event: MouseEvent<HTMLElement>) {
     if (!(event.target instanceof Element)) return
@@ -64,11 +81,15 @@ export function Article({ page, html, toc }: ArticleProps) {
         {page.isPlaceholder && <NotWrittenYet page={page} />}
         {!page.isPlaceholder && (
           <article
+            ref={article}
             data-pagefind-body
             onClick={onArticleClick}
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )}
+        {slots.map((slot, index) => (
+          <DiagramPortal key={index} slot={slot} />
+        ))}
         <PrevNext prev={page.prev} next={page.next} />
         <EditFooter
           editUrl={page.editUrl}
@@ -77,6 +98,12 @@ export function Article({ page, html, toc }: ArticleProps) {
       </div>
     </main>
   )
+}
+
+function DiagramPortal({ slot }: { slot: HTMLElement }) {
+  const Diagram = DIAGRAMS[slot.getAttribute(DIAGRAM_ATTRIBUTE) ?? '']
+  if (Diagram === undefined) return null
+  return createPortal(<Diagram />, slot)
 }
 
 function copyCodeBlock(button: HTMLElement) {

@@ -23,6 +23,8 @@ type CodeKind = 'code' | 'error'
 type ListTag = 'ul' | 'ol'
 
 export const COPY_CODE_ATTRIBUTE = 'data-copy-code'
+export const DIAGRAM_ATTRIBUTE = 'data-diagram'
+const DIAGRAM_LANG = 'diagram'
 export const COPY_LABEL = 'Copy'
 
 const HEADING_BASE =
@@ -132,6 +134,7 @@ export function renderDocsMarkdown(
         return `<p class="${PARAGRAPH}">${this.parser.parseInline(tokens)}</p>`
       },
       code({ text, lang = '' }) {
+        if (lang === DIAGRAM_LANG) return renderDiagramSlot(text)
         return renderCodePane(text, lang)
       },
       codespan({ text }) {
@@ -218,6 +221,10 @@ function headingAnchor(
   if (level === null) return ''
   const label = escapeHtml(`Link to ${stripBackticks(text)}`)
   return `<a href="#${id}" class="${HEADING_ANCHOR}" aria-label="${label}" data-pagefind-ignore>#</a>`
+}
+
+function renderDiagramSlot(name: string): string {
+  return `<div ${DIAGRAM_ATTRIBUTE}="${escapeHtml(name.trim())}" class="my-6 ${BLOCK_WIDTH}" data-pagefind-ignore></div>`
 }
 
 function renderCodePane(code: string, info: string): string {
