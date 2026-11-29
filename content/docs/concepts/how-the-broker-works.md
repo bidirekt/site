@@ -5,6 +5,14 @@ description: The terms the broker uses, in the order a pipeline meets them, from
 
 The broker stores what each service declares it provides and consumes, and before a deployment it compares that declaration with what is already running in the target environment. Eight terms cover what it knows, in the order a pipeline meets them: participant, environment, contract, version, snapshot, counterpart, can-i-deploy and deployment; a GraphQL graph is a kind of counterpart. The commands are documented in the [CLI reference](../reference/cli.md).
 
+## One change, end to end
+
+A change to `petstore_web` that reads two new fields waits in CI until `petstore_api` ships them. The consumer's check says no while production runs the old provider; the provider publishes, passes its own check and deploys first; the consumer's next check says yes.
+
+```diagram
+deploy-sequence
+```
+
 ## Participant
 
 A participant is a named service that publishes contracts. The name is the whole identity: it is how the broker files everything the participant publishes, and it is how other participants refer to it. The name is in snake_case: lowercase letters, digits and single underscores. A consumer names the provider it consumes from with this exact string, so a misspelled name publishes and fails at `can-i-deploy` ([REST: Resource breaks](../rest/breaks.md#every-break), [GraphQL: Breaks](../graphql/breaks.md#every-break)). The name can't change once the participant is created, and it can't be the name of a GraphQL [graph](../graphql/graphs.md): participants and graphs share one space of names. A participant must be created before it publishes: a publish under a name the broker does not know fails with `participant "petstore_api" not found → create it with: bidirekt create-participant petstore_api` ([publish](../ship/publish.md)).
