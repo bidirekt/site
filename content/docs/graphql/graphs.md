@@ -77,7 +77,7 @@ petstore_graph (petstore_api 1.4.0 + petstore_reviews 2.0.0, deployed):
 
 A field the composed graph does not resolve is `calls query pet, but petstore_graph doesn't provide it`. A graph with no subgraph deployed in the environment is `calls query pet, but petstore_graph is not deployed in production`, under `petstore_graph:`, and a graph whose deployed subgraphs do not compose is `calls query pet, but petstore_graph can't be built in production`, followed by every composition error and `deployed graph: /graphs/petstore_graph` ([Breaks](breaks.md#every-break)).
 
-A subgraph may consume its own graph. In its check, the graph is composed with the version under check, marked `candidate`: `petstore_graph (petstore_api 1.5.0 candidate + petstore_reviews 2.0.0, deployed):`. [`validate`](../ship/validate.md) has no version, so it prints `petstore_api candidate`. The participant's own deployed version is never one of its counterparts.
+A subgraph may consume its own graph. In its check, the graph is composed with the version under check, marked `candidate`: `petstore_graph (petstore_api 1.5.0 candidate + petstore_reviews 2.0.0, deployed):`. [`validate`](../ship/validate.md) has no version, so it prints `petstore_api (local candidate)`. The participant's own deployed version is never one of its counterparts.
 
 ## Checking a subgraph
 

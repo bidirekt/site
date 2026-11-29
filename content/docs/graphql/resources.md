@@ -243,7 +243,7 @@ petstore_api (1.4.0, deployed):
 
 An object that reads only `__typename` reads a union too: `search { __typename }`, with `__typename: {type: enum, members: [Person, Pet]}`, breaks when `SearchResult` no longer has `Pet`. A consumer that does not declare `__typename` is not affected by a rename that keeps the fields.
 
-`__typename` with another type than `enum`, such as `type: string`, written in place or reached through a `ref`, is rejected at publish with the code `schema.typename_not_enum`, and `__typename` in a schema that a REST resource reaches with `schema.typename_not_allowed`.
+`__typename` with another type than `enum`, such as `type: string`, written in place or reached through a `ref`, is rejected at publish with `"__typename" must be an enum schema at schemas Pet: it is string, list the type names it reads in "members"`, and `__typename` in a schema that a REST resource reaches with `"__typename" is only allowed in GraphQL contracts at schemas Pet`.
 
 ## How types compare
 

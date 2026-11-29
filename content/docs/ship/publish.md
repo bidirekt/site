@@ -4,21 +4,34 @@ description: How to publish one or more contract files as a version of a partici
 ---
 
 ```
-$ bidirekt publish contracts/*.yaml --participant petstore_api --version 1.4.0
+$ bidirekt publish --participant petstore_api --version 1.4.0
 petstore_api contract publish successful
 ```
 
 ## Arguments
 
-- `file or folder...`: one or more contract files, YAML (`.yaml` or `.yml`) or GraphQL schemas (`.graphql`, `.graphqls` or `.gql`), or folders that hold them. All of them publish together as one contract ([Several files](../contracts/the-contract-file.md#several-files)); the shell expands globs.
+- `contracts folder or file...`: the [contracts folder](#the-contracts-folder), contract files, YAML (`.yaml` or `.yml`) or GraphQL schemas (`.graphql`, `.graphqls` or `.gql`), or both. Without any, `publish` reads the `contracts/` folder of the current directory. All of them publish together as one contract ([Several files](../contracts/the-contract-file.md#several-files)).
 - `--participant`: the participant the contract belongs to. It must exist, or the publish fails with `participant "petstore_api" not found → create it with: bidirekt create-participant petstore_api`, before the broker checks any file.
 - `--version`: any label, usually a commit hash or a release tag. Publish from a commit that holds the contract files: a version never changes, so files that are not committed yet should not take the hash of the commit before them. Commit first, then publish. A version with whitespace or a control character anywhere is refused with `cannot post contract to broker: version "1.0 beta" has whitespace or a control character`; build metadata, as in `1.0.0+build.5`, is accepted ([Version](../concepts/how-the-broker-works.md#version)).
 
-## Folders
+## The contracts folder
 
-A folder is read with its subfolders, and only its `.yaml`, `.yml`, `.graphql`, `.graphqls` and `.gql` files count; a folder without any fails with `no contract files (.yaml, .yml, .graphql, .graphqls, .gql) in folder: "./docs"`. Files and folders can be mixed in one command, in any order. The files are read in alphabetical order, and a file reached twice, such as a file passed on its own and again through its folder, is read once, under the name the first argument gives it. A file found in a folder is named by the folder and its path inside it, so `./contracts/` gives `contracts/rest/pets.yaml`; a file passed on its own keeps the name you typed.
+A folder you pass must be named `contracts`, such as `contracts/`, or `api/contracts/` when several services publish from one directory. Everything in it is the contract: it is read with its subfolders, and only its `.yaml`, `.yml`, `.graphql`, `.graphqls` and `.gql` files count; a contracts folder without any fails with `no contract files (.yaml, .yml, .graphql, .graphqls, .gql) in folder: "./notes/contracts"`.
 
-Every GraphQL file a folder holds is published as part of the participant's schema. A file of client queries or fragments in the folder is refused with `cannot post contract to broker: <file>: holds client operations; publish expects the GraphQL schema`, and the schema of an API the service calls, kept in the folder, would be published as the participant's own API: keep such files out of the contract folder, or pass the contract files one by one ([GraphQL: Resources](../graphql/resources.md#the-provider-publishes-its-schema)).
+With no argument, `publish` reads `contracts/` in the current directory. Without that folder it fails with `no contract files given and no contracts/ folder here`.
+
+A folder with another name is refused, so that files beside the contract, such as a client's GraphQL queries, are never sent by mistake: `docs/ is not the contracts folder: pass its files by name, or move them to contracts/`. A subfolder of the contracts folder passed alone is refused too: `api/contracts/schemas/ is inside the contracts folder: pass api/contracts/ instead`.
+
+Contract files can also be passed by name, alone or next to the folder, in any order. A subgraph whose schema lives with its code passes it next to the folder:
+
+```
+$ bidirekt publish contracts/ src/schema.graphql --participant petstore_reviews --version 2.0.0
+petstore_reviews contract publish successful
+```
+
+The files are read in alphabetical order, and a file reached twice, such as a file passed on its own and again through its folder, is read once, under the name the first argument gives it. A file found in a folder is named by the folder and its path inside it, so `./contracts/` gives `contracts/rest/pets.yaml`; a file passed on its own keeps the name you typed.
+
+Every GraphQL file in the contracts folder is published as part of the participant's schema. A file of client queries or fragments in it is refused with `cannot post contract to broker: <file>: holds client operations; publish expects the GraphQL schema`, and the schema of an API the service calls, kept in it, would be published as the participant's own API: keep such files out of the contracts folder ([GraphQL: Resources](../graphql/resources.md#the-provider-publishes-its-schema)).
 
 ## Limits
 

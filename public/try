@@ -81,7 +81,7 @@ Bidirekt is set up. Next:
    Use the bidirekt skill to write the contract for this service.
 
 5. Publish the contract
-   bidirekt publish <files> --participant <service> --version <version>
+   bidirekt publish contracts/ --participant <service> --version <version>
 
 6. Check before you deploy
    bidirekt can-i-deploy <service> --version <version> --environment production
