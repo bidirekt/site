@@ -241,7 +241,17 @@ petstore_api (1.4.0, deployed):
       · query pet returns at "$.__typename" (petstore_api: Animal.__typename)
 ```
 
-An object that reads only `__typename` reads a union too: `search { __typename }`, with `__typename: {type: enum, members: [Person, Pet]}`, breaks when `SearchResult` no longer has `Pet`. A consumer that does not declare `__typename` is not affected by a rename that keeps the fields.
+An object that reads only `__typename` reads a union too: `search { __typename }`, with `__typename: {type: enum, members: [Pet, Toy]}`, breaks when `SearchResult` no longer has `Pet`. With `petstore_api 2` deployed after renaming `Pet`, a member of `SearchResult`, to `Animal`, a consumer whose `search` returns a list of `SearchHit` breaks:
+
+```error title="can-i-deploy output"
+petstore_api (2, deployed):
+  SearchHit.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
+    → petstore_web: stop reading "Pet"
+    → petstore_api: provide "Pet" there
+      · query search returns at "$[].__typename" (petstore_api: SearchResult.__typename)
+```
+
+A consumer that does not declare `__typename` is not affected by a rename that keeps the fields.
 
 `__typename` with another type than `enum`, such as `type: string`, written in place or reached through a `ref`, is rejected at publish with `"__typename" must be an enum schema at schemas Pet: it is string, list the type names it reads in "members"`, and `__typename` in a schema that a REST resource reaches with `"__typename" is only allowed in GraphQL contracts at schemas Pet`.
 

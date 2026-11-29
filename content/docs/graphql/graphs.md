@@ -37,7 +37,7 @@ petstore_reviews contract publish successful
 
 Its errors at publish, each printed after the file's name as in [publish](../ship/publish.md):
 
-- `graph "petstore_graph" without a GraphQL schema at provides graphql, pass its .graphql, .graphqls or .gql in the same command`: a `graph` without a schema file in the same publish. With the [TypeScript SDK](../contracts/typescript-sdk.md#graphql), the generated contract of a subgraph is published together with the schema.
+- `graph "petstore_graph" without a GraphQL schema at provides graphql, pass its .graphql, .graphqls or .gql in the same command`: a `graph` without a schema file in the same publish. With the [TypeScript SDK](../contracts/typescript-sdk.md#graphql), the [PHP SDK](../contracts/php-sdk.md#graphql) or the [Go SDK](../contracts/go-sdk.md#graphql), the generated contract of a subgraph is published together with the schema, as `bidirekt publish contracts/ src/schema.graphql`.
 - `the GraphQL schema links Apollo Federation, but no graph is declared, declare it in provides.graphql.graph`: a schema with the federation `@link` and no `graph`.
 - `invalid graph name "Petstore-Graph" at provides graphql, must be snake_case`: a graph name follows the rules of a participant name.
 - `graph name "petstore_graph" is already a participant name at provides graphql, pick another graph name`.

@@ -475,6 +475,49 @@ export function pet(id: string) {
 }
 ```
 
+A call that reads the type name declares a field `__typename` with the names it reads as a string literal type, `__typename: 'Pet'` or `__typename: 'Pet' | 'Toy'`, with `@BidirektField` or `@bidirekt field`. It becomes an `enum` written in place:
+
+```ts
+@BidirektSchema()
+export class SearchHit {
+  @BidirektField()
+  __typename!: 'Pet' | 'Toy'
+}
+
+export class SearchClient {
+  @BidirektGraphqlConsumer({
+    provider: 'petstore_api',
+    query: 'search',
+    returns: [SearchHit],
+  })
+  search() {}
+}
+```
+
+```yaml
+schemas:
+  SearchHit:
+    type: object
+    properties:
+      __typename:
+        type: enum
+        members: ["Pet", "Toy"]
+  SearchHitList:
+    type: array
+    items:
+      ref: SearchHit
+```
+
+When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks ([Reading the type name](../graphql/resources.md#reading-the-type-name)):
+
+```error title="can-i-deploy output"
+petstore_api (2, deployed):
+  SearchHit.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
+    → petstore_web: stop reading "Pet"
+    → petstore_api: provide "Pet" there
+      · query search returns at "$[].__typename" (petstore_api: SearchResult.__typename)
+```
+
 `provider` may name a federated graph, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `@BidirektGraph('petstore_graph')` on a class, or `@bidirekt graph petstore_graph` above any element, and `generate` writes it as `provides.graphql.graph`. Every form `returns` takes, lists, nullables, scalars, enums and unions, is in [GraphQL returns](https://github.com/bidirekt/typescript-sdk#graphql-returns) of the README, with the schema that takes a `union` itself, `@BidirektSchema({ union })` or `@bidirekt schema union={...}`, for a call that reads an interface both on its own fields and on the types that implement it.
 
 ## Describe what the code does
@@ -487,16 +530,16 @@ The contract describes what the code does, not the type the code declares ([Desc
 
 ```
 $ npx @bidirekt/typescript-sdk-cli generate
-$ bidirekt validate contracts/generated.yaml
-$ bidirekt validate contracts/generated.yaml --participant petstore_ts --environment production
-$ bidirekt publish contracts/generated.yaml --participant petstore_ts --version 1.4.0
+$ bidirekt validate
+$ bidirekt validate --participant petstore_ts --environment production
+$ bidirekt publish --participant petstore_ts --version 1.4.0
 $ bidirekt can-i-deploy petstore_ts --version 1.4.0 --environment production
 $ bidirekt record-deployment petstore_ts --version 1.4.0 --environment production
 ```
 
-A subgraph passes its schema file in the same commands, as `bidirekt validate contracts/generated.yaml src/schema.graphql` and `bidirekt publish contracts/generated.yaml src/schema.graphql --participant petstore_reviews --version 2.0.0`: `contracts/generated.yaml` alone fails with `graph "petstore_graph" without a GraphQL schema`.
+Without file arguments, [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) read the `contracts/` folder of the current directory ([The contracts folder](../ship/publish.md#the-contracts-folder)). A subgraph passes its schema file next to the folder, as `bidirekt validate contracts/ src/schema.graphql` and `bidirekt publish contracts/ src/schema.graphql --participant petstore_reviews --version 2.0.0`: `contracts/` alone fails with `graph "petstore_graph" without a GraphQL schema`.
 
-[`validate`](../ship/validate.md) without `--participant` and `--environment` checks only the file; with them, it also compares the file with what is deployed in that environment. Deploy between `can-i-deploy` and `record-deployment`. In CI, `generate --check` fails the build when the committed file is out of date. `generate --project <tsconfig>` reads another project and writes to its folder, and `--out <file>` writes to another file.
+`validate` without `--participant` and `--environment` checks only the file; with them, it also compares the file with what is deployed in that environment. Deploy between `can-i-deploy` and `record-deployment`. In CI, `generate --check` fails the build when the committed file is out of date. `generate --project <tsconfig>` reads another project and writes to its folder, and `--out <file>` writes to another file.
 
 The broker reads every file of one publish as one contract ([Several files](the-contract-file.md#several-files)), but the SDK cannot see a hand-written file: a tag cannot name a schema declared only there, and a schema or a provided resource declared both in the code and in a hand-written file is rejected at publish as declared twice. A consumed resource declared in both is merged, like the fragments of one consumer ([Several files](the-contract-file.md#several-files)). To adopt the SDK, annotate every resource and schema the service provides or consumes, generate, check that the new file declares what the old files did, and delete the old files.
 
