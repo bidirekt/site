@@ -111,7 +111,7 @@ final class Pet
 
 final class PetController
 {
-    #[BidirektProvider(
+    #[BidirektRestProvider(
         method: 'GET',
         path: '/pets/*',
         responses: [200 => Pet::class, 404 => null],
@@ -139,10 +139,10 @@ final class PetController
 	Name string \`json:"name" bidirekt:"field"\`
 }
 
-var _ = bidirekt.Provides(
+var _ = bidirekt.RestProvides(
 	http.MethodGet,
 	"/pets/*",
-	bidirekt.Response(http.StatusOK, pets.Pet{}),
+	bidirekt.Response(http.StatusOK, Pet{}),
 	bidirekt.Response(http.StatusNotFound, nil),
 )`,
     install: [

@@ -1,9 +1,9 @@
 ---
 title: Go SDK
-description: How to write a service's contract from its Go code with the Go SDK: installation, an example with declarations and struct tags, the generate command and the flow to publish. The full reference is the SDK's README.
+description: How to write a service's contract from its Go code with the Go SDK: installation, an example with declarations and struct tags, the GraphQL consumer and graph, the generate command and the flow to publish. The full reference is the SDK's README.
 ---
 
-The Go SDK writes the [contract file](the-contract-file.md) of a service from its Go code. You declare in Go code the resources the service provides or consumes, mark the fields of each schema with the `bidirekt` struct tag, run `generate`, and get `contracts/generated.yaml`, which [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) take like any other contract file. It reads the source code and never runs your app. It writes `rest` resources only; for GraphQL, see [GraphQL: Resources](../graphql/resources.md).
+The Go SDK writes the [contract file](the-contract-file.md) of a service from its Go code. You declare in Go code the REST resources the service provides or consumes, or the GraphQL fields it calls, mark the fields of each schema with the `bidirekt` struct tag, run `generate`, and get `contracts/generated.yaml`, which [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) take like any other contract file. It reads the source code and never runs your app.
 
 This page shows how it reads. Every declaration, tag option, type and error is in the [SDK's README](https://github.com/bidirekt/go-sdk#readme).
 
@@ -80,7 +80,7 @@ type NewPet struct {
 }
 ```
 
-`bidirekt.Provides` declares a resource the service provides, next to the handler that serves it. The mux routes `/pets/{id}` to `getPet`, and the path is declared `/pets/*`: a `*` for each dynamic segment, never the router's placeholder. `bidirekt.Request` declares the body the handler reads, and `bidirekt.Response` each status. A body is a value of its type, `[]pets.Pet{}` for a list of it, or `nil` for no body:
+`bidirekt.RestProvides` declares a resource the service provides, next to the handler that serves it. The mux routes `/pets/{id}` to `getPet`, and the path is declared `/pets/*`: a `*` for each dynamic segment, never the router's placeholder. `bidirekt.Request` declares the body the handler reads, and `bidirekt.Response` each status. A body is a value of its type, `[]pets.Pet{}` for a list of it, or `nil` for no body:
 
 ```go
 // main.go
@@ -96,7 +96,7 @@ import (
 
 var store = map[string]pets.Pet{}
 
-var _ = bidirekt.Provides(
+var _ = bidirekt.RestProvides(
 	http.MethodGet,
 	"/pets",
 	bidirekt.Response(http.StatusOK, []pets.Pet{}),
@@ -111,7 +111,7 @@ func listPets(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(list)
 }
 
-var _ = bidirekt.Provides(
+var _ = bidirekt.RestProvides(
 	http.MethodGet,
 	"/pets/*",
 	bidirekt.Response(http.StatusOK, pets.Pet{}),
@@ -128,7 +128,7 @@ func getPet(w http.ResponseWriter, r *http.Request) {
 	json.NewEncoder(w).Encode(pet)
 }
 
-var _ = bidirekt.Provides(
+var _ = bidirekt.RestProvides(
 	http.MethodPost,
 	"/pets",
 	bidirekt.Request(pets.NewPet{}),
@@ -157,7 +157,7 @@ func main() {
 }
 ```
 
-`bidirekt.Consumes` declares a resource a client consumes, and names the provider:
+`bidirekt.RestConsumes` declares a resource a client consumes, and names the provider:
 
 ```go
 // ratings.go
@@ -176,7 +176,7 @@ type Rating struct {
 	Count int `json:"count" bidirekt:"field"`
 }
 
-var _ = bidirekt.Consumes(
+var _ = bidirekt.RestConsumes(
 	"petstore_reviews",
 	http.MethodGet,
 	"/ratings/*",
@@ -304,6 +304,177 @@ A named string type with `bidirekt.Enum` is a `ref` to an `enum` schema, a schem
 
 [Unions, embedded and anonymous structs](https://github.com/bidirekt/go-sdk#unions-embedded-and-anonymous-structs) in the README shows embedded and anonymous structs, and how `bidirekt.Named` and `bidirekt.Schema` name a schema.
 
+`bidirekt.Provides` and `bidirekt.Consumes`, the names before `RestProvides` and `RestConsumes`, are deprecated: they still compile and generate the same contract, and `generate` warns where it finds them.
+
+## GraphQL
+
+For GraphQL, the SDK writes what a service consumes, and the graph of a subgraph. A provider publishes the GraphQL schema its application already has, which the SDK does not write ([GraphQL: Resources](../graphql/resources.md#the-provider-publishes-its-schema)).
+
+`bidirekt.GraphqlConsumes` declares a field the service calls: the provider, `bidirekt.Query` or `bidirekt.Mutation` with the field's name, `bidirekt.Arguments` with the struct of the arguments it sends, and `bidirekt.Returns` with a value of the type it reads. `bidirekt.Scalar[T]("DateTime")` declares that the Go type `T` is the GraphQL custom scalar `DateTime`, and `arguments=` in a field's tag names the arguments the call passes to that field. Here `petstore_web` calls the GraphQL API of `petstore_api`:
+
+```go
+// petstore.go
+package main
+
+import (
+	"time"
+
+	"github.com/bidirekt/go-sdk"
+)
+
+var _ = bidirekt.Scalar[time.Time]("DateTime")
+
+type PetArgs struct {
+	ID string `json:"id" bidirekt:"field"`
+}
+
+type ReviewsArgs struct {
+	First int `json:"first" bidirekt:"field"`
+}
+
+type Review struct {
+	Stars int `json:"stars" bidirekt:"field"`
+}
+
+type Pet struct {
+	Name string `json:"name" bidirekt:"field"`
+
+	BornAt *time.Time `json:"bornAt" bidirekt:"field"`
+
+	Reviews []Review `json:"reviews" bidirekt:"field arguments=ReviewsArgs"`
+}
+
+var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("pets"), bidirekt.Returns([]Pet{}))
+
+var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("petCount"), bidirekt.Returns(0))
+
+var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("pet"),
+	bidirekt.Arguments(PetArgs{}),
+	bidirekt.Returns((*Pet)(nil), bidirekt.Named("MaybePet")),
+)
+```
+
+`generate` writes the calls under `consumes.petstore_api.graphql`. A `returns` that is not a schema returned as it is becomes a schema of its own: `[]Pet{}` is `PetList`, `0` is `Integer`, and `(*Pet)(nil)` with `bidirekt.Named("MaybePet")` is `MaybePet`; without `bidirekt.Named` it would be `PetOrNull`:
+
+```yaml
+# Generated by github.com/bidirekt/go-sdk. Do not edit.
+consumes:
+  petstore_api:
+    graphql:
+      query:
+        pet:
+          arguments: PetArgs
+          returns: MaybePet
+        petCount:
+          returns: Integer
+        pets:
+          returns: PetList
+schemas:
+  Integer:
+    type: integer
+  MaybePet:
+    ref: Pet
+    nullable: true
+  Pet:
+    type: object
+    properties:
+      name:
+        type: string
+      bornAt:
+        type: scalar
+        name: DateTime
+        nullable: true
+      reviews:
+        type: array
+        items:
+          ref: Review
+        arguments: ReviewsArgs
+  PetArgs:
+    type: object
+    properties:
+      id:
+        type: string
+  PetList:
+    type: array
+    items:
+      ref: Pet
+  Review:
+    type: object
+    properties:
+      stars:
+        type: integer
+  ReviewsArgs:
+    type: object
+    properties:
+      first:
+        type: integer
+```
+
+A field of a type declared with `bidirekt.Scalar` is that scalar, in a slice or behind a pointer too. `scalar=DateTime` in a field's tag does the same for one field, in place of its Go type. `bidirekt.Returns` also takes a type declared with `bidirekt.Scalar` or `bidirekt.Enum`, a string, a number or a boolean, in a slice or behind a pointer.
+
+`bidirekt.Union[T](A{}, B{})` declares the interface `T` as a union of the structs that implement it, for a call or a field that reads a GraphQL union:
+
+```go
+type SearchResult interface{ isSearchResult() }
+
+func (Pet) isSearchResult()   {}
+func (Owner) isSearchResult() {}
+
+var _ = bidirekt.Union[SearchResult](Pet{}, Owner{})
+
+var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("search"), bidirekt.Returns([]SearchResult{}))
+```
+
+```yaml
+  SearchResult:
+    type: union
+    members:
+      Pet:
+        ref: Pet
+      Owner:
+        ref: Owner
+  SearchResultList:
+    type: array
+    items:
+      ref: SearchResult
+```
+
+The key of each member is its schema name, which must be the name of its type in the provider's GraphQL schema: a struct named otherwise takes that name with `bidirekt.Schema(PetView{}, bidirekt.Named("Pet"))`.
+
+A type declared with `bidirekt.Scalar`, or with `bidirekt.Union` on a struct with fields of its own, exists only in GraphQL: used in a REST body, it stops `generate` at that field. A union declared on an interface can also be used in a REST body.
+
+A call that reads the type name declares a field with `json:"__typename"` of a named string type declared with `bidirekt.Enum`, with the type names it reads. Like any enum, it becomes a `ref` to an `enum` schema:
+
+```go
+type PetTypename string
+
+var _ = bidirekt.Enum[PetTypename]("Pet")
+
+type Pet struct {
+	Typename PetTypename `json:"__typename" bidirekt:"field"`
+
+	Name *string `json:"name" bidirekt:"field"`
+}
+```
+
+```yaml
+  Pet:
+    type: object
+    properties:
+      __typename:
+        ref: PetTypename
+      name:
+        type: string
+        nullable: true
+  PetTypename:
+    type: enum
+    members: ["Pet"]
+```
+
+When `petstore_api` renames `Pet` to `Animal`, a call of `pet` that reads it breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name).
+
+The provider of `bidirekt.GraphqlConsumes` may be a federated graph, as `petstore_graph`, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `var _ = bidirekt.Graph("petstore_graph")` anywhere in the project, and `generate` writes it as `provides.graphql.graph`. Every subgraph of a graph declares the same name.
+
 ## Describe what the code does
 
 The contract describes what the code does, not the type the code declares ([Describe what the code does](the-contract-file.md#describe-what-the-code-does)). With the SDK, the Go type is where each field starts, and the tag's options apply the rule: a declared `type`, `optional` or `nullable` wins over the Go type.
@@ -312,18 +483,20 @@ In the example, `nickname` needs no option: with `omitempty`, `encoding/json` le
 
 ## From code to deploy
 
-`contracts/generated.yaml` is the service's only contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
+`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
 
 ```
 $ go tool go-sdk generate
-$ bidirekt validate contracts/generated.yaml
-$ bidirekt validate contracts/generated.yaml --participant petstore_go --environment production
-$ bidirekt publish contracts/generated.yaml --participant petstore_go --version 1.4.0
+$ bidirekt validate
+$ bidirekt validate --participant petstore_go --environment production
+$ bidirekt publish --participant petstore_go --version 1.4.0
 $ bidirekt can-i-deploy petstore_go --version 1.4.0 --environment production
 $ bidirekt record-deployment petstore_go --version 1.4.0 --environment production
 ```
 
-[`validate`](../ship/validate.md) without `--participant` and `--environment` checks only the file; with them, it also compares the file with what is deployed in that environment. Deploy between `can-i-deploy` and `record-deployment`. In CI, `go tool go-sdk generate --check` fails the build when the committed file is out of date. `generate --project <folder>` reads another project and writes to its folder, so a module with `cmd/api` and `cmd/worker` generates one contract per service (`go tool go-sdk generate --project cmd/worker`); `--out <file>` writes to another file.
+Without file arguments, [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) read the `contracts/` folder of the current directory ([The contracts folder](../ship/publish.md#the-contracts-folder)). `validate` without `--participant` and `--environment` checks only the file; with them, it also compares the file with what is deployed in that environment. Deploy between `can-i-deploy` and `record-deployment`. In CI, `go tool go-sdk generate --check` fails the build when the committed file is out of date. `generate --project <folder>` reads another project and writes to its `contracts/` folder, so a module with `cmd/api` and `cmd/worker` generates one contract per service (`go tool go-sdk generate --project cmd/worker`), published with `bidirekt publish cmd/worker/contracts/ --participant petstore_worker --version 1.4.0`; `--out <file>` writes to another file.
+
+A subgraph, a service that declares its graph with `bidirekt.Graph`, passes its GraphQL schema next to the folder, as `bidirekt validate contracts/ graph/schema.graphqls` and `bidirekt publish contracts/ graph/schema.graphqls --participant petstore_reviews --version 2.0.0`: `contracts/` alone fails with `graph "petstore_graph" without a GraphQL schema`.
 
 The broker reads every file of one publish as one contract ([Several files](the-contract-file.md#several-files)), but the SDK cannot see a hand-written file: a tag cannot name a schema declared only there, and a schema or a provided resource declared both in the code and in a hand-written file is rejected at publish as declared twice. A consumed resource declared in both is merged, like the fragments of one consumer ([Several files](the-contract-file.md#several-files)). To adopt the SDK, declare every resource and schema the service provides or consumes, generate, check that the new file declares what the old files did, and delete the old files.
 
