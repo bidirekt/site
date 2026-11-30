@@ -33,7 +33,7 @@ The property blocks that follow name each place where a break happens with one o
 · <operation> <field> returns at "<property>" (argument "<argument>") (<counterpart>: <counterpart field>)
 ```
 
-`<property>` is written from the root of what the field returns, as in REST, and the root itself is `"$"`. `<argument>` is the argument, or the path inside it for a field of an input, as `filter.minStars`. A field of the provider's schema is named by its GraphQL coordinate: `Pet.name`, `Query.pet(id:)` for the argument `id` of `pet`, `Pet.reviews(first:)` for the argument `first` of `reviews`, and `Query.pet` at the root of what `pet` returns. A field of the consumer's schema is named the same way at a root field, `Query.pet(owner:)` for an argument of `pet` and `Query.pet` for what `pet` returns, and by its schema below it: `Pet.name`, `ReviewsArgs.first`.
+`<property>` is written from the root of what the field returns, as in REST, and the root itself is `"$"`. `<argument>` is the argument, or the path inside it for a field of an input, as `filter.minStars`. A field of the provider's schema is named by its GraphQL coordinate: `Pet.name`, `Query.pet(id:)` for the argument `id` of `pet`, `Pet.reviews(first:)` for the argument `first` of `reviews`, and `Query.pet` at the root of what `pet` returns. A field of the consumer's schema is named the same way at a root field, `Query.pet(owner:)` for an argument of `pet` and `Query.pet` for what `pet` returns, and by its schema below it: `Pet.name`, `ReviewsArgs.first`. ` (<counterpart>: <counterpart field>)` is left out when `<counterpart>` has no field there, and when its field is the block's own field, as when both sides name it `Pet.name`.
 
 Types are written as GraphQL writes them, with the nullability: `[String!]!`, `Int`, `ID`, `DateTime!`. A type the consumer reads is written with the name of its schema when it is an object, a union, a map or an enum, as `PetRead!`, and one written in place, without a schema of its own, with its values: `enum (AVAILABLE | SOLD)!`. A primitive the consumer writes takes its GraphQL name: `string` is `String`, `integer` is `Int`, `number` is `Float`.
 
@@ -66,11 +66,11 @@ petstore_web (2.3.0, deployed):
   Pet.name — petstore_api may provide null, but petstore_web doesn't accept it
     → petstore_api: stop providing null
     → petstore_web: handle null in the code, then mark it nullable there
-      · query pet returns at "$.name" (petstore_web: Pet.name)
+      · query pet returns at "$.name"
   Query.pet(id:) — petstore_api expects it as String, but petstore_web sends ID
     → petstore_api: accept ID
     → petstore_web: send String there
-      · query pet arguments (argument "id") (petstore_web: Query.pet(id:))
+      · query pet arguments (argument "id")
 ```
 
 The last block is a change of a named input type ([How types compare](resources.md#how-types-compare)): `petstore_web` sends `id` as `ID`, the type the deployed `petstore_api` declares, and the new version declares it as `String`: a named input type that changes is a different type, even when it accepts the same values. This break prints the bare type names, `ID` and `String`, without `!`.
@@ -82,7 +82,7 @@ petstore_web (2.3.0, deployed):
   Pet.reviews — petstore_reviews (via petstore_graph) provides it as String!, but petstore_web reads [String!]!
     → petstore_reviews: provide it as [String!]!
     → petstore_web: read it as String! there
-      · query pet returns at "$.reviews" (petstore_web: Pet.reviews)
+      · query pet returns at "$.reviews"
 ```
 
 ## Every break

@@ -72,7 +72,7 @@ petstore_graph (petstore_api 1.4.0 + petstore_reviews 2.0.0, deployed):
   Pet.age — petstore_web reads it as String!, but petstore_graph provides Int!
     → petstore_web: read it as Int!
     → petstore_graph: provide it as String! there
-      · query pet returns at "$.age" (petstore_graph: Pet.age)
+      · query pet returns at "$.age"
 ```
 
 A field the composed graph does not resolve is `calls query pet, but petstore_graph doesn't provide it`. A graph with no subgraph deployed in the environment is `calls query pet, but petstore_graph is not deployed in production`, under `petstore_graph:`, and a graph whose deployed subgraphs do not compose is `calls query pet, but petstore_graph can't be built in production`, followed by every composition error and `deployed graph: /graphs/petstore_graph` ([Breaks](breaks.md#every-break)).
