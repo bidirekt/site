@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { parse } from 'yaml'
 import { SITE_URL, canonicalUrl, isSiteLaunched } from '../src/site.ts'
 
 const CLIENT_DIR = 'dist/client'
@@ -6,9 +7,18 @@ const PAGE_FILE = 'index.html'
 const SITEMAP_URL = `${SITE_URL}/sitemap.xml`
 const TITLE = /<title>([^<]*)<\/title>/
 const INTERNAL_HREF = /href="(\/[^"#?]*)/g
+const LLMS_TXT = 'public/llms.txt'
+const DOCS_NAV = 'content/docs/nav.yaml'
+const LLMS_DOCS_LINK = new RegExp(
+  `^- \\[[^\\]]*\\]\\(${SITE_URL}/docs/([^)]+)\\)`,
+  'gm',
+)
+
+type NavNode = { path?: string; items?: Array<NavNode> }
 
 assertTitlesUnique(pageFiles())
 assertPageLinksCanonical(pageFiles())
+assertLlmsTxtListsDocs()
 writeFileSync(`${CLIENT_DIR}/robots.txt`, robotsTxt())
 writeFileSync(`${CLIENT_DIR}/sitemap.xml`, sitemapXml(pageUrls()))
 
@@ -62,6 +72,33 @@ function assertPageLinksCanonical(files: Array<string>): void {
 
 function isPage(path: string): boolean {
   return existsSync(`${CLIENT_DIR}${path}/${PAGE_FILE}`)
+}
+
+function assertLlmsTxtListsDocs(): void {
+  const listed = llmsTxtDocsPaths()
+  const navigated = new Set(navPaths(parse(readFileSync(DOCS_NAV, 'utf8'))))
+  for (const path of navigated) {
+    if (!listed.has(path)) {
+      throw new Error(`${LLMS_TXT}: "## Docs" does not list ${path}`)
+    }
+  }
+  for (const path of listed) {
+    if (!navigated.has(path)) {
+      throw new Error(
+        `${LLMS_TXT}: "## Docs" lists ${path}, not in ${DOCS_NAV}`,
+      )
+    }
+  }
+}
+
+function llmsTxtDocsPaths(): Set<string> {
+  const docs = readFileSync(LLMS_TXT, 'utf8').split(/^## Docs$/m)[1] ?? ''
+  const section = docs.split(/^## /m)[0]
+  return new Set([...section.matchAll(LLMS_DOCS_LINK)].map(([, path]) => path))
+}
+
+function navPaths(nodes: Array<NavNode>): Array<string> {
+  return nodes.flatMap((node) => node.path ?? navPaths(node.items ?? []))
 }
 
 function pageTitle(file: string): string {
