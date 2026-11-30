@@ -10,6 +10,7 @@
     "build": "vite build && node scripts/write-crawler-files.ts && pagefind --site dist/client",
     "preview": "vite preview",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "check": "prettier --check .",
     "generate-routes": "tsr generate"
