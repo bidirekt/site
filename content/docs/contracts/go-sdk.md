@@ -441,7 +441,7 @@ var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("search"), bidir
 
 The key of each member is its schema name, which must be the name of its type in the provider's GraphQL schema: a struct named otherwise takes that name with `bidirekt.Schema(PetView{}, bidirekt.Named("Pet"))`.
 
-A type declared with `bidirekt.Scalar` or `bidirekt.Union` exists only in GraphQL: used in a REST body, it stops `generate` at that field.
+A type declared with `bidirekt.Scalar`, or with `bidirekt.Union` on a struct with fields of its own, exists only in GraphQL: used in a REST body, it stops `generate` at that field. A union declared on an interface can also be used in a REST body.
 
 A call that reads the type name declares a field with `json:"__typename"` of a named string type declared with `bidirekt.Enum`, with the type names it reads. Like any enum, it becomes a `ref` to an `enum` schema:
 
