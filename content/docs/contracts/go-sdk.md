@@ -441,6 +441,8 @@ var _ = bidirekt.GraphqlConsumes("petstore_api", bidirekt.Query("search"), bidir
 
 The key of each member is its schema name, which must be the name of its type in the provider's GraphQL schema: a struct named otherwise takes that name with `bidirekt.Schema(PetView{}, bidirekt.Named("Pet"))`.
 
+A type declared with `bidirekt.Scalar` or `bidirekt.Union` exists only in GraphQL: used in a REST body, it stops `generate` at that field.
+
 A call that reads the type name declares a field with `json:"__typename"` of a named string type declared with `bidirekt.Enum`, with the type names it reads. Like any enum, it becomes a `ref` to an `enum` schema:
 
 ```go
@@ -469,15 +471,7 @@ type Pet struct {
     members: ["Pet"]
 ```
 
-When `petstore_api` renames `Pet` to `Animal`, a call of `pet` that reads it breaks ([Reading the type name](../graphql/resources.md#reading-the-type-name)):
-
-```error title="can-i-deploy output"
-petstore_api (2, deployed):
-  Pet.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
-    → petstore_web: stop reading "Pet"
-    → petstore_api: provide "Pet" there
-      · query pet returns at "$.__typename" (petstore_api: Animal.__typename)
-```
+When `petstore_api` renames `Pet` to `Animal`, a call of `pet` that reads it breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name).
 
 The provider of `bidirekt.GraphqlConsumes` may be a federated graph, as `petstore_graph`, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `var _ = bidirekt.Graph("petstore_graph")` anywhere in the project, and `generate` writes it as `provides.graphql.graph`. Every subgraph of a graph declares the same name.
 
@@ -489,7 +483,7 @@ In the example, `nickname` needs no option: with `omitempty`, `encoding/json` le
 
 ## From code to deploy
 
-`contracts/generated.yaml` is the service's only contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
+`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
 
 ```
 $ go tool go-sdk generate

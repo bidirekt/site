@@ -554,15 +554,7 @@ schemas:
     members: ["Pet", "Toy"]
 ```
 
-When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks ([Reading the type name](../graphql/resources.md#reading-the-type-name)):
-
-```error title="can-i-deploy output"
-petstore_api (2, deployed):
-  SearchHit.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
-    → petstore_web: stop reading "Pet"
-    → petstore_api: provide "Pet" there
-      · query search returns at "$[].__typename" (petstore_api: SearchResult.__typename)
-```
+When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name).
 
 `provider` may name a federated graph, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `#[BidirektGraph('petstore_graph')]` on a class, or `@bidirekt graph petstore_graph` above any element, and `generate` writes it as `provides.graphql.graph`. Every form `returns` takes, lists, nullables, primitives, scalars, enums and unions, is in [GraphQL returns](https://github.com/bidirekt/php-sdk#graphql-returns) of the README.
 
@@ -574,7 +566,7 @@ In the example, `nickname` declares `optional: true` because the code leaves it 
 
 ## From code to deploy
 
-`contracts/generated.yaml` is the service's only contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes annotated in its code. Regenerate the file whenever an annotation or an annotated type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
+`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes annotated in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). Regenerate the file whenever an annotation or an annotated type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
 
 ```
 $ vendor/bin/php-sdk generate

@@ -508,15 +508,7 @@ schemas:
       ref: SearchHit
 ```
 
-When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks ([Reading the type name](../graphql/resources.md#reading-the-type-name)):
-
-```error title="can-i-deploy output"
-petstore_api (2, deployed):
-  SearchHit.__typename — petstore_web reads "Pet", but petstore_api doesn't provide it
-    → petstore_web: stop reading "Pet"
-    → petstore_api: provide "Pet" there
-      · query search returns at "$[].__typename" (petstore_api: SearchResult.__typename)
-```
+When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name).
 
 `provider` may name a federated graph, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `@BidirektGraph('petstore_graph')` on a class, or `@bidirekt graph petstore_graph` above any element, and `generate` writes it as `provides.graphql.graph`. Every form `returns` takes, lists, nullables, scalars, enums and unions, is in [GraphQL returns](https://github.com/bidirekt/typescript-sdk#graphql-returns) of the README, with the schema that takes a `union` itself, `@BidirektSchema({ union })` or `@bidirekt schema union={...}`, for a call that reads an interface both on its own fields and on the types that implement it.
 
