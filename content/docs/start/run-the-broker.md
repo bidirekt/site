@@ -28,7 +28,7 @@ services:
       retries: 15
 
   broker:
-    image: ghcr.io/bidirekt/broker:0.4.0
+    image: ghcr.io/bidirekt/broker:0.5.0
     restart: unless-stopped
     environment:
       BIDIREKT_DATABASE_URL: postgres://bidirekt:bidirekt@postgres:5432/bidirekt?sslmode=disable
@@ -117,7 +117,7 @@ Keep the signing key once generated: a new one signs out everyone signed in. Run
 The broker is self-hosted. It ships as a Docker image, for `linux/amd64` and `linux/arm64`:
 
 ```
-ghcr.io/bidirekt/broker:0.4.1
+ghcr.io/bidirekt/broker:0.5.0
 ```
 
 Each release is tagged `X.Y.Z`, `X.Y`, `X` and `latest`. In production, pin the full version, `0.5.0`, and change it on purpose.
@@ -158,7 +158,7 @@ $ docker run -d --name bidirekt-broker --restart unless-stopped \
     -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \
     -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \
     -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \
-    ghcr.io/bidirekt/broker:0.4.1
+    ghcr.io/bidirekt/broker:0.5.0
 ```
 
 ### Postgres on the same VPS
@@ -172,7 +172,7 @@ $ docker run -d --name bidirekt-broker --restart unless-stopped \
     -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@host.docker.internal:5432/bidirekt' \
     -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \
     -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \
-    ghcr.io/bidirekt/broker:0.4.1
+    ghcr.io/bidirekt/broker:0.5.0
 ```
 
 Postgres must listen on the Docker bridge, not only on `127.0.0.1`: add the bridge address to `listen_addresses` in `postgresql.conf` (for example `listen_addresses = 'localhost,172.17.0.1'`), and allow the Docker network in `pg_hba.conf` (for example `host bidirekt bidirekt 172.16.0.0/12 scram-sha-256`).
@@ -264,9 +264,9 @@ $ curl -s http://localhost:8080/health
 Pull the new tag, replace the container with the same `docker run` and the new tag, and check it:
 
 ```
-$ docker pull ghcr.io/bidirekt/broker:0.4.1
+$ docker pull ghcr.io/bidirekt/broker:0.5.0
 $ docker stop bidirekt-broker && docker rm bidirekt-broker
-$ docker run -d --name bidirekt-broker ... ghcr.io/bidirekt/broker:0.4.1
+$ docker run -d --name bidirekt-broker ... ghcr.io/bidirekt/broker:0.5.0
 $ curl -s http://127.0.0.1:8080/health
 {"status":"ok","brokerVersion":"0.5.0","apiVersion":2}
 ```
