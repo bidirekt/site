@@ -60,7 +60,7 @@ contract validation failed
 
 ## Maps
 
-An object whose keys are not known in advance, but whose values all have the same shape, is a `map`, and its keys are always strings:
+An object whose keys are not known in advance is a `map`, and its keys are always strings. `values` describes every value:
 
 ```yaml
 PetsByName:
@@ -73,6 +73,26 @@ describes
 
 ```json
 { "bob": { "name": "Bob" }, "sky": { "name": "Sky" } }
+```
+
+When the values come in more than one shape, `values` is a `union` ([Unions](enums-and-unions.md#unions)):
+
+```yaml
+PaymentsById:
+  type: map
+  values:
+    type: union
+    members:
+      card:
+        ref: CardPayment
+      cash:
+        ref: CashPayment
+```
+
+describes
+
+```json
+{ "p1": { "method": "card", "number": "4111 1111 1111 1111" }, "p2": { "method": "cash", "amount": 20 } }
 ```
 
 A `map` without `values` is rejected:
