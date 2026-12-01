@@ -508,7 +508,16 @@ schemas:
       ref: SearchHit
 ```
 
-When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name).
+When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name). A call that reads any type name types `__typename` as `string`, written as `type: string`, which never breaks on a rename.
+
+Two handlers may call the same field of the same provider with different `returns` or `arguments`. `generate` writes both, as lists in alphabetical order without repeats, with `~` first in `arguments` for a handler that sends none; a field with one schema is still written as a plain name ([Several schemas for one field](../graphql/resources.md#several-schemas-for-one-field)). For example, two handlers of `pets` that return `[PetCard]` and `[PetName]` write:
+
+```yaml
+        pets:
+          returns: [PetCardList, PetNameList]
+```
+
+A call whose query names a GraphQL type declares that name ([Type names](../graphql/resources.md#type-names)). `scalar` takes the built-in names too: `@BidirektGraphqlField({ scalar: 'ID' })` writes `{type: scalar, name: ID}`. On an input object, an output object or an enum, the option `graphqlType` of `@BidirektSchema`, or of the `@bidirekt schema` tag, writes `name` on its schema: `@BidirektSchema({ graphqlType: 'PetFilter' })` writes `name: PetFilter`.
 
 `provider` may name a federated graph, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `@BidirektGraph('petstore_graph')` on a class, or `@bidirekt graph petstore_graph` above any element, and `generate` writes it as `provides.graphql.graph`. Every form `returns` takes, lists, nullables, scalars, enums and unions, is in [GraphQL returns](https://github.com/bidirekt/typescript-sdk#graphql-returns) of the README, with the schema that takes a `union` itself, `@BidirektSchema({ union })` or `@bidirekt schema union={...}`, for a call that reads an interface both on its own fields and on the types that implement it.
 

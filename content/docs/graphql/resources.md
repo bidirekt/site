@@ -54,12 +54,12 @@ petstore_api contract publish successful
 - Each field of `Query` and `Mutation`, or of the roots that `schema { query: … mutation: … }` names, is a resource the participant provides. `Subscription` is ignored.
 - Schema files publish together with YAML files in the same command: a participant that also consumes, or that provides REST, passes its YAML next to its schema. Under `provides`, the `graphql` block takes only `graph`, for a subgraph ([Graphs](graphs.md)); `query` and `mutation` there are unknown keys, since the schema already declares them.
 - The types of the schema are a namespace of their own: a YAML schema `Pet` and a GraphQL `type Pet` in the same contract never collide.
+- A type declared only by `extend`, as `extend type Query { pet: Pet }` with no `type Query`, is defined by its extensions, as a GraphQL server reads it. Two extensions of it merge.
 - Every type is stored, also one no field reaches. Changing it makes a new [snapshot](../concepts/how-the-broker-works.md#snapshot) and breaks no consumer.
 
 The broker reads the schema with the rules of GraphQL. A schema that GraphQL rejects is refused with the position and the text of the error, after `cannot post contract to broker:`. The usual ones:
 
 - A type, a field or a directive that no file defines: `./api/query.graphqls:2:17: Undefined type Pet.`.
-- An `extend` of a type that no file of the publish defines, outside a subgraph: `query.graphqls:1:13: Cannot extend type "Query" because it is not defined.`.
 - A file of client operations or fragments in place of the schema: `./operations.graphql: holds client operations; publish expects the GraphQL schema`. Cut off, it gives the place where it ends: `./broken.graphql:5:1: Expected Name, found <EOF> in client operations; publish expects the GraphQL schema`.
 
 ## The consumer declares what it calls
@@ -137,7 +137,23 @@ schemas:
 - The name under `consumes` is the provider's participant name, or the name of a graph ([Graphs](graphs.md#consuming-a-graph)).
 - `subscription` under `graphql`, and `graph` under `consumes.<provider>.graphql`, are unknown keys.
 - A root field that starts with `__`, such as `__schema` or `__type`, is introspection, served by the GraphQL library and not by the provider's contract. It publishes and is never stored, compared or broken.
-- `__typename` is read as an `enum` of the type names the consumer reads ([Reading the type name](#reading-the-type-name)).
+- `__typename` is read as an `enum` of the type names the consumer reads, or as a `string` for any type name ([Reading the type name](#reading-the-type-name)).
+
+## Several schemas for one field
+
+Two parts of a consumer may call the same field with different arguments, or read different fields of it. `returns` and `arguments` then take a list of schemas, and `~` in `arguments` stands for a call that sends no argument:
+
+```yaml
+consumes:
+  petstore_api:
+    graphql:
+      query:
+        pets:
+          arguments: [~, PetsArgs]
+          returns: [PetList, PetNameList]
+```
+
+A list publishes and compares exactly like the same field declared once per schema in separate files ([In several files](#in-several-files)): each entry is checked on its own, so `~` breaks when the provider starts requiring an argument, and two entries that give the same property different types or `arguments` are rejected at publish. A single schema is still written as a plain name.
 
 ## Fields with arguments
 
@@ -147,9 +163,37 @@ The arguments of a field are compared whenever either side declares them. The si
 
 ## Scalars
 
-A custom scalar is `type: scalar` with its `name`, as `bornAt` above. It matches only the scalar of the same name: `DateTime` and `Date` are different types. The built-in scalars are primitives, written as in the [table below](#how-graphql-types-become-schemas).
+A custom scalar is `type: scalar` with its `name`, as `bornAt` above. It matches only the scalar of the same name: `DateTime` and `Date` are different types. The built-in scalars are primitives, written as in the [table below](#how-graphql-types-become-schemas), or as `type: scalar` with their name, `ID`, `String`, `Int`, `Float` or `Boolean`, to declare that exact type ([Type names](#type-names)).
 
-`type: scalar` and `arguments` belong to GraphQL. In a schema that a REST resource reaches, they are rejected at publish; in a schema that no resource reaches, they are accepted and never compared.
+`type: scalar`, `arguments` and `name` belong to GraphQL. In a schema that a REST resource reaches, they are rejected at publish; in a schema that no resource reaches, they are accepted and never compared.
+
+## Type names
+
+A consumer whose code names a GraphQL type, as a query that declares the variables `$id: ID!` or `$status: Status`, declares that name with `name`. GraphQL rejects such a query when the provider's argument has another type, even one that accepts the same values:
+
+```yaml
+schemas:
+  PetArgs:
+    type: object
+    properties:
+      id:
+        type: scalar
+        name: ID
+  PetsArgs:
+    type: object
+    properties:
+      status:
+        type: enum
+        name: Status
+        members: [AVAILABLE]
+```
+
+- `name` goes on `type: scalar`, `type: object` and `type: enum`, in what a field returns and in its arguments.
+- A node with `name` matches only a provider type with that name and of the same kind: a scalar a scalar, an object an object or an interface, an enum an enum. Otherwise it breaks, as `Query.pet(id:) — petstore_web sends it as ID!, but petstore_api expects String!` ([Breaks](breaks.md#in-the-report)).
+- An argument with `name` is compared with the provider's argument as it is: `{type: scalar, name: ID}` against `[ID!]!` breaks. Without `name`, a single value still fits a list.
+- A node without `name` never breaks when the provider renames a type and keeps its shape. `type: string` accepts both `String` and `ID`.
+- The schema that `arguments` names is not a GraphQL type, so it takes no `name`.
+- It is compared in the consumer's check and in the provider's, against a provider called directly or a graph.
 
 ## How GraphQL types become schemas
 
@@ -253,7 +297,9 @@ petstore_api (2, deployed):
 
 A consumer that does not declare `__typename` is not affected by a rename that keeps the fields.
 
-`__typename` with another type than `enum`, such as `type: string`, written in place or reached through a `ref`, is rejected at publish with `"__typename" must be an enum schema at schemas Pet: it is string, list the type names it reads in "members"`, and `__typename` in a schema that a REST resource reaches with `"__typename" is only allowed in GraphQL contracts at schemas Pet`.
+A consumer that reads any type name declares `__typename` as `type: string`, in place or through a `ref`. It never breaks: not when the provider renames the type, and not when a union loses a member.
+
+`__typename` with another type, such as `type: object` or `type: integer`, is rejected at publish with `"__typename" must be an enum or a string schema at schemas Pet: it is object, list the type names it reads in an enum's "members", or read any type name as a string`, and `__typename` in a schema that a REST resource reaches with `"__typename" is only allowed in GraphQL contracts at schemas Pet`.
 
 ## How types compare
 
@@ -265,14 +311,13 @@ The rules of [Which side decides](../contracts/the-contract-file.md#which-side-d
 - **Custom scalars** match by name.
 - **Enums and unions** compare as in [How they compare](../schemas/enums-and-unions.md#how-they-compare): every value and member the consumer declares must be declared by the provider.
 - **Input coercion.** In an argument or an input field, an `integer` or a `number` sent to a `Float` passes, and so does an `integer` sent to an `ID`. A single value sent to a list passes too: a `string` sent to `[String!]`. An `integer` sent to a `String` still breaks.
-- **Named input types.** An argument or an input field is typed by name in the schema, and two named types are two types even when they accept the same values. So a provider whose new version changes the named type of an argument or an input field that a deployed consumer sends, such as `ID` to `String`, or a renamed input or enum, breaks that consumer, even with the same shape. The consumer does not write these names: they come from the provider's deployed version, compared with the new one, so the break appears only in the provider's check, and once the provider deploys the change, the consumer's own check no longer sees it. When the change also breaks the shape, as `ID` to `Int`, only the break of the shape is reported.
-- **Output type names** are compared only where the consumer reads them: in `__typename` ([Reading the type name](#reading-the-type-name)) and as the members of a union. Renaming an output type that keeps its shape breaks no other consumer.
+- **Type names** are compared only where the consumer declares them: in `name` ([Type names](#type-names)), in `__typename` ([Reading the type name](#reading-the-type-name)) and as the members of a union. Renaming a type that keeps its shape breaks no other consumer.
 
 A provider that changes an output field from `Float` to `Int` breaks a consumer that reads it as `float`, but not one that reads it as `number`.
 
 ## In several files
 
-The schema files of a provider are one schema, so a type defined in two of them is refused by GraphQL: `b.graphqls:1:6: Cannot redeclare type Query.`. A consumer may declare the same field in several YAML files, and they merge as in [Several files](../contracts/the-contract-file.md#several-files). Two files that give the same property different `arguments` are rejected at publish:
+The schema files of a provider are one schema, so a type defined in two of them is refused by GraphQL: `b.graphqls:1:6: Cannot redeclare type Query.`. A consumer may declare the same field in several YAML files, or with a list in `returns` and `arguments` ([Several schemas for one field](#several-schemas-for-one-field)), and they merge as in [Several files](../contracts/the-contract-file.md#several-files). Two files that give the same property different `arguments` are rejected at publish:
 
 ```error title="publish error"
 contract validation failed
@@ -287,7 +332,8 @@ Each line below is printed after the file's name, as in [publish](../ship/publis
 - `"arguments" is only allowed in GraphQL contracts at schemas Pet properties reviews`: `arguments` in a schema that a REST resource reaches.
 - `"arguments" must name an object schema at consumes petstore_api graphql query pet: PetId is string`, and `"arguments" must name a non-nullable schema at consumes petstore_api graphql query pet: MaybeArgs is nullable`: an `arguments`, of a field called or of a property, whose `ref` chain does not end in an object, or passes through a nullable one.
 - `scalar schema without name at schemas Pet properties bornAt`: `type: scalar` without `name`.
-- `"name" is not allowed on an object schema at schemas Pet properties bornAt, use it with "type: scalar" (GraphQL contracts only)`: `name` on a type other than `scalar`.
+- `"name" is not allowed on a string schema at schemas PetArgs properties id, use it with "type: scalar", "type: object" or "type: enum" (GraphQL contracts only)`: `name` on a `string`, `array`, `map` or `union`, and on an `object` or `enum` in a schema that a REST resource reaches.
+- `"arguments" must name a schema without "name" at consumes petstore_api graphql query pet: PetArgs names the GraphQL type PetInput, a field's arguments are not a GraphQL type: remove its "name"`: `name` on the schema that `arguments` names.
 - `missing "returns" at consumes petstore_api graphql query pet`: a field called without `returns`.
 - `"properties" is not allowed on a union schema at schemas Pet properties node, use it with "type: object"`: a union with `properties` in a schema that a REST resource reaches.
 - `invalid GraphQL field name "pets(first: 10)" at consumes petstore_api graphql query, write the field name only; arguments go in "arguments"`: a key under `query` or `mutation` that is not a GraphQL name, such as `"pets(first: 10)": {returns: PetList}`.
