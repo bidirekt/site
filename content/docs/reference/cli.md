@@ -54,14 +54,14 @@ Set both variables or neither. Only one of them fails without calling anything, 
 set both BIDIREKT_BROKER_URL and BIDIREKT_API_KEY, or neither
 ```
 
-Before calling the broker, each command prints which broker it uses and where that came from, on stderr; a password in the URL shows as `xxxxx`:
+When the broker can't be reached (connection refused, unknown host, timeout), the error names the broker and where its URL came from, so a wrong URL is easy to spot; a password in the URL shows as `xxxxx`:
 
-```
-Broker: https://broker.example.com (profile: default)
-Broker: https://broker.example.com (from BIDIREKT_BROKER_URL)
+```error title="CLI error"
+cannot reach the broker at https://broker.example.com (profile: default): dial tcp: lookup broker.example.com: no such host
+cannot reach the broker at http://localhost:8080 (from BIDIREKT_BROKER_URL): dial tcp [::1]:8080: connect: connection refused
 ```
 
-With an `http://` URL on any host other than `localhost` and `127.0.0.1`, a second line warns that the key is sent without TLS, and the command goes on:
+With an `http://` URL on any host other than `localhost` and `127.0.0.1`, a line on stderr warns that the key is sent without TLS, and the command goes on:
 
 ```
 warning: the API key travels unencrypted to http://broker.example.com
@@ -136,7 +136,7 @@ the broker reported protocol <key>, which this bidirekt doesn't know; update bid
 
 The CLI exits `0` on success, help and version; `1` for everything else, including a refused publish and a `can-i-deploy` answer of no.
 
-Success lines go to stdout and failures to stderr, except the `can-i-deploy` and `validate` reports, which always go to stdout. The `Broker:` line goes to stderr, before anything else, on success too. In a terminal, success is green and failures are red; `NO_COLOR` turns color off and `CLICOLOR_FORCE=1` keeps it on when the output is piped.
+Success lines go to stdout and failures to stderr, except the `can-i-deploy` and `validate` reports, which always go to stdout. In a terminal, success is green and failures are red; `NO_COLOR` turns color off and `CLICOLOR_FORCE=1` keeps it on when the output is piped.
 
 ## Commands
 

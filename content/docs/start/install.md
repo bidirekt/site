@@ -67,7 +67,6 @@ To publish, mount the project as the working directory and pass the broker's URL
 $ docker run --rm -v "$PWD:/work" -w /work \
     -e BIDIREKT_BROKER_URL=https://broker.acme.example -e BIDIREKT_API_KEY \
     ghcr.io/bidirekt/cli:0.5.0 publish contracts/ --participant petstore_web --version 2.3.0
-Broker: https://broker.acme.example (from BIDIREKT_BROKER_URL)
 petstore_web contract publish successful
 ```
 
@@ -77,7 +76,6 @@ Inside the container, `localhost` is the container itself. To reach the [local b
 $ docker run --rm --network host -v "$PWD:/work" -w /work \
     -e BIDIREKT_BROKER_URL=http://localhost:8080 -e BIDIREKT_API_KEY \
     ghcr.io/bidirekt/cli:0.5.0 publish contracts/ --participant petstore_web --version 2.3.0
-Broker: http://localhost:8080 (from BIDIREKT_BROKER_URL)
 petstore_web contract publish successful
 ```
 

@@ -66,7 +66,6 @@ Create an API key at http://localhost:8080/profile/api-keys/new and paste it her
 API key:
 Signed in to http://localhost:8080 as profile local
 $ bidirekt create-environment production --profile local
-Broker: http://localhost:8080 (profile: local)
 production environment created
 ```
 
