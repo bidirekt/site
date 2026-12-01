@@ -510,7 +510,7 @@ schemas:
 
 When `petstore_api` renames `Pet` to `Animal` in its union `SearchResult`, the call breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name). A call that reads any type name types `__typename` as `string`, written as `type: string`, which never breaks on a rename.
 
-Two handlers may call the same field of the same provider with different `returns` or `arguments`. `generate` writes both, as lists in byte order without repeats, with `~` in `arguments` for a handler that sends none; a field with one schema is still written as a plain name ([Several schemas for one field](../graphql/resources.md#several-schemas-for-one-field)). For example, two handlers of `pets` that return `[PetCard]` and `[PetName]` write:
+Two handlers may call the same field of the same provider with different `returns` or `arguments`. `generate` writes both, as lists in alphabetical order without repeats, with `~` first in `arguments` for a handler that sends none; a field with one schema is still written as a plain name ([Several schemas for one field](../graphql/resources.md#several-schemas-for-one-field)). For example, two handlers of `pets` that return `[PetCard]` and `[PetName]` write:
 
 ```yaml
         pets:

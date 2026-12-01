@@ -473,14 +473,14 @@ type Pet struct {
 
 When `petstore_api` renames `Pet` to `Animal`, a call of `pet` that reads it breaks: the report is in [Reading the type name](../graphql/resources.md#reading-the-type-name). A call that reads any type name gives the `json:"__typename"` field the type `string`, written as `type: string`, which never breaks on a rename.
 
-Two declarations may call the same field of the same provider with different `bidirekt.Returns` or `bidirekt.Arguments`. `generate` writes both, as lists in byte order without repeats, with `~` in `arguments` for a declaration that sends none; a field with one schema is still written as a plain name ([Several schemas for one field](../graphql/resources.md#several-schemas-for-one-field)). For example, two declarations of `pets` that return `[]PetCard{}` and `[]PetName{}` write:
+Two declarations may call the same field of the same provider with different `bidirekt.Returns` or `bidirekt.Arguments`. `generate` writes both, as lists in alphabetical order without repeats, with `~` first in `arguments` for a declaration that sends none; a field with one schema is still written as a plain name ([Several schemas for one field](../graphql/resources.md#several-schemas-for-one-field)). For example, two declarations of `pets` that return `[]PetCard{}` and `[]PetName{}` write:
 
 ```yaml
         pets:
-          returns: [PetCardList, PetNameList]
+          returns: ["PetCardList", "PetNameList"]
 ```
 
-A call whose query names a GraphQL type declares that name ([Type names](../graphql/resources.md#type-names)). `bidirekt.Scalar[T]` takes the built-in names too: with `type PetID string`, `bidirekt.Scalar[PetID]("ID")` writes a field of type `PetID` as `{type: scalar, name: ID}`. A struct or a type declared with `bidirekt.Enum` takes its GraphQL type name with an option of its own, which writes `name` on its schema; its form is in the [README](https://github.com/bidirekt/go-sdk#readme).
+A call whose query names a GraphQL type declares that name ([Type names](../graphql/resources.md#type-names)). `bidirekt.Scalar[T]` takes the built-in names too: with `type PetID string`, `bidirekt.Scalar[PetID]("ID")` writes a field of type `PetID` as `{type: scalar, name: ID}`. On a struct or a type declared with `bidirekt.Enum`, the option `bidirekt.GraphqlType` of `bidirekt.Schema`, alone or beside `bidirekt.Named`, writes `name` on its schema: `bidirekt.Schema(PetFilter{}, bidirekt.GraphqlType("PetFilterInput"))` writes `name: PetFilterInput`. A REST body or the struct of `bidirekt.Arguments` that reaches it stops `generate`, since neither is a GraphQL type.
 
 The provider of `bidirekt.GraphqlConsumes` may be a federated graph, as `petstore_graph`, and the calls are then checked against the graph its subgraphs compose ([Graphs](../graphql/graphs.md#consuming-a-graph)). A subgraph declares its graph with `var _ = bidirekt.Graph("petstore_graph")` anywhere in the project, and `generate` writes it as `provides.graphql.graph`. Every subgraph of a graph declares the same name.
 
