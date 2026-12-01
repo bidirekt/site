@@ -31,7 +31,7 @@ $ brew tap bidirekt/tap
 $ brew trust bidirekt/tap
 $ brew install bidirekt
 $ bidirekt version
-bidirekt version 0.4.0
+bidirekt version 0.5.0
 ```
 
 `brew upgrade bidirekt` installs a new release; the tap follows the releases within an hour of each one.
@@ -47,7 +47,7 @@ $ sha256sum --check --ignore-missing checksums.txt
 bidirekt_0.5.0_linux_amd64.tar.gz: OK
 $ tar -xzf bidirekt_0.5.0_linux_amd64.tar.gz bidirekt
 $ ./bidirekt version
-bidirekt version 0.4.0
+bidirekt version 0.5.0
 ```
 
 On macOS, `shasum -a 256 --check --ignore-missing checksums.txt` does the same check.
@@ -58,7 +58,7 @@ The CLI also ships as a Docker image, `ghcr.io/bidirekt/cli`, for `linux/amd64` 
 
 ```
 $ docker run --rm ghcr.io/bidirekt/cli:0.5.0 version
-bidirekt version 0.4.0
+bidirekt version 0.5.0
 ```
 
 To publish, mount the project as the working directory and pass the broker's URL in `BIDIREKT_BROKER_URL` and an [API key](run-the-broker.md#api-keys) in `BIDIREKT_API_KEY`. `-e BIDIREKT_API_KEY` without a value passes on the one exported in your shell, so the key stays out of the command line:
