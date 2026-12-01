@@ -7,7 +7,7 @@ A GraphQL break is about one field of the query or the mutation root, named by i
 
 - the consumer calls a field that the provider's version deployed in the environment does not declare;
 - the provider the consumer names is not deployed in the environment, or, for a graph, no subgraph of it is;
-- the graph the consumer calls does not compose in the environment ([Graphs](graphs.md));
+- the graph the consumer calls does not compose in the environment, because an element has no single shape across its subgraphs ([Composition](graphs.md#composition));
 - the provider under check no longer declares a field that a consumer deployed in the environment still calls;
 - the same, where the field leaves a graph because of the subgraph under check;
 - the subgraph under check makes its graph fail to compose, and a deployed consumer calls the graph.
@@ -55,7 +55,7 @@ petstore_api (1.4.0, deployed):
       · query pet returns at "$.reviews" (argument "first")
 ```
 
-With `petstore_api 1.5.0` under check, which drops `pets`, makes `Pet.name` nullable and changes the type of the argument `id` from `ID!` to `String!`:
+With `petstore_api 1.5.0` under check, which drops `pets`, makes `Pet.name` nullable and changes the type of the argument `id` from `ID!` to `String!`, where `petstore_web` declares `id` as `{type: scalar, name: ID}`:
 
 ```error title="can-i-deploy output"
 petstore_web (2.3.0, deployed):
@@ -67,13 +67,13 @@ petstore_web (2.3.0, deployed):
     → petstore_api: stop providing null
     → petstore_web: handle null in the code, then mark it nullable there
       · query pet returns at "$.name"
-  Query.pet(id:) — petstore_api expects it as String, but petstore_web sends ID
-    → petstore_api: accept ID
-    → petstore_web: send String there
+  Query.pet(id:) — petstore_api expects it as String!, but petstore_web sends ID!
+    → petstore_api: accept ID!
+    → petstore_web: send String! there
       · query pet arguments (argument "id")
 ```
 
-The last block is a change of a named input type ([How types compare](resources.md#how-types-compare)): `petstore_web` sends `id` as `ID`, the type the deployed `petstore_api` declares, and the new version declares it as `String`: a named input type that changes is a different type, even when it accepts the same values. This break prints the bare type names, `ID` and `String`, without `!`.
+The last block is a type name the consumer declares ([Type names](resources.md#type-names)): `petstore_web` sends `id` as an `ID`, and the new version expects a `String`. A consumer that declares `id` as `type: string`, without `name`, accepts both and doesn't break.
 
 In the check of a subgraph, a break that comes through the graph names the subgraph with ` (via <graph>)`, and its fix names the subgraph alone:
 
@@ -83,13 +83,16 @@ petstore_web (2.3.0, deployed):
     → petstore_reviews: provide it as [String!]!
     → petstore_web: read it as String! there
       · query pet returns at "$.reviews"
+    deployed graph: /graphs/petstore_graph
 ```
+
+Every property break of a graph, in the consumer's check or through the graph in a subgraph's check, ends with `deployed graph: /graphs/<graph>`, the link to the [graph page](graphs.md#the-graph-page).
 
 ## Every break
 
 ### `<participant> calls <operation> <field>, but <counterpart> doesn't provide it`
 
-The participant calls a field that the provider's version deployed in the environment does not declare, or, for a graph, that the graph composed in the environment does not resolve.
+The participant calls a field that the provider's version deployed in the environment does not declare, or, for a graph, that the graph composed in the environment does not resolve or can't serve ([Fields a root field can't reach](graphs.md#fields-a-root-field-cant-reach)).
 
 - Fix of `<participant>`: `stop calling it`
 - Fix of `<counterpart>`: `publish it`
@@ -103,7 +106,7 @@ The provider has no deployment in the target environment, whatever it published.
 
 ### `<participant> calls <operation> <field>, but <graph> can't be built in <environment>`
 
-The subgraphs of the graph deployed in the environment do not compose. The lines under the break list the composition errors, one per line, such as `petstore_api 1.4.0 resolves Pet.age as Int, but petstore_reviews 2.0.0 as String` ([Composition](graphs.md#composition)): at most 5, then `and N more`. The last line links the graph page. One break per field the participant calls:
+The subgraphs of the graph deployed in the environment do not compose: an element has no single shape across them. The lines under the break list the composition errors, one per line, such as `petstore_api 1.4.0 resolves Pet.age as Int, but petstore_reviews 2.0.0 as String` ([Composition](graphs.md#composition)): at most 5, then `and N more`. The last line links the graph page. One break per field the participant calls:
 
 ```error title="can-i-deploy output"
     - petstore_web calls query pet, but petstore_graph can't be built in production
@@ -221,7 +224,7 @@ A new required argument, such as `pets(limit: Int!)` or `reviews(first: Int!)`, 
 
 #### `<participant> expects it as <type>, but <counterpart> sends <counterpart type>`
 
-Also the change of a named input type, such as `ID` to `String`, in the check of the provider.
+Also a type name the consumer declares with `name`, such as `ID`, that the provider changes, such as to `String`.
 
 - Fix of `<participant>`: `accept <counterpart type>`
 - Fix of `<counterpart>`: `send <type>`
