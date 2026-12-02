@@ -204,8 +204,18 @@ production environment created
 ```
 
 - `name`: the environment's name, such as `production` or `staging`.
+- `--after`: the existing environment the new one comes right after. Without it, the new environment goes at the end.
 
-Running it again prints `production environment already exists` and exits `0`.
+Environments keep the order a version goes through them, which `list-environments` and the broker's pages follow. To put `qa` between `staging` and `production`:
+
+```
+$ bidirekt create-environment qa --after staging
+qa environment created
+```
+
+An `--after` that names no environment fails with `cannot post environment to broker: environment staging not found`, and nothing is created.
+
+Running it again prints `production environment already exists` and exits `0`, and the environment keeps its place even with `--after`. To change the order later, use ↑ and ↓ on the Environments page of the [web UI](../start/run-the-broker.md#web-ui).
 
 ## list-participants
 
@@ -222,11 +232,11 @@ One name per line, in alphabetical order. Use it to check a participant's exact 
 
 ```
 $ bidirekt list-environments
-production
 staging
+production
 ```
 
-One name per line, in alphabetical order. Use it to check an environment's exact name before passing it to `--environment`. With no environments it prints nothing and exits `0`.
+One name per line, in the order configured on the broker. Use it to check an environment's exact name before passing it to `--environment`. With no environments it prints nothing and exits `0`.
 
 ## logout
 
