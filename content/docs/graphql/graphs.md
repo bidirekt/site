@@ -40,7 +40,8 @@ petstore_reviews contract publish successful
 Its errors at publish, each printed after the file's name as in [publish](../ship/publish.md):
 
 - `graph "petstore_graph" without a GraphQL schema at provides graphql, pass its .graphql, .graphqls or .gql in the same command`: a `graph` without a schema file in the same publish. With the [TypeScript SDK](../contracts/typescript-sdk.md#graphql), the [PHP SDK](../contracts/php-sdk.md#graphql) or the [Go SDK](../contracts/go-sdk.md#graphql), the generated contract of a subgraph is published together with the schema, as `bidirekt publish contracts/ src/schema.graphql`.
-- `invalid graph name "Petstore-Graph" at provides graphql, must be snake_case`: a graph name follows the rules of a participant name.
+- `invalid graph name "Petstore-Graph" at provides graphql, must be lowercase letters and digits, words joined by _ or -`: a graph name follows the rules of a [participant name](../concepts/how-the-broker-works.md#participant).
+- `invalid graph name "<name>" at provides graphql, must be at most 42 characters`.
 - `graph name "petstore_graph" is already a participant name at provides graphql, pick another graph name`.
 - `graph "other_graph" conflicts with graph "petstore_graph" declared in contracts/api.yaml at provides graphql, a contract belongs to one graph: declare the same name in every file`: two YAML files of one publish that name different graphs. The same name in several files is one graph.
 

@@ -188,7 +188,7 @@ $ bidirekt create-participant petstore_api
 petstore_api participant created
 ```
 
-- `name`: the participant's [name](../concepts/how-the-broker-works.md#participant), in `snake_case`. Anything else fails with `cannot post participant to broker: participant name must be snake_case`.
+- `name`: the participant's [name](../concepts/how-the-broker-works.md#participant), lowercase letters and digits, words joined by a single `_` or `-` (`petstore_api`, `petstore-api`), at most 42 characters. Anything else fails with `cannot post participant to broker: participant name must be lowercase letters and digits, words joined by _ or -` or `cannot post participant to broker: participant name must be at most 42 characters`.
 
 Other participants' contracts refer to it by this name, so the name can't change later. A wrong name means creating another participant.
 
