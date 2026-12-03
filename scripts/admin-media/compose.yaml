@@ -1,0 +1,41 @@
+name: bidirekt-admin-media
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: bidirekt
+      POSTGRES_PASSWORD: bidirekt
+      POSTGRES_DB: bidirekt
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U bidirekt -d bidirekt']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  broker:
+    image: ghcr.io/bidirekt/broker:0.7.1
+    environment:
+      BIDIREKT_DATABASE_URL: postgres://bidirekt:bidirekt@postgres:5432/bidirekt?sslmode=disable
+      BIDIREKT_PUBLIC_URL: http://localhost:18090
+      BIDIREKT_TOKEN_SIGNING_KEY: YWRtaW4tbWVkaWEtb25seS1zaWduaW5nLWtleS0zMmI=
+    ports:
+      - '127.0.0.1:18090:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', '/broker', 'healthcheck']
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  cli:
+    image: ghcr.io/bidirekt/cli:0.7.0
+    profiles: [cli]
+    environment:
+      BIDIREKT_BROKER_URL: http://broker:8080
+      BIDIREKT_API_KEY: ${BIDIREKT_API_KEY:-}
+    working_dir: /petstore
+    volumes:
+      - ${PETSTORE_DIR:-./petstore}:/petstore:ro

@@ -154,7 +154,7 @@ Success lines go to stdout and failures to stderr, except the `can-i-deploy` and
 
 ## login
 
-Create an API key on your Profile page in the broker first, as in [Run the broker](../start/run-the-broker.md#api-keys). Then:
+Create an API key on your Profile page in the broker first, as in [API keys](../start/use-the-admin.md#api-keys). Then:
 
 ```
 $ bidirekt login
@@ -215,7 +215,7 @@ qa environment created
 
 An `--after` that names no environment fails with `cannot post environment to broker: environment staging not found`, and nothing is created.
 
-Running it again prints `production environment already exists` and exits `0`, and the environment keeps its place even with `--after`. To change the order later, use ↑ and ↓ on the Environments page of the [web UI](../start/run-the-broker.md#web-ui).
+Running it again prints `production environment already exists` and exits `0`, and the environment keeps its place even with `--after`. To change the order later, use ↑ and ↓ on the Environments page of the [admin](../start/use-the-admin.md#environments).
 
 ## list-participants
 

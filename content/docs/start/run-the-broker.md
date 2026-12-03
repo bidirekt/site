@@ -1,6 +1,6 @@
 ---
 title: Run the broker
-description: How to start the broker and Postgres on your machine with Docker Compose or Homebrew, or run its binary without Docker, how to upgrade it, create the admin on the first access and sign in the CLI with their own profile and API key, how to run the broker's Docker image in production with its Postgres database, admin, users, health check and exposure, and what the broker's web UI shows and changes.
+description: How to start the broker and Postgres on your machine with Docker Compose or Homebrew, or run its binary without Docker, how to upgrade it, create the admin on the first access and sign in the CLI with their own profile and API key, and how to run the broker's Docker image in production with its Postgres database, admin, health check and exposure.
 ---
 
 ## Local
@@ -57,7 +57,7 @@ The data lives in the `bidirekt_postgres-data` volume, the same from any folder,
 
 Open http://localhost:8080 in the browser. The first access opens the setup: create the admin with an email and a password of 8 to 128 characters, and you are signed in. Open it at exactly `http://localhost:8080`, the compose's `BIDIREKT_PUBLIC_URL`: from `http://127.0.0.1:8080` the broker refuses every action on its pages.
 
-Give the local broker its own profile, so it never mixes with your real one. In the browser, open **Profile**, then **New API key** (http://localhost:8080/profile/api-keys/new), create a `write` key and copy it: it is shown only once. Then sign in with it:
+Give the local broker its own profile, so it never mixes with your real one. In the browser, open **Profile**, then **New API key** (http://localhost:8080/profile/api-keys/new), create a `write` key and copy it: it is shown only once ([API keys](use-the-admin.md#api-keys) shows it step by step). Then sign in with it:
 
 ```
 $ bidirekt login --profile local
@@ -130,7 +130,7 @@ The image runs as a non-root user and has no shell. It needs one Postgres databa
 | `BIDIREKT_DATABASE_CONNECT_RETRIES` | `10` | How many times the broker tries to reach the database on start: each attempt waits up to 5s (or the URL's `connect_timeout`), with 2s between attempts. When they run out, the broker exits with code 1. |
 | `BIDIREKT_PUBLIC_URL` | required | The address people and the CLI open the broker at, such as `https://bidirekt.example.com`. It builds the invite and reset links, and page actions from any other address are refused. |
 | `BIDIREKT_TRUSTED_PROXIES` | none | The reverse proxies in front of the broker, as a comma-separated list of IPs or CIDRs, such as `172.17.0.1` or `10.0.0.5,10.0.0.6`. See [Exposing it](#exposing-it). |
-| `BIDIREKT_TOKEN_SIGNING_KEY` | required | The key that signs the tokens `POST /api/sign-in` issues, as base64 of at least 32 bytes. Generate it once with `openssl rand -base64 32` and keep it: changing it invalidates the tokens already issued. [API keys](#api-keys) do not depend on it and keep working. |
+| `BIDIREKT_TOKEN_SIGNING_KEY` | required | The key that signs the tokens `POST /api/sign-in` issues, as base64 of at least 32 bytes. Generate it once with `openssl rand -base64 32` and keep it: changing it invalidates the tokens already issued. [API keys](use-the-admin.md#api-keys) do not depend on it and keep working. |
 
 ### Start-up checks
 
@@ -191,32 +191,9 @@ Nothing here is required. These are the choices worth making:
 
 The admin is created on the first access: until it exists, every page of the broker opens the setup, where you create it with an email and a password of 8 to 128 characters. After that the setup is gone, and the admin signs in at `<BIDIREKT_PUBLIC_URL>/sign-in` with that email and password.
 
-The admin is a user with the permission `admin`: it does everything a `write` user does, uses the API with an [API key](#api-keys) like any user, has a Profile page, and is the only one who manages users, on the Users page:
-
-- **Invite a user** with an email and a permission: `read` lets them see every page of the [web UI](#web-ui), list participants and environments, validate contracts and ask can-i-deploy; `write` adds publishing, recording deployments, creating participants and environments, and renaming and reordering environments. The broker shows an invite link once: send it to them. It works once, for 24 hours.
-- The user opens the link, sets a password of 8 to 128 characters, and signs in with their email.
-- **Edit** changes a user's email or permission. **Deactivate** ends their sessions at once, revokes their API keys and stops their link; **Reactivate** lets them in again, with no API keys. Users are never deleted.
-- **New reset link** gives an active user a link to set a new password, **New invite link** gives an invited user a new invite. Each new link stops the previous one.
-
-A signed-in user changes their own password and creates their [API keys](#api-keys) on the Profile page. A session ends after 8 hours without use, or 7 days after sign-in.
+The admin is a user with the permission `admin`. It invites and manages the other users, and every user creates their own API keys for the CLI and CI, in the admin: see [Use the admin](use-the-admin.md), with [Users](use-the-admin.md#users), [API keys](use-the-admin.md#api-keys) and [Permissions](use-the-admin.md#permissions).
 
 Failed sign-ins are limited per IP, over 15 minutes: after 10 for one email, that account's next attempts from that IP get `too many attempts, try again later`; after 50 for any accounts, every attempt from that IP does. Successful sign-ins never count.
-
-### API keys
-
-The CLI and CI sign in to the broker with an API key. Every user, the admin included, creates their own on the Profile page (`/profile`), with **New API key**:
-
-- **Name**: where the key runs, such as `laptop` or `payments CI`, up to 100 characters.
-- **Permission**: `read` runs `can-i-deploy` and `validate` and lists participants and environments; `write` adds publishing contracts, recording deployments, creating participants and environments, and renaming environments. A key never does more than its user: a `read` user only gets `read`. The admin's keys are `read` or `write` too, since users are managed only on the pages.
-- **Expires**: in 30, 90 or 365 days, or never. 90 days is chosen at first.
-
-The broker shows the key once, right after it is created: copy it then, and paste it into [`bidirekt login`](../reference/cli.md#login) or into the CI secret for `BIDIREKT_API_KEY`. Every key starts with `bdk_`. The broker keeps only a hash of it, so a lost key can't be shown again: revoke it and create another.
-
-The Profile page lists your keys with their name, the start of the key (`bdk_` and 8 more characters), the permission, when each was created, last used and expires. **Revoke** stops a key at once; the CLI then gets `not signed in to <broker> — run "bidirekt login" or set BIDIREKT_BROKER_URL and BIDIREKT_API_KEY`. An expired key stops working at that moment and shows as `expired` until the broker deletes it on its next start. When the admin lowers a user's permission, the user's keys act with the lower one, and the list shows it next to the key's own, such as `write · acts as read`.
-
-The admin sees the keys of every other user on the Users page, with **API keys** on each user's row: the same list, and **Revoke** on each key. The admin's own keys appear only on the admin's Profile.
-
-**Deactivate** revokes every key of the user, and **Reactivate** does not bring them back: the user creates new ones. Changing your password on the Profile page, or setting a new one from a reset link, does not revoke your keys.
 
 ### Health
 
@@ -289,30 +266,3 @@ Download and check the new archive as in [Without Docker](#without-docker), repl
 ### The CLI
 
 Upgrade the broker first, then the CLI ([Install](install.md#upgrade)). A broker that no longer works with an older CLI says so on its first command, with the version to install: `bidirekt <version> doesn't work with this broker (<broker version>); upgrade bidirekt to <minimum version> or later`.
-
-## Web UI
-
-Signed in at `BIDIREKT_PUBLIC_URL`, the broker's pages show everything it stores. Every user, `read` included, sees every page below; the forms that change something appear only to `write` and `admin` users.
-
-The menu is Overview, Compatibility, Participants, Environments, Users (admin only) and Profile. Pages that list many rows show 25 per page, with numbered pages.
-
-- **Overview** (`/`): the headline says how many participants have a newest version that can't move on, or that every newest version can move on. Below it, the environments in their order, each with how many participants run there, and between two environments how many newest versions are blocked from entering the next one and how many are ready to enter it. Two charts cover the last 14 days, the can-i-deploy answers (yes and no) and the deployments per day, each with a **View as table** toggle. Three cards show the number of participants, the deployments and can-i-deploy answers of the last 7 days, and how many running participants a blocked newest version would break. An empty broker shows the steps to start: create an API key on your Profile and run `bidirekt login`, then `create-participant`, `create-environment`, `publish`, `can-i-deploy`, deploy and `record-deployment`.
-- **Activity** (`/activity`, from **See all activity** on the Overview): every deployment and can-i-deploy answer, newest first, grouped by day. It filters by type (everything, deployments, checks or blocked only), by environment and by participant name.
-- **Compatibility** (`/compatibility`): every participant as a row and every environment as a column. Each cell says where the participant's newest version stands in that environment, with a short reason: **Up to date** (it is deployed there), **Blocked** (its last can-i-deploy there said no, and which participants it breaks), **Ready** (its last can-i-deploy there said yes, but it is not deployed yet) or **Not asked** (no can-i-deploy there yet). The tabs are Needs attention, the default, with the participants that have a Blocked or Ready cell, then Blocked, Ready to deploy and All. An environment filter and a name filter narrow the list. Opening a row lists the participants its newest version was checked against, with each one's result per environment.
-- **Check** (`/checks/<id>`): one [can-i-deploy report](../ship/can-i-deploy.md#the-report), with the same lines the CLI prints: the answer, the breaks grouped by field, and each fix, side by side when both participants have one, the participant being deployed marked. A yes lists what it was compared with, or that nothing was deployed in the environment. A graph counterpart links to its graph page.
-- **Participants** (`/participants`): every participant, with how many participants it calls, how many call it and when its newest version was published. A tab lists those that never published, and a filter finds one by name. Each participant has four tabs:
-  - **Overview**: whether its newest version can go to each environment, with the same states as Compatibility, then the participants it calls (its providers) and the participants that call it (its consumers). A GraphQL subgraph deployed in an environment has a link to its graph on that environment's row, as `graph petstore_graph`.
-  - **Versions**: every published version, the newest marked, with the environments where each one runs now.
-  - **Deployments**: every deployment, for all environments or one, with a note when it was a rollback.
-  - **Checks**: every can-i-deploy answer, or only the blocked ones, each linking to its check page.
-- **Version** (`/participants/<name>/versions/<version>`): where the version stands in each environment (deployed now, blocked, ready, not deployed or not asked), and the contract files exactly as they were published.
-- **Graph** (`/graphs/<name>`): a GraphQL graph, with the subgraphs deployed in each environment and whether they compose, with every composition error ([The graph page](../graphql/graphs.md#the-graph-page)).
-- **Environments** (`/environments`): every environment in its configured order, the order a version goes through them, with how many participants run there and its last deployment. Compatibility and the Overview follow this order. A `write` user moves an environment with ↑ and ↓. Each environment has a header with how many participants run there, its last deployment and how many newest versions are blocked from coming in, linking to Compatibility. It has three tabs:
-  - **Running now**: each participant running there, with its version and since when.
-  - **Deployments**: every deployment to it, with a note when it was a rollback.
-  - **Checks**: every can-i-deploy answer about it, or only the blocked ones, each linking to its check page.
-
-A `write` user also creates participants and environments, and renames and reorders environments, from these pages:
-
-- **Create participant** and **Create environment** work as `create-participant` and `create-environment` do, except that a name already in use is an error: `participant already exists` or `environment already exists`. **Comes after** places a new environment as [`--after`](../reference/cli.md#create-environment) does. A participant can't take the name of a GraphQL graph either ([create-participant](../reference/cli.md#create-participant)).
-- **Rename** an environment at any time, from its page or with `POST /api/environments/rename` and `{"oldName":"production","newName":"prod"}`. Its deployments and checks stay with it, and each stored check keeps the name the environment had when it was asked. A pipeline that still passes the old name gets `environment not found` until it is updated.

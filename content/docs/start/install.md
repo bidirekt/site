@@ -61,7 +61,7 @@ $ docker run --rm ghcr.io/bidirekt/cli:0.7.0 version
 bidirekt version 0.7.0
 ```
 
-To publish, mount the project as the working directory and pass the broker's URL in `BIDIREKT_BROKER_URL` and an [API key](run-the-broker.md#api-keys) in `BIDIREKT_API_KEY`. `-e BIDIREKT_API_KEY` without a value passes on the one exported in your shell, so the key stays out of the command line:
+To publish, mount the project as the working directory and pass the broker's URL in `BIDIREKT_BROKER_URL` and an [API key](use-the-admin.md#api-keys) in `BIDIREKT_API_KEY`. `-e BIDIREKT_API_KEY` without a value passes on the one exported in your shell, so the key stays out of the command line:
 
 ```
 $ docker run --rm -v "$PWD:/work" -w /work \
@@ -92,7 +92,7 @@ Install the new release the way you installed the CLI:
 
 ## Pointing it at your broker
 
-The CLI has no default broker. Create an API key on your Profile page in the broker, as in [API keys](run-the-broker.md#api-keys), then sign in once:
+The CLI has no default broker. Create an API key on your Profile page in the broker, as in [API keys](use-the-admin.md#api-keys), then sign in once:
 
 ```
 $ bidirekt login
