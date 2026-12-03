@@ -24,6 +24,7 @@ type ListTag = 'ul' | 'ol'
 
 export const COPY_CODE_ATTRIBUTE = 'data-copy-code'
 export const DIAGRAM_ATTRIBUTE = 'data-diagram'
+export const AUTOPLAY_ATTRIBUTE = 'data-autoplay'
 const DIAGRAM_LANG = 'diagram'
 export const COPY_LABEL = 'Copy'
 
@@ -96,6 +97,7 @@ const LIST_BY_TAG: Record<ListTag, string> = {
 const LIST_ITEM =
   'mb-1.5 text-[16px] leading-[1.7] [&>p]:mb-1.5 [&>ul]:mt-1.5 [&>ol]:mt-1.5 [&>ul]:mb-0 [&>ol]:mb-0'
 const RULE = 'my-10 max-w-[70ch] border-line'
+const MEDIA = `my-6 block h-auto w-full ${BLOCK_WIDTH} rounded-[8px] border border-line`
 
 const SHELL_LANGS = new Set(['', 'sh', 'shell', 'bash', 'console', 'text'])
 const ERROR_LANG = 'error'
@@ -131,11 +133,17 @@ export function renderDocsMarkdown(
         return `<h${depth} id="${id}" class="${HEADING_BASE} ${classes}">${this.parser.parseInline(tokens)}${headingAnchor(id, text, level)}</h${depth}>`
       },
       paragraph({ tokens }) {
+        if (tokens.length === 1 && tokens[0].type === 'image') {
+          return this.parser.parseInline(tokens)
+        }
         return `<p class="${PARAGRAPH}">${this.parser.parseInline(tokens)}</p>`
       },
       code({ text, lang = '' }) {
         if (lang === DIAGRAM_LANG) return renderDiagramSlot(text)
         return renderCodePane(text, lang)
+      },
+      image({ href, text }) {
+        return renderMedia(href, text)
       },
       codespan({ text }) {
         return `<code class="${CODESPAN}">${escapeHtml(text)}</code>`
@@ -221,6 +229,16 @@ function headingAnchor(
   if (level === null) return ''
   const label = escapeHtml(`Link to ${stripBackticks(text)}`)
   return `<a href="#${id}" class="${HEADING_ANCHOR}" aria-label="${label}" data-pagefind-ignore>#</a>`
+}
+
+// A screen recording loops muted, with controls; the article starts it unless the reader prefers reduced motion.
+function renderMedia(href: string, alt: string): string {
+  const src = escapeHtml(href)
+  const label = escapeHtml(alt)
+  if (href.endsWith('.mp4')) {
+    return `<video class="${MEDIA}" src="${src}" aria-label="${label}" ${AUTOPLAY_ATTRIBUTE} muted loop playsinline controls preload="metadata"></video>`
+  }
+  return `<img class="${MEDIA}" src="${src}" alt="${label}" loading="lazy" decoding="async">`
 }
 
 function renderDiagramSlot(name: string): string {

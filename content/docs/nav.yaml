@@ -10,6 +10,8 @@
       path: start/install.md
     - label: Run the broker
       path: start/run-the-broker.md
+    - label: Use the admin
+      path: start/use-the-admin.md
 - label: Understand
   items:
     - label: Why bidirectional

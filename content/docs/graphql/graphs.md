@@ -187,7 +187,7 @@ In a subgraph's check, the subgraph answers only for the fields its new version 
 
 ## The graph page
 
-`/graphs/<name>` in the [Web UI](../start/run-the-broker.md#web-ui) shows, for each environment, the subgraphs deployed there with their versions, and whether they compose, with every composition error. Under `Left out of the graph`, it lists each field a root field can't reach, with that root field and the cause: `Pet.name`, `through Query.reviews`, `query reviews.pet.name can't be resolved: no resolvable @key leads from petstore_reviews 2.0.0 to petstore_api 1.4.0 on Pet`. A graph with fields left out still composes. An environment without a subgraph of the graph shows `no subgraph deployed`. A subgraph's page links to the graph of its version deployed in each environment, and a check of a consumer links the graph from its name.
+`/graphs/<name>` in the [admin](../start/use-the-admin.md#participants) shows, for each environment, the subgraphs deployed there with their versions, and whether they compose, with every composition error. Under `Left out of the graph`, it lists each field a root field can't reach, with that root field and the cause: `Pet.name`, `through Query.reviews`, `query reviews.pet.name can't be resolved: no resolvable @key leads from petstore_reviews 2.0.0 to petstore_api 1.4.0 on Pet`. A graph with fields left out still composes. An environment without a subgraph of the graph shows `no subgraph deployed`. A subgraph's page links to the graph of its version deployed in each environment, and a check of a consumer links the graph from its name.
 
 ## Known gaps
 

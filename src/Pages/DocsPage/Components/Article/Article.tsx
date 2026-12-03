@@ -4,7 +4,12 @@ import { createPortal } from 'react-dom'
 import { Link, useRouter } from '@tanstack/react-router'
 import { docsMarkdownHref } from '#/docsPaths'
 import type { DocsPageContent } from '#/docs'
-import { COPY_CODE_ATTRIBUTE, COPY_LABEL, DIAGRAM_ATTRIBUTE } from '#/markdown'
+import {
+  AUTOPLAY_ATTRIBUTE,
+  COPY_CODE_ATTRIBUTE,
+  COPY_LABEL,
+  DIAGRAM_ATTRIBUTE,
+} from '#/markdown'
 import type { TocEntry } from '#/markdown'
 import { DocsTocInline } from '#/Contextual/DocsToc'
 import { PrevNext } from '../PrevNext'
@@ -41,6 +46,7 @@ export function Article({ page, html, toc }: ArticleProps) {
     setSlots([
       ...element.querySelectorAll<HTMLElement>(`[${DIAGRAM_ATTRIBUTE}]`),
     ])
+    playRecordings(element)
   }, [html])
 
   function onArticleClick(event: MouseEvent<HTMLElement>) {
@@ -104,6 +110,15 @@ function DiagramPortal({ slot }: { slot: HTMLElement }) {
   const Diagram = DIAGRAMS[slot.getAttribute(DIAGRAM_ATTRIBUTE) ?? '']
   if (Diagram === undefined) return null
   return createPortal(<Diagram />, slot)
+}
+
+function playRecordings(element: HTMLElement) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  for (const video of element.querySelectorAll<HTMLVideoElement>(
+    `video[${AUTOPLAY_ATTRIBUTE}]`,
+  )) {
+    video.play().catch(() => {})
+  }
 }
 
 function copyCodeBlock(button: HTMLElement) {

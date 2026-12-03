@@ -1,6 +1,7 @@
 import { SiteFooter } from '#/Contextual/SiteFooter'
 import { SiteNav } from '#/Contextual/SiteNav'
 import { SITE_URL, pageHead } from '#/site'
+import { BrokerView } from './Components/BrokerView'
 import { Catches } from './Components/Catches'
 import { Comparison } from './Components/Comparison'
 import { Faq } from './Components/Faq'
@@ -72,6 +73,11 @@ export function LandingPage() {
         <div className={PLAIN}>
           <div className={CONTENT}>
             <Catches />
+          </div>
+        </div>
+        <div className={PLAIN}>
+          <div className={CONTENT}>
+            <BrokerView />
           </div>
         </div>
         <div className={PLAIN}>
