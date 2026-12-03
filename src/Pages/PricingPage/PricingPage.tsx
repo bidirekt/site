@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import { Arrow } from '#/Components/Arrow'
 import { Button } from '#/Components/Button'
 import { Pane } from '#/Components/Pane'
@@ -27,8 +26,10 @@ const SELF_HOSTED_FEATURES = [
   'Users invited by email, with read or write permission',
 ]
 const HOSTED_FEATURES = [
-  'Everything in Self-hosted',
-  'Nothing to manage: the server, the database, upgrades and backups are on us',
+  'The same broker, CLI, SDKs and admin',
+  'No server or database to run',
+  'Upgrades applied by us',
+  'Backups taken by us',
   'SSO with Okta, Google Workspace and Microsoft Entra ID',
 ]
 
@@ -56,39 +57,6 @@ const CHORES: Array<Chore> = [
   {
     title: 'Sign in with SSO',
     text: 'Your team signs in to the admin with Okta, Google Workspace or Microsoft Entra ID. Self-hosted, the admin invites each user by email.',
-  },
-]
-
-type Row = { label: string; selfHosted: ReactNode; hosted: ReactNode }
-
-const ROWS: Array<Row> = [
-  { label: 'Price', selfHosted: 'Free', hosted: 'Announced before launch' },
-  { label: 'Available', selfHosted: 'Now', hosted: 'Coming soon' },
-  {
-    label: 'Contracts, can-i-deploy, SDKs and the admin',
-    selfHosted: <Included />,
-    hosted: <Included />,
-  },
-  {
-    label: 'Where the broker runs',
-    selfHosted: 'Your infrastructure',
-    hosted: 'Ours',
-  },
-  {
-    label: 'Server and Postgres',
-    selfHosted: 'You run them',
-    hosted: 'We run them',
-  },
-  {
-    label: 'Upgrades',
-    selfHosted: 'You apply each release',
-    hosted: 'We apply them',
-  },
-  { label: 'Backups', selfHosted: 'You set them up', hosted: 'We take them' },
-  {
-    label: 'Sign-in',
-    selfHosted: 'Email and password, users invited by email',
-    hosted: 'SSO with Okta, Google Workspace and Microsoft Entra ID',
   },
 ]
 
@@ -127,10 +95,13 @@ export function PricingPage() {
         <h1 className="mb-4 max-w-[18ch] font-display text-[clamp(34px,4.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-pretty text-primary">
           Run it yourself, or let us run it.
         </h1>
-        <p className="mb-10 max-w-[62ch] text-[17px] text-pretty text-secondary min-[721px]:text-[19px]">
+        <p className="mb-6 max-w-[62ch] text-[17px] text-pretty text-secondary min-[721px]:text-[19px]">
           The same broker either way. Self-hosted is free today. Hosted is
           coming, for teams that would rather not run a server.
         </p>
+        <div className="mb-10">
+          <WaitlistButton />
+        </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4">
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
             <h2 className={PANE_TITLE}>Self-hosted</h2>
@@ -143,7 +114,7 @@ export function PricingPage() {
             </p>
             <Features items={SELF_HOSTED_FEATURES} />
             <div className="mt-auto flex flex-wrap gap-2 pt-2">
-              <Button variant="primary" href="/docs/start/run-the-broker/">
+              <Button href="/docs/start/run-the-broker/">
                 Run the broker
                 <Arrow direction="right" />
               </Button>
@@ -151,7 +122,7 @@ export function PricingPage() {
             </div>
           </Pane>
           <Pane
-            className="border-edge bg-raised"
+            className="border-white/28"
             bodyClassName="flex flex-1 flex-col gap-3"
           >
             <div className="flex items-center justify-between gap-3">
@@ -196,56 +167,6 @@ export function PricingPage() {
               </Pane>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="compare-title" className={SECTION}>
-        <div className={CONTENT}>
-          <h2 id="compare-title" className={SECTION_TITLE}>
-            Side by side
-          </h2>
-          <p className={SECTION_LEDE}>
-            Both run the same broker. What changes is who looks after it.
-          </p>
-          <Pane bodyClassName="p-0">
-            <table className="w-full border-collapse text-left text-[15px] leading-[1.6]">
-              <thead>
-                <tr className="border-b border-line text-[14px] text-muted">
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    <span className="sr-only">Feature</span>
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-medium">
-                    Self-hosted
-                  </th>
-                  <th
-                    scope="col"
-                    className="px-4 py-3 font-medium text-primary"
-                  >
-                    Hosted
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map((row) => (
-                  <tr
-                    key={row.label}
-                    className="border-b border-line last:border-b-0"
-                  >
-                    <th
-                      scope="row"
-                      className="w-[34%] px-4 py-3 font-normal text-secondary"
-                    >
-                      {row.label}
-                    </th>
-                    <td className="px-4 py-3 text-secondary">
-                      {row.selfHosted}
-                    </td>
-                    <td className="px-4 py-3 text-primary">{row.hosted}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Pane>
         </div>
       </section>
 
@@ -332,15 +253,6 @@ function Commands({ lines }: { lines: Array<string> }) {
         </span>
       ))}
     </pre>
-  )
-}
-
-function Included() {
-  return (
-    <>
-      <Check />
-      <span className="sr-only">Included</span>
-    </>
   )
 }
 
