@@ -28,7 +28,7 @@ services:
       retries: 15
 
   broker:
-    image: ghcr.io/bidirekt/broker:0.7.0
+    image: ghcr.io/bidirekt/broker:0.7.1
     restart: unless-stopped
     environment:
       BIDIREKT_DATABASE_URL: postgres://bidirekt:bidirekt@postgres:5432/bidirekt?sslmode=disable
@@ -47,10 +47,10 @@ volumes:
 In an empty folder:
 
 ```
-$ curl -O https://raw.githubusercontent.com/bidirekt/broker/v0.7.0/docker-compose.yaml
+$ curl -O https://raw.githubusercontent.com/bidirekt/broker/v0.7.1/docker-compose.yaml
 $ docker compose up -d
 $ curl -s http://localhost:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 The data lives in the `bidirekt_postgres-data` volume, the same from any folder, so it survives `docker compose down` and `up`; `docker compose down -v` erases it. Both containers start again by themselves when Docker restarts. The broker listens on `127.0.0.1` only, so other machines on your network cannot reach it. The compose's `BIDIREKT_TOKEN_SIGNING_KEY` is fixed because the compose is for trying locally; in production, generate your own.
@@ -86,7 +86,7 @@ $ brew install bidirekt-broker
 $ createdb bidirekt
 $ brew services start bidirekt-broker
 $ curl -s http://localhost:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 The first start writes the broker's settings to `$(brew --prefix)/etc/bidirekt/broker.env`, readable only by you: the `bidirekt` database on `localhost:5432`, `http://localhost:8080` as the address, and a generated `BIDIREKT_TOKEN_SIGNING_KEY`. Edit it and run `brew services restart bidirekt-broker` to use another database or port. The log is in `$(brew --prefix)/var/log/bidirekt-broker.log`.
@@ -98,11 +98,11 @@ The broker migrates its database when it starts; [Upgrade](#homebrew) has the st
 Every release at https://github.com/bidirekt/broker/releases also has the broker as a binary, `bidirekt-broker_<version>_<os>_<arch>.tar.gz`, for `linux` and `darwin` in `amd64` and `arm64`, next to `checksums.txt`. Check the archive before extracting it, then run the binary with the [variables](#production) the image takes:
 
 ```
-$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.0/bidirekt-broker_0.7.0_linux_amd64.tar.gz
-$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.0/checksums.txt
+$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.1/bidirekt-broker_0.7.1_linux_amd64.tar.gz
+$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.1/checksums.txt
 $ sha256sum --check --ignore-missing checksums.txt
-bidirekt-broker_0.7.0_linux_amd64.tar.gz: OK
-$ tar -xzf bidirekt-broker_0.7.0_linux_amd64.tar.gz bidirekt-broker
+bidirekt-broker_0.7.1_linux_amd64.tar.gz: OK
+$ tar -xzf bidirekt-broker_0.7.1_linux_amd64.tar.gz bidirekt-broker
 $ BIDIREKT_DATABASE_URL=postgres://bidirekt@localhost:5432/bidirekt \
   BIDIREKT_PUBLIC_URL=http://localhost:8080 \
   BIDIREKT_TOKEN_SIGNING_KEY=$(openssl rand -base64 32) \
@@ -116,10 +116,10 @@ Keep the signing key once generated: a new one signs out everyone signed in. Run
 The broker is self-hosted. It ships as a Docker image, for `linux/amd64` and `linux/arm64`:
 
 ```
-ghcr.io/bidirekt/broker:0.7.0
+ghcr.io/bidirekt/broker:0.7.1
 ```
 
-Each release is tagged `X.Y.Z`, `X.Y`, `X` and `latest`. In production, pin the full version, `0.7.0`, and change it on purpose.
+Each release is tagged `X.Y.Z`, `X.Y`, `X` and `latest`. In production, pin the full version, `0.7.1`, and change it on purpose.
 
 The image runs as a non-root user and has no shell. It needs one Postgres database, which it migrates on start. It is configured only through environment variables:
 
@@ -157,7 +157,7 @@ $ docker run -d --name bidirekt-broker --restart unless-stopped \
     -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \
     -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \
     -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \
-    ghcr.io/bidirekt/broker:0.7.0
+    ghcr.io/bidirekt/broker:0.7.1
 ```
 
 ### Postgres on the same VPS
@@ -171,7 +171,7 @@ $ docker run -d --name bidirekt-broker --restart unless-stopped \
     -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@host.docker.internal:5432/bidirekt' \
     -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \
     -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \
-    ghcr.io/bidirekt/broker:0.7.0
+    ghcr.io/bidirekt/broker:0.7.1
 ```
 
 Postgres must listen on the Docker bridge, not only on `127.0.0.1`: add the bridge address to `listen_addresses` in `postgresql.conf` (for example `listen_addresses = 'localhost,172.17.0.1'`), and allow the Docker network in `pg_hba.conf` (for example `host bidirekt bidirekt 172.16.0.0/12 scram-sha-256`).
@@ -224,7 +224,7 @@ The admin sees the keys of every other user on the Users page, with **API keys**
 
 ```
 $ curl -s http://127.0.0.1:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 The image's own Docker healthcheck calls it, so `docker ps` shows the container as `healthy`. On `docker stop`, the broker finishes the requests in flight, for up to 8 seconds, and exits.
@@ -249,13 +249,13 @@ $ pg_dump --format=custom --file=bidirekt-$(date +%Y%m%d).dump 'postgres://bidir
 
 ### Docker Compose
 
-Back up from the `postgres` service, then change the broker's tag in `docker-compose.yaml`, such as `ghcr.io/bidirekt/broker:0.7.0`, and start it again. The data stays in the `bidirekt_postgres-data` volume:
+Back up from the `postgres` service, then change the broker's tag in `docker-compose.yaml`, such as `ghcr.io/bidirekt/broker:0.7.1`, and start it again. The data stays in the `bidirekt_postgres-data` volume:
 
 ```
 $ docker compose exec -T postgres pg_dump --format=custom -U bidirekt bidirekt > bidirekt-$(date +%Y%m%d).dump
 $ docker compose up -d
 $ curl -s http://localhost:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 ### Docker
@@ -263,11 +263,11 @@ $ curl -s http://localhost:8080/health
 Pull the new tag, replace the container with the same `docker run` and the new tag, and check it:
 
 ```
-$ docker pull ghcr.io/bidirekt/broker:0.7.0
+$ docker pull ghcr.io/bidirekt/broker:0.7.1
 $ docker stop bidirekt-broker && docker rm bidirekt-broker
-$ docker run -d --name bidirekt-broker ... ghcr.io/bidirekt/broker:0.7.0
+$ docker run -d --name bidirekt-broker ... ghcr.io/bidirekt/broker:0.7.1
 $ curl -s http://127.0.0.1:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 ### Homebrew
@@ -277,7 +277,7 @@ $ pg_dump --format=custom --file=bidirekt-$(date +%Y%m%d).dump bidirekt
 $ brew upgrade bidirekt-broker
 $ brew services restart bidirekt-broker
 $ curl -s http://localhost:8080/health
-{"status":"ok","brokerVersion":"0.7.0","apiVersion":2}
+{"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
 ```
 
 `brew upgrade` replaces the binary but does not restart the service: the old version keeps running until the restart. `broker.env` is left as it is.
