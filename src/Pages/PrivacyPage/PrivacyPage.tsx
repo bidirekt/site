@@ -90,6 +90,11 @@ export function PrivacyPage() {
               choice is saved only in your browser.
             </p>
             <p className={PANE_TEXT}>
+              The Get notified button on the pricing page opens a Google Form.
+              What you fill in there, your email included, is kept in Google
+              Forms and used only to tell you when the hosted broker is ready.
+            </p>
+            <p className={PANE_TEXT}>
               The site is hosted on GitHub Pages and served through Cloudflare,
               and the footer asks GitHub for the latest releases, so Cloudflare
               and GitHub receive your IP address, which they log for security.

@@ -24,6 +24,9 @@ export function SiteNav() {
             <a href="/#sdks" className={`${NAV_LINK} max-[480px]:hidden`}>
               sdks
             </a>
+            <a href="/pricing/" className={NAV_LINK}>
+              pricing
+            </a>
             <a
               href={GITHUB_URL}
               target="_blank"

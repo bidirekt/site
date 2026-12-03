@@ -36,7 +36,7 @@ const QUESTIONS: Array<Question> = [
   {
     question: 'Do I need to host the broker?',
     answer:
-      'Yes, it is self-hosted: one Docker image and a Postgres database. One admin, created on the first access, invites users by email with read or write permission, and every API call needs a token of one of those users. Serve it over HTTPS from a reverse proxy.',
+      'Yes, it is self-hosted: one Docker image and a Postgres database. One admin, created on the first access, invites users by email with read or write permission, and every API call needs a token of one of those users. Serve it over HTTPS from a reverse proxy. A hosted broker, run by us, is coming soon.',
   },
   {
     question: 'What is the license?',
