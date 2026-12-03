@@ -92,15 +92,16 @@ export function PricingPage() {
     <main className="flex min-h-svh flex-col">
       <SiteNav />
       <section className={`${CONTENT} pt-12 pb-16 md:pt-24 md:pb-[88px]`}>
-        <h1 className="mb-4 max-w-[18ch] font-display text-[clamp(34px,4.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-pretty text-primary">
+        <h1 className="mb-4 max-w-[18ch] font-display text-[clamp(34px,4.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-primary">
           Run it yourself, or let us run it.
         </h1>
         <p className="mb-6 max-w-[62ch] text-[17px] text-pretty text-secondary min-[721px]:text-[19px]">
           The same broker either way. Self-hosted is free today. Hosted is
           coming, for teams that would rather not run a server.
         </p>
-        <div className="mb-10">
+        <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2">
           <WaitlistButton />
+          <p className="text-[14px] text-muted">Opens a short Google Form.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4">
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
@@ -189,7 +190,7 @@ export function PricingPage() {
                 <h3 className="mb-2 text-[17px] font-medium text-primary">
                   {question}
                 </h3>
-                <p className="max-w-[62ch] text-[15.5px] text-secondary">
+                <p className="max-w-[62ch] text-[15.5px] text-pretty text-secondary">
                   {answer}
                 </p>
               </div>
@@ -245,7 +246,7 @@ function Features({ items }: { items: Array<string> }) {
 
 function Commands({ lines }: { lines: Array<string> }) {
   return (
-    <pre className="mt-auto rounded-[10px] border border-line bg-page px-4 py-3 font-mono text-[13px] leading-[1.8] whitespace-pre-wrap text-secondary [overflow-wrap:anywhere]">
+    <pre className="rounded-[10px] border border-line bg-page px-4 py-3 font-mono text-[13px] leading-[1.8] whitespace-pre-wrap text-secondary [overflow-wrap:anywhere]">
       {lines.map((line) => (
         <span key={line} className="block">
           <span className="text-muted select-none">$ </span>
@@ -261,7 +262,7 @@ function Check() {
     <svg
       aria-hidden="true"
       viewBox="0 0 16 16"
-      className="mt-[5px] size-[14px] shrink-0 text-muted"
+      className="mt-[5px] size-[14px] shrink-0 text-secondary"
       fill="none"
       stroke="currentColor"
       strokeWidth="1.75"
