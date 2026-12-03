@@ -16,16 +16,17 @@ const FEATURES =
   'flex flex-col gap-1.5 text-[15px] leading-[1.6] text-secondary'
 const ACTIONS = 'mt-auto flex flex-wrap gap-2 pt-2'
 const SELF_HOSTED_FEATURES = [
+  'Runs where you choose; your contracts stay on your servers',
   'REST and GraphQL contracts',
   'can-i-deploy and record-deployment in your CI',
   'TypeScript, PHP and Go SDKs',
   'The admin: compatibility, checks, users and API keys',
-  'Your contracts stay on your servers',
+  'Users invited by email, with read or write permission',
 ]
 const HOSTED_FEATURES = [
   'Everything in Self-hosted',
-  'No server or database to run',
-  'Upgrades done by us',
+  'Nothing to manage: the server, the database, upgrades and backups are on us',
+  'SSO with Okta, Google Workspace and Microsoft Entra ID',
 ]
 
 export function pricingPageHead() {
@@ -45,8 +46,8 @@ export function PricingPage() {
             <h2 className={PANE_TITLE}>Self-hosted</h2>
             <p className={PLAN_TAG}>Free · source-available · available now</p>
             <p className={PANE_TEXT}>
-              You run the broker: a Docker image, a binary or Homebrew, and a
-              Postgres database.
+              You run the broker, with a Docker image, a binary or Homebrew, and
+              a Postgres database, and you look after its upgrades and backups.
             </p>
             <Features items={SELF_HOSTED_FEATURES} />
             <div className={ACTIONS}>
