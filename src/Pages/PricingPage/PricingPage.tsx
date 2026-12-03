@@ -15,6 +15,7 @@ const SECTION_TITLE =
 const SECTION_LEDE = 'mb-9 max-w-[62ch] text-[17px] text-pretty text-secondary'
 const PANE_TITLE =
   'font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-primary'
+const PLAN_PRICE = 'text-[17px] font-medium text-primary'
 const PANE_TEXT = 'text-[15px] leading-[1.7] text-secondary text-pretty'
 
 const SELF_HOSTED_FEATURES = [
@@ -38,8 +39,10 @@ type Chore = { title: string; text: string; commands?: Array<string> }
 const CHORES: Array<Chore> = [
   {
     title: 'No server to run',
-    text: 'Self-hosted, you run the broker and its Postgres database, keep the database off the internet and serve the broker over HTTPS. Hosted, there is nothing to run.',
-    commands: ['docker compose up -d'],
+    text: 'Self-hosted, you run the broker and its Postgres database, keep the database off the internet, keep a signing key, and put a reverse proxy in front for HTTPS. Hosted, there is nothing to run.',
+    commands: [
+      "docker run -d --name bidirekt-broker --restart unless-stopped \\\n    -p 127.0.0.1:8080:8080 \\\n    -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \\\n    -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \\\n    -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \\\n    ghcr.io/bidirekt/broker:0.7.1",
+    ],
   },
   {
     title: 'Upgrades done for you',
@@ -52,7 +55,11 @@ const CHORES: Array<Chore> = [
   },
   {
     title: 'Backups handled',
-    text: 'The database holds every contract and deployment your CI relies on. Self-hosted, its backups are yours to set up. Hosted, we back it up.',
+    text: 'The database holds every contract and deployment your CI relies on. Self-hosted, you schedule its backups and check that they restore. Hosted, we back it up.',
+    commands: [
+      "pg_dump --format=custom --file=bidirekt-$(date +%Y%m%d).dump 'postgres://bidirekt:<password>@db.example.com:5432/bidirekt'",
+      "pg_restore --clean --dbname='postgres://bidirekt:<password>@db.example.com:5432/bidirekt' bidirekt-<date>.dump",
+    ],
   },
   {
     title: 'Sign in with SSO',
@@ -100,14 +107,36 @@ export function PricingPage() {
           coming, for teams that would rather not run a server.
         </p>
         <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <WaitlistButton />
+          <WaitlistButton>Get notified when Hosted opens</WaitlistButton>
           <p className="text-[14px] text-muted">Opens a short Google Form.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4">
+          <Pane
+            className="border-white/28"
+            bodyClassName="flex flex-1 flex-col gap-3"
+          >
+            <div className="flex items-center justify-between gap-3">
+              <h2 className={PANE_TITLE}>Hosted</h2>
+              <span className="rounded-full border border-edge px-2.5 py-0.5 text-[12px] font-medium text-primary">
+                Coming soon
+              </span>
+            </div>
+            <p className={PLAN_PRICE}>Price announced before it opens</p>
+            <p className="text-[14px] text-muted">Run by us</p>
+            <p className={PANE_TEXT}>
+              We run the broker for you. Leave your email and we&apos;ll let you
+              know when it&apos;s ready.
+            </p>
+            <Features items={HOSTED_FEATURES} />
+            <div className="mt-auto flex flex-wrap gap-2 pt-2">
+              <WaitlistButton />
+            </div>
+          </Pane>
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
             <h2 className={PANE_TITLE}>Self-hosted</h2>
+            <p className={PLAN_PRICE}>Free</p>
             <p className="text-[14px] text-muted">
-              Free · source-available · available now
+              Source-available · available now
             </p>
             <p className={PANE_TEXT}>
               You run the broker, with a Docker image, a binary or Homebrew, and
@@ -119,27 +148,6 @@ export function PricingPage() {
                 Run the broker
                 <Arrow direction="right" />
               </Button>
-              <Button href="/#try">Try it</Button>
-            </div>
-          </Pane>
-          <Pane
-            className="border-white/28"
-            bodyClassName="flex flex-1 flex-col gap-3"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h2 className={PANE_TITLE}>Hosted</h2>
-              <span className="rounded-full border border-edge px-2.5 py-0.5 text-[12px] font-medium text-primary">
-                Coming soon
-              </span>
-            </div>
-            <p className="text-[14px] text-muted">Run by us</p>
-            <p className={PANE_TEXT}>
-              We run the broker for you. Leave your email and we&apos;ll let you
-              know when it&apos;s ready.
-            </p>
-            <Features items={HOSTED_FEATURES} />
-            <div className="mt-auto flex flex-wrap gap-2 pt-2">
-              <WaitlistButton />
             </div>
           </Pane>
         </div>
@@ -222,10 +230,10 @@ export function PricingPage() {
   )
 }
 
-function WaitlistButton() {
+function WaitlistButton({ children = 'Get notified' }: { children?: string }) {
   return (
     <Button variant="primary" href={HOSTED_WAITLIST_URL}>
-      Get notified
+      {children}
       <Arrow direction="external" />
     </Button>
   )
