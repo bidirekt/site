@@ -35,7 +35,7 @@ This site (bidirekt.com) is the product's public face: the landing page, the doc
 - Contracts are YAML only. Resource kinds accepted today: REST and GraphQL (subgraphs can form a `graph:`). The product is not HTTP-bound: never describe it as "for HTTP services"; the vision is named contracts.
 - can-i-deploy is advisory; record-deployment never blocks. CI enforces.
 - Static prerendered site on GitHub Pages; no backend at runtime. Analytics load only after consent and after launch; the site is `noindex` until launch.
-- Open decisions: a hosted cloud offering exists only as internal research and must not be presented as available; pricing is undecided.
+- Hosted: announced on /pricing as coming soon, with a Google Form waitlist; it is run by us and adds SSO (Okta, Google Workspace, Microsoft Entra ID), upgrades and backups. It must not be presented as available, and its pricing is undecided.
 
 ## Brand Commitments
 
