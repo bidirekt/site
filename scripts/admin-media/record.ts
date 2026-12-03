@@ -1,4 +1,4 @@
-// Records the admin screenshots and the API key video in public/media/admin.
+// Records the admin screenshots and the API key video in public/media/admin, and the home page matrix in public/media/home.
 // Starts a throwaway broker on 127.0.0.1:18090 with Docker Compose, fills it with the petstore example,
 // and removes it at the end. Needs Docker, ffmpeg and `npx playwright install chromium`.
 // Run: npm run record-admin
@@ -11,6 +11,7 @@ import type { Browser, BrowserContext, Locator, Page } from 'playwright'
 
 const HERE = import.meta.dirname
 const OUT = join(HERE, '../../public/media/admin')
+const HOME_OUT = join(HERE, '../../public/media/home')
 const COMPOSE_FILE = join(HERE, 'compose.yaml')
 const BROKER = 'http://localhost:18090'
 const PETSTORE_TARBALL =
@@ -286,19 +287,26 @@ async function recordApiKeyVideo(
   ])
 }
 
-async function shoot(page: Page, path: string, file: string): Promise<void> {
+async function shoot(
+  page: Page,
+  path: string,
+  file: string,
+  dir = OUT,
+): Promise<void> {
   await page.goto(`${BROKER}${path}`)
   // Cut the empty space under a short page, keeping a margin below its last element.
   const contentBottom = await page.evaluate(() =>
     Math.max(
-      ...[...document.body.querySelectorAll('*')].map(
-        (element) => element.getBoundingClientRect().bottom,
-      ),
+      ...[
+        ...(document.querySelector('main') ?? document.body).querySelectorAll(
+          '*',
+        ),
+      ].map((element) => element.getBoundingClientRect().bottom),
     ),
   )
   const height = Math.min(VIEWPORT.height, Math.ceil(contentBottom) + 36)
   await page.screenshot({
-    path: join(OUT, `${file}.png`),
+    path: join(dir, `${file}.png`),
     clip: { x: 0, y: 0, width: VIEWPORT.width, height },
   })
 }
@@ -325,8 +333,29 @@ async function takeScreenshots(signedIn: BrowserContext): Promise<void> {
   await page.close()
 }
 
+// The home page shows the matrix larger than the docs do, so it gets a sharper capture.
+async function takeHomeScreenshot(
+  browser: Browser,
+  signedIn: BrowserContext,
+): Promise<void> {
+  const context = await browser.newContext({
+    viewport: VIEWPORT,
+    deviceScaleFactor: 2,
+    storageState: await signedIn.storageState(),
+  })
+  const page = await context.newPage()
+  await shoot(
+    page,
+    '/compatibility?open=petstore_api',
+    'compatibility',
+    HOME_OUT,
+  )
+  await context.close()
+}
+
 async function main(): Promise<void> {
   mkdirSync(OUT, { recursive: true })
+  mkdirSync(HOME_OUT, { recursive: true })
   downloadPetstore()
   compose('down', '-v', '--remove-orphans')
   compose('up', '-d', '--wait')
@@ -335,6 +364,7 @@ async function main(): Promise<void> {
     const signedIn = await setUpBroker(browser)
     fillBroker()
     await takeScreenshots(signedIn)
+    await takeHomeScreenshot(browser, signedIn)
     await recordApiKeyVideo(browser, signedIn)
   } finally {
     await browser.close()
