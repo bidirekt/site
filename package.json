@@ -34,8 +34,8 @@
   "devDependencies": {
     "@tanstack/eslint-config": "^0.5.0",
     "@tanstack/router-cli": "^1.168.0",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.1",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.3.0",
     "eslint": "^10.15.0",
