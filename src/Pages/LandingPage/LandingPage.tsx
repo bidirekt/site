@@ -3,6 +3,7 @@ import { SiteNav } from '#/Contextual/SiteNav'
 import { SITE_URL, pageHead } from '#/site'
 import { BrokerView } from './Components/BrokerView'
 import { Catches } from './Components/Catches'
+import { CiGate } from './Components/CiGate'
 import { Comparison } from './Components/Comparison'
 import { Faq } from './Components/Faq'
 import { FinalCall } from './Components/FinalCall'
@@ -68,6 +69,11 @@ export function LandingPage() {
         <div className={PLAIN}>
           <div className={CONTENT}>
             <WhatItIs />
+          </div>
+        </div>
+        <div className={PLAIN}>
+          <div className={CONTENT}>
+            <CiGate />
           </div>
         </div>
         <div className={PLAIN}>

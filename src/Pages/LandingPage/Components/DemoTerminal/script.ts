@@ -9,13 +9,7 @@ export type ScriptLine = {
 }
 
 export const SCRIPT: Array<ScriptLine> = [
-  { kind: 'step', text: 'Step 3 of 6 — ', step: 'Publish the proposed change' },
-  {
-    kind: 'command',
-    text: 'bidirekt publish contracts/petstore_api.yaml --participant petstore_api --version 2.0.0',
-  },
-  { kind: 'output', text: 'petstore_api contract publish successful' },
-  { kind: 'step', text: 'Step 4 of 6 — ', step: 'Check it' },
+  { kind: 'step', text: '', step: 'Check the proposed change, 2.0.0' },
   {
     kind: 'command',
     text: 'bidirekt can-i-deploy petstore_api --version 2.0.0 --environment production',
@@ -40,7 +34,7 @@ export const SCRIPT: Array<ScriptLine> = [
     text: '      · GET /pets/* response 200 at "$.status" (petstore_web: Pet.status)',
     exitCode: 1,
   },
-  { kind: 'step', text: 'Step 5 of 6 — ', step: 'Fix the contract' },
+  { kind: 'step', text: '', step: 'Fix the contract and check 3.0.0' },
   { kind: 'command', text: 'vim contracts/petstore_api.yaml' },
   { kind: 'added', text: '+       status:' },
   { kind: 'added', text: '+         type: string' },
@@ -55,7 +49,7 @@ export const SCRIPT: Array<ScriptLine> = [
   },
   { kind: 'passed', text: 'petstore_api 3.0.0 can be deployed to production' },
   { kind: 'output', text: 'compared with: petstore_web', exitCode: 0 },
-  { kind: 'step', text: 'In CI — ', step: 'Deploy and record it' },
+  { kind: 'step', text: '', step: 'In CI: deploy and record it' },
   { kind: 'command', text: './deploy.sh' },
   {
     kind: 'command',
