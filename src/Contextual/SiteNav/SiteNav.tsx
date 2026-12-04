@@ -36,6 +36,9 @@ export function SiteNav() {
               github
               <Arrow direction="external" />
             </a>
+            <a href="/sign-in/" className={`${NAV_LINK} max-[480px]:hidden`}>
+              sign in
+            </a>
           </div>
           <a
             href="/#try"
