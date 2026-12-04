@@ -75,8 +75,9 @@ export function DemoTerminal() {
 
   useEffect(() => {
     const element = screen.current
-    if (element !== null) element.scrollTop = element.scrollHeight
-  }, [shown, typed])
+    if (!animated || element === null) return
+    element.scrollTop = element.scrollHeight
+  }, [animated, shown, typed])
 
   function replay() {
     setShown(0)
@@ -94,11 +95,11 @@ export function DemoTerminal() {
       className={pane().root({ className: 'overflow-hidden text-left' })}
     >
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
-        <span className="font-mono text-[12px] text-muted">
+        <span className="min-w-0 truncate font-mono text-[12px] text-muted">
           ~/petstore-example
         </span>
-        <div className="flex items-center gap-2">
-          {exitCode !== undefined && <ExitChip code={exitCode} />}
+        <div className="flex shrink-0 items-center gap-2">
+          {animated && exitCode !== undefined && <ExitChip code={exitCode} />}
           {animated && (
             <>
               <button
