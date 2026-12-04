@@ -11,22 +11,19 @@ export type StepPlayer = {
   animated: boolean
   root: RefObject<HTMLElement | null>
   show: (index: number) => void
-  togglePlaying: () => void
-  replay: () => void
 }
 
-export function useStepPlayer({ autoplay }: { autoplay: boolean }): StepPlayer {
+export function useStepPlayer(): StepPlayer {
   const [index, setIndex] = useState(LAST)
   const [animated, setAnimated] = useState(false)
-  const [paused, setPaused] = useState(!autoplay)
   const [visible, setVisible] = useState(true)
   const root = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
     if (window.matchMedia(REDUCED_MOTION).matches) return
     setAnimated(true)
-    if (autoplay) setIndex(0)
-  }, [autoplay])
+    setIndex(0)
+  }, [])
 
   useEffect(() => {
     const element = root.current
@@ -38,7 +35,7 @@ export function useStepPlayer({ autoplay }: { autoplay: boolean }): StepPlayer {
     return () => observer.disconnect()
   }, [])
 
-  const playing = animated && !paused && visible
+  const playing = animated && visible
 
   useEffect(() => {
     if (!playing) return
@@ -55,13 +52,5 @@ export function useStepPlayer({ autoplay }: { autoplay: boolean }): StepPlayer {
     animated,
     root,
     show: setIndex,
-    togglePlaying: () => {
-      if (paused && index === LAST) setIndex(0)
-      setPaused(!paused)
-    },
-    replay: () => {
-      setIndex(0)
-      setPaused(false)
-    },
   }
 }

@@ -236,7 +236,7 @@
       },
       "code-label": {
         "displayName": "Code label",
-        "purpose": "Pane headers and exit chips."
+        "purpose": "Pane headers."
       }
     },
     "shadows": [
@@ -330,14 +330,6 @@
       "css": ".ds-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px;border-bottom:1px solid var(--color-line)}.ds-tabs button{cursor:pointer;border:0;background:transparent;border-radius:8px;padding:6px 12px;font:500 14px var(--font-sans);color:var(--color-muted);white-space:nowrap;transition:color .15s ease-out,background-color .15s ease-out}.ds-tabs button:hover{color:var(--color-primary)}.ds-tabs button[aria-selected=true]{background:var(--color-raised);color:var(--color-primary)}.ds-tabs button:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}"
     },
     {
-      "name": "Exit Chip",
-      "kind": "chip",
-      "refersTo": "exit-chip-failure",
-      "description": "Exit code of a can-i-deploy run; the only place verdict color sits on a fill.",
-      "html": "<span class=\"ds-chip ds-chip-fail\">exit 1</span> <span class=\"ds-chip ds-chip-pass\">exit 0</span>",
-      "css": ".ds-chip{display:inline-block;border-radius:9999px;padding:2px 8px;font:500 12px var(--font-mono)}.ds-chip-fail{background:var(--color-failure-bg);color:var(--color-failure)}.ds-chip-pass{background:rgba(63,185,80,.12);color:var(--color-success)}"
-    },
-    {
       "name": "Copy Command",
       "kind": "input",
       "refersTo": "copy-command",
@@ -349,7 +341,7 @@
       "name": "Demo Terminal",
       "kind": "card",
       "refersTo": "pane",
-      "description": "The hero's product panel: replays the petstore demo (commands typed, verdicts in green or red), scrolling with the typing, with Pause and Replay; full transcript under reduced motion.",
+      "description": "The hero's product panel: replays the petstore demo (commands typed, verdicts in green or red), scrolling with the typing, looping forever with no controls; full transcript under reduced motion.",
       "html": "<section class=\"ds-pane\"><div class=\"ds-split\"><div><div class=\"ds-pane-head\">petstore_api.yaml · 2.0.0</div><pre class=\"ds-diff\"><span><i> </i><b>properties:</b></span><span class=\"rm\"><i>-</i><b>  status:</b></span><span class=\"rm\"><i>-</i><b>    type: string</b></span></pre></div><div class=\"ds-report-side\"><div class=\"ds-pane-head\">can-i-deploy <span class=\"ds-chip-f\">exit 1</span></div><pre class=\"ds-report\"><span class=\"m\">$</span> <span class=\"p\">bidirekt can-i-deploy petstore_api</span>\n<span class=\"f\">petstore_api 2.0.0 cannot be deployed to production</span>\n  Pet.status — petstore_web reads it\n<span class=\"p\">    → petstore_api: provide it</span></pre></div></div></section>",
       "css": ".ds-pane{overflow:hidden;border:1px solid var(--color-line);border-radius:12px;background:var(--color-pane);box-shadow:inset 0 1px 0 var(--color-sheen)}.ds-split{display:grid;grid-template-columns:2fr 3fr}.ds-split>div:first-child{border-right:1px solid var(--color-line)}.ds-report-side{background:var(--color-page)}.ds-pane-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--color-line);font:400 12px var(--font-mono);color:var(--color-muted)}.ds-chip-f{border-radius:9999px;padding:2px 8px;background:var(--color-failure-bg);color:var(--color-failure);font-weight:500}.ds-diff,.ds-report{margin:0;padding:12px 0;font:400 13px/1.75 var(--font-mono);white-space:pre-wrap}.ds-diff span{display:grid;grid-template-columns:2ch 1fr;gap:8px;padding:0 16px;color:var(--color-secondary)}.ds-diff i{font-style:normal;color:var(--color-muted)}.ds-diff b{font-weight:400}.ds-diff .rm{background:var(--color-failure-bg)}.ds-diff .rm i{color:var(--color-failure)}.ds-diff .rm b{opacity:.7}.ds-report{padding:12px 16px;color:var(--color-secondary)}.ds-report .m{color:var(--color-muted)}.ds-report .p{color:var(--color-primary)}.ds-report .f{color:var(--color-failure)}@media (max-width:900px){.ds-split{grid-template-columns:1fr}.ds-split>div:first-child{border-right:0;border-bottom:1px solid var(--color-line)}}"
     }

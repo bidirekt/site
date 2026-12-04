@@ -143,7 +143,7 @@ const listText = tv({
 })
 
 export function DeploySequence() {
-  const player = useStepPlayer({ autoplay: true })
+  const player = useStepPlayer()
   const reached = STEPS.slice(0, player.index + 1).map((step) => step.id)
   const shown = MESSAGES.map((message) => reached.includes(message.step))
   const blocked =

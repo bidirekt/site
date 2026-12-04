@@ -1,5 +1,4 @@
 import { pane } from '#/Components/Pane'
-import { ExitChip } from '../ExitChip'
 import { SectionHeading } from '../SectionHeading'
 import { YamlBlock } from '../YamlBlock'
 
@@ -65,11 +64,10 @@ export function CiGate() {
           aria-label="A run where petstore_api 2.0.0 breaks petstore_web"
           className={slots.root({ className: 'self-start overflow-hidden' })}
         >
-          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+          <div className="border-b border-line px-4 py-2">
             <span className="font-mono text-[12px] text-muted">
               deploy · petstore_api 2.0.0
             </span>
-            <ExitChip code={1} />
           </div>
           <ol className="px-4 py-3 font-mono text-[13px] leading-[1.75]">
             {RUN.map((step) => (

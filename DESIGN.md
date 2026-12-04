@@ -121,17 +121,6 @@ components:
     textColor: '{colors.primary}'
     rounded: '{rounded.control}'
     padding: '10px 16px'
-  exit-chip-failure:
-    backgroundColor: '{colors.failure-bg}'
-    textColor: '{colors.failure}'
-    typography: '{typography.code-label}'
-    rounded: '{rounded.pill}'
-    padding: '2px 8px'
-  exit-chip-success:
-    textColor: '{colors.success}'
-    typography: '{typography.code-label}'
-    rounded: '{rounded.pill}'
-    padding: '2px 8px'
 ---
 
 # Design System: Bidirekt
@@ -179,8 +168,8 @@ A neutral grey ladder on pure black, one emoji-yellow accent, and a green/red pa
 
 ### Tertiary
 
-- **Pass Green** (success): the "can be deployed" verdict line, `exit 0` chip (12% tint behind), added diff lines (10% tint behind, green `+`).
-- **Break Red** (failure, failure-bg): the "cannot be deployed" verdict line, `exit 1` chip, removed diff lines (tinted row, red `-`, text at 70%), error code blocks in docs.
+- **Pass Green** (success): the "can be deployed" verdict line, added diff lines (10% tint behind, green `+`).
+- **Break Red** (failure, failure-bg): the "cannot be deployed" verdict line, removed diff lines (tinted row, red `-`, text at 70%), error code blocks in docs.
 
 ### Named Rules
 
@@ -208,7 +197,7 @@ A neutral grey ladder on pure black, one emoji-yellow accent, and a green/red pa
 - **Body** (400, 16px, 1.6; docs prose 1.7, max 70ch): all running text.
 - **Label** (500, 14px): buttons, tabs, nav links, table headers.
 - **Code** (Geist Mono 400, 13px, 1.75): YAML, reports, SDK code, commands inside panes; 13.5px in docs code blocks.
-- **Code label** (Geist Mono 500, 12px): pane headers (file name, `can-i-deploy`), exit chips.
+- **Code label** (Geist Mono 500, 12px): pane headers (file name, `can-i-deploy`).
 
 Docs markdown headings below the article title (h2 28px, h3 20px, h4 16px, all 600) are set in Geist Sans, not Bricolage, so long references stay quiet.
 
@@ -244,7 +233,7 @@ Flat. Depth is tonal: Void Black page, Pane Black surfaces, Raised Graphite for 
 
 ## Shapes
 
-Softly squared. Panes 12px, controls (buttons, copy field, standalone code snippets) 10px, tabs and step items 8px, inline code 4px, exit chips fully round. Every container carries a 1px Hairline border; dividers inside panes are the same hairline. Arrows are drawn 16px SVG strokes (1.5px, round caps), sized to 0.85em of the text they follow.
+Softly squared. Panes 12px, controls (buttons, copy field, standalone code snippets) 10px, tabs and step items 8px, inline code 4px. Every container carries a 1px Hairline border; dividers inside panes are the same hairline. Arrows are drawn 16px SVG strokes (1.5px, round caps), sized to 0.85em of the text they follow.
 
 ## Components
 
@@ -259,8 +248,6 @@ Quiet, compact, label-sized.
 - **Press:** every pressable scales to 0.97 on active with a 150ms ease-out color and scale transition; hover only fires on fine pointers; reduced motion removes the transition.
 
 ### Chips
-
-- **Exit chip:** Geist Mono 12px/500 `exit 0` or `exit 1`, fully round, Pass Green on a 12% green tint or Break Red on the failure tint. It sits right-aligned in a report pane header.
 
 ### Cards / Containers
 
@@ -284,7 +271,7 @@ YAML in Geist Mono at 13px/1.75: keys in Smoke, colons in Ash, values in Ink. Li
 
 ### Demo Terminal (signature)
 
-The hero's product panel: a Pane headed by the working folder, the current exit chip, and Pause and Replay controls. It replays the petstore demo on its own: commands type out after an Ash `$` in Ink, step titles in Ash with the step name in Ink sans, verdict lines in Pass Green or Break Red, fix lines (`â`) in Ink, added contract lines in Pass Green, the rest in Smoke. The screen scrolls with the typing so the newest line stays in view; it pauses when off screen and loops after 5s. Under reduced motion it shows the full transcript with no controls.
+The hero's product panel: a Pane headed by the working folder, with no controls. It replays the petstore demo on its own: commands type out after an Ash `$` in Ink, step titles in Ash with the step name in Ink sans, verdict lines in Pass Green or Break Red, fix lines (`â`) in Ink, added contract lines in Pass Green, the rest in Smoke. The screen scrolls with the typing so the newest line stays in view; it pauses when off screen and loops after 5s, forever. Under reduced motion it shows the full transcript.
 
 ### Protocol Strip and Brand Icons
 
@@ -292,11 +279,11 @@ A slim row under the hero: "Contracts for" in Ash, then REST, GraphQL and OpenAP
 
 ### Flow Diagram (signature)
 
-The "what it is" panel tells one change end to end in two lanes. `petstore_web` (consumer) and `petstore_api` (provider) each run dev â CI, meet at the broker and leave for production. A floating PR card rides each lane: `#142 Show vaccination badge` reads two new fields, and `#88 Send vaccination fields` ships them. Cards are Raised panes with an Ash mono number, a status at the right, an Ink sans title and two field pips. They move by CSS `transform` on a `<g>` that has no `transform` attribute, since a CSS transform on a translated group drops its translate. Nodes are Page squares with a 1.6px stroke icon. The active node steps up to Raised with an Ink stroke. Lit wires draw in with `pathLength` dash offsets. The broker answers with a stroke transition to Break Red or Pass Green and one fading ring, never a shake. The consumer card parks red, "waiting on petstore_api", until the provider deploys. Under the diagram sit the caption, eleven step segments (the current one fills over its duration) and the step's CLI output, copied from a real run of `bidirekt` against a broker. No `exit` lines, since the CLI never prints them; the verdict colour carries the result. Pause and Replay sit top right, and the component pauses when off screen. Lanes run left to right above 720px and top to bottom below. Reduced motion shows the final step with no controls. The story data lives in `src/Components/DeployStory`, shared with the Deploy Sequence.
+The "what it is" panel tells one change end to end in two lanes. `petstore_web` (consumer) and `petstore_api` (provider) each run dev â CI, meet at the broker and leave for production. A floating PR card rides each lane: `#142 Show vaccination badge` reads two new fields, and `#88 Send vaccination fields` ships them. Cards are Raised panes with an Ash mono number, a status at the right, an Ink sans title and two field pips. They move by CSS `transform` on a `<g>` that has no `transform` attribute, since a CSS transform on a translated group drops its translate. Nodes are Page squares with a 1.6px stroke icon. The active node steps up to Raised with an Ink stroke. Lit wires draw in with `pathLength` dash offsets. The broker answers with a stroke transition to Break Red or Pass Green and one fading ring, never a shake. The consumer card parks red, "waiting on petstore_api", until the provider deploys. Under the diagram sit the caption, eleven step segments (the current one fills over its duration) and the step's CLI output, copied from a real run of `bidirekt` against a broker. No `exit` lines, since the CLI never prints them; the verdict colour carries the result. It has no Pause or Replay; it loops forever and pauses only when off screen. Lanes run left to right above 720px and top to bottom below. Reduced motion shows the final step with no controls. The story data lives in `src/Components/DeployStory`, shared with the Deploy Sequence.
 
 ### Deploy Sequence
 
-The docs version of the same story ("How the broker works"), placed by a ` ```diagram ` fence whose body is `deploy-sequence`. It is a sequence diagram with lanes `petstore_web`, `petstore_api`, CI, Broker and production. Requests point right and answers come back left. PRs are Raised notes on their lane, never self-arrows. A dashed Break Red band marks the time `petstore_web` is blocked. It plays on its own like the home panel, with the same Pause, Replay, step segments and CLI output. Below 640px it becomes a list of messages, the route in Ash above each message.
+The docs version of the same story ("How the broker works"), placed by a ` ```diagram ` fence whose body is `deploy-sequence`. It is a sequence diagram with lanes `petstore_web`, `petstore_api`, CI, Broker and production. Requests point right and answers come back left. PRs are Raised notes on their lane, never self-arrows. A dashed Break Red band marks the time `petstore_web` is blocked. It plays on its own like the home panel, with the same step segments and CLI output, and no Pause or Replay. Below 640px it becomes a list of messages, the route in Ash above each message.
 
 ### Copy Command
 
