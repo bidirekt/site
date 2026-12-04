@@ -9,7 +9,13 @@ The demo runs the petstore example on your machine. A provider, `petstore_api`, 
 $ curl -sL bidirekt.com/demo | sh
 ```
 
-The script checks for `docker` and `docker compose`, asks where to put the example (`./petstore-example` by default; without a terminal it takes the default), downloads the current version of https://github.com/bidirekt/petstore-example there and runs its `demo.sh`. A folder that already holds the example is replaced by the current version. Any other folder that exists stops it with `<folder> exists and is not the petstore example; pick another folder.`, and nothing in it changes.
+The script checks for `docker` and `docker compose`, asks where to put the example (`./petstore-example` by default; without a terminal it takes the default), downloads https://github.com/bidirekt/petstore-example there, at the commit the script pins, and runs its `demo.sh`. A folder that already holds the example is replaced by that version. Any other folder that exists stops it with `<folder> exists and is not the petstore example; pick another folder.`, and nothing in it changes.
+
+To run it without the question, for a coding agent or a CI runner, give the folder as an argument or in `BIDIREKT_DEMO_DIR`:
+
+```
+$ curl -sL bidirekt.com/demo | sh -s -- ./petstore-example
+```
 
 ## The six steps
 

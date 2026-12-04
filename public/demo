@@ -1,8 +1,11 @@
 #!/bin/sh
 # Runs the Bidirekt petstore demo: curl -sL bidirekt.com/demo | sh
+# Without a prompt: curl -sL bidirekt.com/demo | sh -s -- ./my-folder, or BIDIREKT_DEMO_DIR=./my-folder
 set -eu
 
-TARBALL_URL=https://codeload.github.com/bidirekt/petstore-example/tar.gz/refs/heads/main
+# Pinned to a petstore-example commit, which has no tags, so changes on its main never reach this script.
+EXAMPLE_COMMIT=e658764612429d666fa31ff7f776c4aa37146cb4
+TARBALL_URL=https://codeload.github.com/bidirekt/petstore-example/tar.gz/$EXAMPLE_COMMIT
 DEFAULT_DIR=./petstore-example
 
 fail() {
@@ -11,9 +14,10 @@ fail() {
 }
 
 # Asks on /dev/tty because stdin is this script when it is piped to sh.
+# A folder given as an argument or in BIDIREKT_DEMO_DIR skips the question.
 ask_dir() {
-  answer=
-  if (: </dev/tty) 2>/dev/null; then
+  answer=${1:-${BIDIREKT_DEMO_DIR:-}}
+  if [ -z "$answer" ] && (: </dev/tty) 2>/dev/null; then
     printf 'Where should the example go? [%s] ' "$DEFAULT_DIR" >/dev/tty
     read -r answer </dev/tty || answer=
   fi
@@ -33,7 +37,7 @@ main() {
   docker compose version >/dev/null 2>&1 ||
     fail "docker compose is not available. Get it at https://docs.docker.com/compose/install/"
 
-  ask_dir
+  ask_dir "$@"
 
   # try.sh marks the example from before demo.sh.
   if [ -e "$dir" ] && [ ! -f "$dir/demo.sh" ] && [ ! -f "$dir/try.sh" ]; then
@@ -68,4 +72,4 @@ main() {
   exec ./demo.sh
 }
 
-main
+main "$@"
