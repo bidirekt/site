@@ -12,6 +12,18 @@ export const REPOS = [
   'go-sdk',
 ] as const
 
+const REPO_NAME: Record<Repo, string> = {
+  cli: 'cli',
+  broker: 'bidirekt',
+  'typescript-sdk': 'typescript-sdk',
+  'php-sdk': 'php-sdk',
+  'go-sdk': 'go-sdk',
+}
+
+export function repoName(repo: Repo): string {
+  return REPO_NAME[repo]
+}
+
 type GitHubRelease = { tag_name?: unknown; html_url?: unknown }
 
 export function useLatestReleases(): Array<LatestRelease> {
@@ -38,7 +50,7 @@ export function useLatestReleases(): Array<LatestRelease> {
 async function fetchLatestRelease(repo: Repo): Promise<LatestRelease | null> {
   try {
     const response = await fetch(
-      `https://api.github.com/repos/bidirekt/${repo}/releases/latest`,
+      `https://api.github.com/repos/bidirekt/${repoName(repo)}/releases/latest`,
     )
     if (!response.ok) return null
     const release = (await response.json()) as GitHubRelease

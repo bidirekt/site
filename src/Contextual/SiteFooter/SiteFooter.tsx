@@ -1,7 +1,7 @@
 import { Fragment } from 'react'
 import type { ReactNode } from 'react'
 import { CookieSettingsButton } from '#/Contextual/CookieBanner'
-import { REPOS, useLatestReleases } from './useLatestReleases'
+import { REPOS, repoName, useLatestReleases } from './useLatestReleases'
 import type { LatestRelease, Repo } from './useLatestReleases'
 
 const GITHUB_URL = 'https://github.com/bidirekt'
@@ -91,5 +91,5 @@ function ExternalLink({
 }
 
 function releasesUrl(repo: Repo): string {
-  return `${GITHUB_URL}/${repo}/releases`
+  return `${GITHUB_URL}/${repoName(repo)}/releases`
 }

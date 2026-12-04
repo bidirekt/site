@@ -5,7 +5,7 @@ description: How to start the broker and Postgres on your machine with Docker Co
 
 ## Local
 
-To try Bidirekt on your machine, `docker-compose.yaml` in https://github.com/bidirekt/broker starts Postgres and the broker on `localhost:8080`:
+To try Bidirekt on your machine, `docker-compose.yaml` in https://github.com/bidirekt/bidirekt starts Postgres and the broker on `localhost:8080`:
 
 ```yaml
 # Local use only: fixed credentials, broker exposed on localhost:8080.
@@ -47,7 +47,7 @@ volumes:
 In an empty folder:
 
 ```
-$ curl -O https://raw.githubusercontent.com/bidirekt/broker/v0.7.1/docker-compose.yaml
+$ curl -O https://raw.githubusercontent.com/bidirekt/bidirekt/v0.7.1/docker-compose.yaml
 $ docker compose up -d
 $ curl -s http://localhost:8080/health
 {"status":"ok","brokerVersion":"0.7.1","apiVersion":2}
@@ -95,11 +95,11 @@ The broker migrates its database when it starts; [Upgrade](#homebrew) has the st
 
 ## Without Docker
 
-Every release at https://github.com/bidirekt/broker/releases also has the broker as a binary, `bidirekt-broker_<version>_<os>_<arch>.tar.gz`, for `linux` and `darwin` in `amd64` and `arm64`, next to `checksums.txt`. Check the archive before extracting it, then run the binary with the [variables](#production) the image takes:
+Every release at https://github.com/bidirekt/bidirekt/releases also has the broker as a binary, `bidirekt-broker_<version>_<os>_<arch>.tar.gz`, for `linux` and `darwin` in `amd64` and `arm64`, next to `checksums.txt`. Check the archive before extracting it, then run the binary with the [variables](#production) the image takes:
 
 ```
-$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.1/bidirekt-broker_0.7.1_linux_amd64.tar.gz
-$ curl -sSfLO https://github.com/bidirekt/broker/releases/download/v0.7.1/checksums.txt
+$ curl -sSfLO https://github.com/bidirekt/bidirekt/releases/download/v0.7.1/bidirekt-broker_0.7.1_linux_amd64.tar.gz
+$ curl -sSfLO https://github.com/bidirekt/bidirekt/releases/download/v0.7.1/checksums.txt
 $ sha256sum --check --ignore-missing checksums.txt
 bidirekt-broker_0.7.1_linux_amd64.tar.gz: OK
 $ tar -xzf bidirekt-broker_0.7.1_linux_amd64.tar.gz bidirekt-broker
@@ -216,7 +216,7 @@ Behind a proxy, every request reaches the broker from the proxy's address, so th
 
 ## Upgrade
 
-The broker migrates its database when it starts, and a migration does not go back. Back the database up before every upgrade, and keep the backup until the new version runs. The releases are listed at https://github.com/bidirekt/broker/releases.
+The broker migrates its database when it starts, and a migration does not go back. Back the database up before every upgrade, and keep the backup until the new version runs. The releases are listed at https://github.com/bidirekt/bidirekt/releases.
 
 ```
 $ pg_dump --format=custom --file=bidirekt-$(date +%Y%m%d).dump 'postgres://bidirekt:<password>@db.example.com:5432/bidirekt'

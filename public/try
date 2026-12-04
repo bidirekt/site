@@ -4,7 +4,7 @@ set -eu
 
 CLI_VERSION=v0.7.0
 # Pinned to the broker v0.7.1 and CLI v0.7.0 releases, so changes on main never reach this script.
-COMPOSE_URL=https://raw.githubusercontent.com/bidirekt/broker/v0.7.1/docker-compose.yaml
+COMPOSE_URL=https://raw.githubusercontent.com/bidirekt/bidirekt/v0.7.1/docker-compose.yaml
 INSTALL_URL=https://raw.githubusercontent.com/bidirekt/cli/v0.7.0/install.sh
 # install.sh's default directory, which may be off PATH.
 BIN_DIR=$HOME/.local/bin
