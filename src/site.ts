@@ -1,7 +1,6 @@
 export const SITE_URL = 'https://bidirekt.com'
 
-export const HOSTED_WAITLIST_URL =
-  'https://forms.gle/REPLACE-WITH-THE-GOOGLE-FORM'
+export const HOSTED_WAITLIST_URL = 'https://forms.gle/JBhccKrq46b3BpXn6'
 
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
 

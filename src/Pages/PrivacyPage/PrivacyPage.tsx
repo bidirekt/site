@@ -92,7 +92,8 @@ export function PrivacyPage() {
             <p className={PANE_TEXT}>
               The Get notified button on the pricing page opens a Google Form.
               What you fill in there, your email included, is kept in Google
-              Forms and used only to tell you when the hosted broker is ready.
+              Forms and used to tell you when the hosted broker is ready and to
+              shape it.
             </p>
             <p className={PANE_TEXT}>
               The site is hosted on GitHub Pages and served through Cloudflare,
