@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-6 pt-16 pb-16 text-center min-[721px]:pt-28 min-[721px]:pb-24"
+      className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-6 pt-12 pb-16 text-center min-[721px]:pt-16 min-[721px]:pb-24"
     >
       <h1
         id="hero-title"
@@ -40,7 +40,7 @@ export function Hero() {
           <Arrow direction="right" />
         </a>
       </div>
-      <div className="mt-10 w-full max-w-[1120px]">
+      <div className="mt-6 w-full max-w-[1120px]">
         <DemoTerminal />
         <p className="mt-3 text-[13px] text-muted">
           Output of the petstore demo. The deploy and record-deployment lines
