@@ -98,7 +98,9 @@ export function PricingPage() {
   return (
     <main className="flex min-h-svh flex-col">
       <SiteNav />
-      <section className={`${CONTENT} pt-12 pb-16 md:pt-24 md:pb-[88px]`}>
+      <section
+        className={`${CONTENT} grid-backdrop pt-12 pb-16 md:pt-24 md:pb-[88px]`}
+      >
         <h1 className="mb-4 max-w-[18ch] font-display text-[clamp(34px,4.6vw,52px)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance text-primary">
           Run it yourself, or let us run it.
         </h1>

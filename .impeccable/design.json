@@ -6,7 +6,7 @@
     "colorMeta": {
       "accent": {
         "role": "primary",
-        "displayName": "Signal White",
+        "displayName": "Signal Yellow",
         "tonalRamp": [
           "oklch(15% 0.000 0)",
           "oklch(25% 0.000 0)",
@@ -296,7 +296,7 @@
       "refersTo": "button-primary",
       "description": "The one filled action per view: Read the docs, Try it.",
       "html": "<button class=\"ds-btn-primary\">Read the docs</button>",
-      "css": ".ds-btn-primary{display:inline-block;cursor:pointer;white-space:nowrap;border:1px solid var(--color-primary);background:var(--color-primary);color:var(--color-page);border-radius:10px;padding:8px 14px;font:500 14px/1.45 var(--font-sans);transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out,scale .15s ease-out}.ds-btn-primary:hover{background:var(--color-accent);border-color:var(--color-accent)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}.ds-btn-primary:active{scale:.97}"
+      "css": ".ds-btn-primary{display:inline-block;cursor:pointer;white-space:nowrap;border:1px solid var(--color-accent);background:var(--color-accent);color:var(--color-page);border-radius:10px;padding:8px 14px;font:500 14px/1.45 var(--font-sans);transition:color .15s ease-out,background-color .15s ease-out,border-color .15s ease-out,scale .15s ease-out}.ds-btn-primary:hover{background:var(--color-accent-hover);border-color:var(--color-accent-hover)}.ds-btn-primary:focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}.ds-btn-primary:active{scale:.97}"
     },
     {
       "name": "Secondary Button",
@@ -319,7 +319,7 @@
       "kind": "nav",
       "description": "Sticky translucent bar with wordmark, lowercase links and a compact Try it.",
       "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\"><span aria-hidden=\"true\">🤝</span>bidirekt</a><div class=\"ds-nav-links\"><a href=\"#\">docs</a><a href=\"#\">sdks</a><a href=\"#\">github<svg viewBox=\"0 0 16 16\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11l6-6M6 5h5v5\"/></svg></a><a class=\"ds-nav-cta\" href=\"#\">Try it</a></div></nav>",
-      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}.ds-nav-brand{display:flex;align-items:center;gap:10px;font:600 19px var(--font-display);letter-spacing:-.02em;color:var(--color-primary);text-decoration:none}.ds-nav-links{display:flex;align-items:center;gap:24px;font:400 14px var(--font-sans)}.ds-nav-links a{color:var(--color-secondary);text-decoration:none;transition:color .15s ease-out}.ds-nav-links a:hover{color:var(--color-primary)}.ds-nav-links svg{margin-left:4px;vertical-align:-1px}.ds-nav-links a.ds-nav-cta{background:var(--color-primary);color:var(--color-page);border-radius:10px;padding:6px 14px;font-weight:500}.ds-nav-links a.ds-nav-cta:hover{background:var(--color-accent);color:var(--color-page)}"
+      "css": ".ds-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 16px;background:rgba(0,0,0,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--color-line)}.ds-nav-brand{display:flex;align-items:center;gap:10px;font:600 19px var(--font-display);letter-spacing:-.02em;color:var(--color-primary);text-decoration:none}.ds-nav-links{display:flex;align-items:center;gap:24px;font:400 14px var(--font-sans)}.ds-nav-links a{color:var(--color-secondary);text-decoration:none;transition:color .15s ease-out}.ds-nav-links a:hover{color:var(--color-primary)}.ds-nav-links svg{margin-left:4px;vertical-align:-1px}.ds-nav-links a.ds-nav-cta{background:var(--color-accent);color:var(--color-page);border-radius:10px;padding:6px 14px;font-weight:500}.ds-nav-links a.ds-nav-cta:hover{background:var(--color-accent-hover);color:var(--color-page)}"
     },
     {
       "name": "Tabs",
@@ -356,10 +356,11 @@
   ],
   "narrative": {
     "northStar": "The Verdict on Black",
-    "overview": "The developer-tool category standard, played straight and finished to a high craft bar. A pure black ground, near-black panes edged by hairlines, near-white type, and nothing that glows. The product proves itself with real artefacts: YAML contracts shown as diffs, `can-i-deploy` reports with their exit codes, real SDK code. Decoration never stands in for evidence.\n\nDensity is calm on the marketing surface (wide section padding, centered hero, one 1120px column) and tighter inside panes, where monospace text runs at 13px with generous line height so a report reads like a terminal. Docs share every token and component; they only swap the centered marketing column for a sidebar, article and table of contents.\n\nColor carries meaning only once: green and red belong to the deploy verdict. Everything else is a step on the grey ladder, with white as the single accent for focus, selection, active state and link underlines.",
+    "overview": "The developer-tool category standard, played straight and finished to a high craft bar. A pure black ground, near-black panes edged by hairlines, near-white type, and nothing that glows. The product proves itself with real artefacts: YAML contracts shown as diffs, `can-i-deploy` reports with their exit codes, real SDK code. Decoration never stands in for evidence.\n\nDensity is calm on the marketing surface (wide section padding, centered hero, one 1120px column) and tighter inside panes, where monospace text runs at 13px with generous line height so a report reads like a terminal. Docs share every token and component; they only swap the centered marketing column for a sidebar, article and table of contents.\n\nColor carries meaning only once: green and red belong to the deploy verdict. Everything else is a step on the grey ladder, with the emoji yellow as the single accent for the primary action, focus, selection, active state and link underlines.",
     "keyCharacteristics": [
       "Pure black page, near-black panes, 1px translucent white hairlines.",
-      "White is the only accent; no hue outside the verdict pair.",
+      "Emoji yellow is the only accent; no other hue outside the verdict pair.",
+      "A faint square grid behind the hero and the closing call, fading out from the middle.",
       "Bricolage Grotesque for headings, Geist Sans for prose and controls, Geist Mono for anything a machine reads.",
       "Real contracts and real command output as the imagery.",
       "Flat depth: tonal steps plus a 1px inner top sheen, no drop shadows."
@@ -371,8 +372,8 @@
         "section": "colors"
       },
       {
-        "name": "The One White Rule",
-        "body": "The only accent is white. Emphasis comes from moving up the grey ladder (muted, secondary, primary, accent), never from adding a hue.",
+        "name": "The One Yellow Rule",
+        "body": "The only accent is the emoji yellow, and it stays rare: one primary button per view, plus focus, selection, active items and link underlines. Emphasis in text comes from moving up the grey ladder (muted, secondary, primary), never from adding a hue.",
         "section": "colors"
       },
       {
@@ -389,18 +390,23 @@
         "name": "The No Glow Rule",
         "body": "No drop shadows, no colored glows, no gradients behind content. A surface is separated from its ground by one tonal step and a hairline.",
         "section": "elevation"
+      },
+      {
+        "name": "The Grid Backdrop Rule",
+        "body": "The landing hero, the landing closing call and the pricing hero sit on a 40px square grid of 1px Grid lines, masked by a radial fade so it disappears toward the edges (grid-backdrop in src/styles.css). Nowhere else: never behind code panes, tables or docs.",
+        "section": "elevation"
       }
     ],
     "dos": [
       "Do separate every surface from its ground with one tonal step plus a 1px Hairline (rgba(255,255,255,0.08)).",
       "Do show the product with real contracts, real `can-i-deploy` output and real SDK code, in Geist Mono.",
       "Do keep green and red to verdicts, exit codes and diff rows.",
-      "Do step emphasis up the grey ladder (Ash, Smoke, Ink, Signal White) instead of adding color.",
+      "Do step emphasis up the grey ladder (Ash, Smoke, Ink) instead of adding color.",
       "Do keep 16px side gutters and reflow (stack, wrap, relabel) rather than scroll sideways.",
       "Do give every pressable the 0.97 press scale and fine-pointer-only hover."
     ],
     "donts": [
-      "Don't introduce a second accent hue; white is the only accent.",
+      "Don't introduce a second accent hue; the emoji yellow is the only accent.",
       "Don't add drop shadows, glows or gradients; the inner Sheen is the only shadow.",
       "Don't set body, labels or buttons in Bricolage Grotesque.",
       "Don't invent customers, logos, testimonials or usage numbers as social proof.",

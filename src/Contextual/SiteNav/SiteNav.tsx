@@ -39,7 +39,7 @@ export function SiteNav() {
           </div>
           <a
             href="/#try"
-            className="pressable rounded-[10px] bg-primary px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap text-page hover:bg-white"
+            className="pressable rounded-[10px] bg-accent px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap text-page hover:bg-accent-hover"
           >
             Try it
           </a>

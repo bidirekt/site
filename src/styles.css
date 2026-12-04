@@ -20,6 +20,28 @@
   @apply transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] motion-reduce:transition-none;
 }
 
+@utility grid-backdrop {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-position: center top;
+    mask-image: radial-gradient(
+      ellipse 70% 80% at 50% 40%,
+      #000 30%,
+      transparent 80%
+    );
+  }
+}
+
 * {
   box-sizing: border-box;
   scrollbar-width: thin;

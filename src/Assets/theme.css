@@ -9,7 +9,9 @@
   --color-primary: #ededed;
   --color-secondary: #a1a1a1;
   --color-muted: #8a8a8a;
-  --color-accent: #ffffff;
+  --color-accent: #ffd45e;
+  --color-accent-hover: #ffe08a;
+  --color-grid: rgba(255, 255, 255, 0.06);
   --color-success: #3fb950;
   --color-failure: #f85149;
   --color-failure-bg: rgba(248, 81, 73, 0.12);

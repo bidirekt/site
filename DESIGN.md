@@ -2,7 +2,9 @@
 name: Bidirekt
 description: Know which service your deploy breaks. Contract testing in both directions, without the test environment.
 colors:
-  accent: '#ffffff'
+  accent: '#ffd45e'
+  accent-hover: '#ffe08a'
+  grid: 'rgba(255, 255, 255, 0.06)'
   page: '#000000'
   pane: '#0a0a0a'
   raised: '#141414'
@@ -142,23 +144,25 @@ The developer-tool category standard, played straight and finished to a high cra
 
 Density is calm on the marketing surface (wide section padding, centered hero, one 1120px column) and tighter inside panes, where monospace text runs at 13px with generous line height so a report reads like a terminal. Docs share every token and component; they only swap the centered marketing column for a sidebar, article and table of contents.
 
-Color carries meaning only once: green and red belong to the deploy verdict. Everything else is a step on the grey ladder, with white as the single accent for focus, selection, active state and link underlines.
+Color carries meaning only once: green and red belong to the deploy verdict. Everything else is a step on the grey ladder, with the emoji yellow as the single accent for the primary action, focus, selection, active state and link underlines.
 
 **Key Characteristics:**
 
 - Pure black page, near-black panes, 1px translucent white hairlines.
-- White is the only accent; no hue outside the verdict pair.
+- Emoji yellow is the only accent; no other hue outside the verdict pair.
+- A faint square grid behind the hero and the closing call, fading out from the middle.
 - Bricolage Grotesque for headings, Geist Sans for prose and controls, Geist Mono for anything a machine reads.
 - Real contracts and real command output as the imagery.
 - Flat depth: tonal steps plus a 1px inner top sheen, no drop shadows.
 
 ## Colors
 
-A neutral grey ladder on pure black, one white accent, and a green/red pair reserved for verdicts.
+A neutral grey ladder on pure black, one emoji-yellow accent, and a green/red pair reserved for verdicts.
 
 ### Primary
 
-- **Signal White** (accent): focus outlines, text selection, link underlines and link hover, the active docs sidebar item, the selected command step name, hover fill of the primary button. Never a fill for large areas.
+- **Signal Yellow** (accent, accent-hover): the fill of the primary button and the nav "Try it" (hover lightens to accent-hover), focus outlines, text selection, link underlines and link hover, the active docs sidebar item, the selected command step name. The same yellow as the 🤝 logo. Never a fill for large areas, never a heading or body color.
+- **Grid** (grid): the lines of the hero grid backdrop.
 
 ### Neutral
 
@@ -184,7 +188,7 @@ A neutral grey ladder on pure black, one white accent, and a green/red pair rese
 
 **The Syntax Pastel Rule.** Source code and YAML on the home page and in the docs (TypeScript, JavaScript, PHP, Go, JSON, GraphQL, YAML) are highlighted by one shared tokenizer (`src/highlight.ts`) with five pastel tokens: keywords lavender (`syntax-keyword`), types and schema references blue (`syntax-type`), strings pale yellow (`syntax-string`), decorators and attributes pink (`syntax-decorator`), numbers peach (`syntax-number`); identifiers stay Ink, YAML and JSON keys Smoke, comments Ash, with the `@` tags of a `/** */` comment (`@bidirekt`, `@type`) pink like decorators. Pastels live only inside code panes; never green or red, which stay with verdicts.
 
-**The One White Rule.** The only accent is white. Emphasis comes from moving up the grey ladder (muted, secondary, primary, accent), never from adding a hue.
+**The One Yellow Rule.** The only accent is the emoji yellow, and it stays rare: one primary button per view, plus focus, selection, active items and link underlines. Emphasis in text comes from moving up the grey ladder (muted, secondary, primary), never from adding a hue.
 
 ## Typography
 
@@ -196,11 +200,11 @@ A neutral grey ladder on pure black, one white accent, and a green/red pair rese
 
 ### Hierarchy
 
-- **Display** (700, clamp 44–92px, 0.95, -0.04em): the landing hero headline only, balanced.
-- **Page title** (600, clamp 34–52px, 1.05, -0.035em): the h1 of docs articles, contact and privacy pages.
-- **Headline** (600, clamp 30–44px, 1.1, -0.03em): landing section headings, balanced.
-- **Title** (600, 22–24px, 1.2–1.25, -0.02em): landing sub-headings and the numbered "what it is" cards.
-- **Lede** (400, 17px, 19px on the hero above 720px): section intros in Smoke, max 60–62ch, pretty-wrapped.
+- **Display** (700, clamp 44â92px, 0.95, -0.04em): the landing hero headline only, balanced.
+- **Page title** (600, clamp 34â52px, 1.05, -0.035em): the h1 of docs articles, contact and privacy pages.
+- **Headline** (600, clamp 30â44px, 1.1, -0.03em): landing section headings, balanced.
+- **Title** (600, 22â24px, 1.2â1.25, -0.02em): landing sub-headings and the numbered "what it is" cards.
+- **Lede** (400, 17px, 19px on the hero above 720px): section intros in Smoke, max 60â62ch, pretty-wrapped.
 - **Body** (400, 16px, 1.6; docs prose 1.7, max 70ch): all running text.
 - **Label** (500, 14px): buttons, tabs, nav links, table headers.
 - **Code** (Geist Mono 400, 13px, 1.75): YAML, reports, SDK code, commands inside panes; 13.5px in docs code blocks.
@@ -236,6 +240,8 @@ Flat. Depth is tonal: Void Black page, Pane Black surfaces, Raised Graphite for 
 
 **The No Glow Rule.** No drop shadows, no colored glows, no gradients behind content. A surface is separated from its ground by one tonal step and a hairline.
 
+**The Grid Backdrop Rule.** The landing hero, the landing closing call and the pricing hero sit on a 40px square grid of 1px Grid lines, masked by a radial fade so it disappears toward the edges (`grid-backdrop` in `src/styles.css`). Nowhere else: never behind code panes, tables or docs.
+
 ## Shapes
 
 Softly squared. Panes 12px, controls (buttons, copy field, standalone code snippets) 10px, tabs and step items 8px, inline code 4px, exit chips fully round. Every container carries a 1px Hairline border; dividers inside panes are the same hairline. Arrows are drawn 16px SVG strokes (1.5px, round caps), sized to 0.85em of the text they follow.
@@ -247,7 +253,7 @@ Softly squared. Panes 12px, controls (buttons, copy field, standalone code snipp
 Quiet, compact, label-sized.
 
 - **Shape:** 10px radius, 1px border, 14px/500 label, 8px by 14px (the hero CTA 10px by 16px).
-- **Primary:** Ink fill with Void Black text; hover goes to Signal White fill and border.
+- **Primary:** Signal Yellow fill and border with Void Black text; hover goes to accent-hover.
 - **Secondary:** Pane Black fill, Hairline border, Sheen, Ink text; hover to Hover Graphite.
 - **Ghost:** bare Ash text that turns Ink on hover and focus.
 - **Press:** every pressable scales to 0.97 on active with a 150ms ease-out color and scale transition; hover only fires on fine pointers; reduced motion removes the transition.
@@ -263,9 +269,9 @@ Quiet, compact, label-sized.
 
 ### Navigation
 
-- **Site nav:** sticky, 80% Void Black with 12px backdrop blur and a hairline bottom; the 🤝 mark plus a lowercase `bidirekt` wordmark in Bricolage 19px/600; lowercase 14px Smoke links (docs, sdks, github with external arrow, llms.txt) that turn Ink; a compact primary "Try it" button. Links drop out progressively at 721px and 480px.
+- **Site nav:** sticky, 80% Void Black with 12px backdrop blur and a hairline bottom; the ð¤ mark plus a lowercase `bidirekt` wordmark in Bricolage 19px/600; lowercase 14px Smoke links (docs, sdks, github with external arrow, llms.txt) that turn Ink; a compact primary "Try it" button. Links drop out progressively at 721px and 480px.
 - **Docs bar:** 60px sticky bar, 62% black with blur and saturation; drawer toggle below 820px; search.
-- **Docs sidebar:** active item Pane Black with Signal White text.
+- **Docs sidebar:** active item Pane Black with Signal Yellow text.
 
 ### Tabs
 
@@ -278,15 +284,15 @@ YAML in Geist Mono at 13px/1.75: keys in Smoke, colons in Ash, values in Ink. Li
 
 ### Demo Terminal (signature)
 
-The hero's product panel: a Pane headed by the working folder, the current exit chip, and Pause and Replay controls. It replays the petstore demo on its own: commands type out after an Ash `$` in Ink, step titles in Ash with the step name in Ink sans, verdict lines in Pass Green or Break Red, fix lines (`→`) in Ink, added contract lines in Pass Green, the rest in Smoke. The screen scrolls with the typing so the newest line stays in view; it pauses when off screen and loops after 5s. Under reduced motion it shows the full transcript with no controls.
+The hero's product panel: a Pane headed by the working folder, the current exit chip, and Pause and Replay controls. It replays the petstore demo on its own: commands type out after an Ash `$` in Ink, step titles in Ash with the step name in Ink sans, verdict lines in Pass Green or Break Red, fix lines (`â`) in Ink, added contract lines in Pass Green, the rest in Smoke. The screen scrolls with the typing so the newest line stays in view; it pauses when off screen and loops after 5s. Under reduced motion it shows the full transcript with no controls.
 
 ### Protocol Strip and Brand Icons
 
-A slim row under the hero: "Contracts for" in Ash, then REST, GraphQL and OpenAPI at 22px Bricolage, each led by a 28px icon. Supported protocols are Ink links to their docs; an upcoming one is Ash with a "Soon" pill. Third-party logos (GraphQL, OpenAPI, TypeScript, JavaScript, PHP, Go) come from simple-icons and are always single-color `currentColor`, never their brand colors; REST and the agent skill use drawn 1.5–2px stroke icons. SDK tabs lead each label with its 16px icon. Every icon's viewBox is cropped to its glyph, with a height of √(width × height) (`src/opticalBox.ts`), so at one CSS height a square logo and a wide one (the PHP oval, the Go wordmark) cover the same area.
+A slim row under the hero: "Contracts for" in Ash, then REST, GraphQL and OpenAPI at 22px Bricolage, each led by a 28px icon. Supported protocols are Ink links to their docs; an upcoming one is Ash with a "Soon" pill. Third-party logos (GraphQL, OpenAPI, TypeScript, JavaScript, PHP, Go) come from simple-icons and are always single-color `currentColor`, never their brand colors; REST and the agent skill use drawn 1.5â2px stroke icons. SDK tabs lead each label with its 16px icon. Every icon's viewBox is cropped to its glyph, with a height of â(width Ã height) (`src/opticalBox.ts`), so at one CSS height a square logo and a wide one (the PHP oval, the Go wordmark) cover the same area.
 
 ### Flow Diagram (signature)
 
-The "what it is" panel tells one change end to end in two lanes. `petstore_web` (consumer) and `petstore_api` (provider) each run dev → CI, meet at the broker and leave for production. A floating PR card rides each lane: `#142 Show vaccination badge` reads two new fields, and `#88 Send vaccination fields` ships them. Cards are Raised panes with an Ash mono number, a status at the right, an Ink sans title and two field pips. They move by CSS `transform` on a `<g>` that has no `transform` attribute, since a CSS transform on a translated group drops its translate. Nodes are Page squares with a 1.6px stroke icon. The active node steps up to Raised with an Ink stroke. Lit wires draw in with `pathLength` dash offsets. The broker answers with a stroke transition to Break Red or Pass Green and one fading ring, never a shake. The consumer card parks red, "waiting on petstore_api", until the provider deploys. Under the diagram sit the caption, eleven step segments (the current one fills over its duration) and the step's CLI output, copied from a real run of `bidirekt` against a broker. No `exit` lines, since the CLI never prints them; the verdict colour carries the result. Pause and Replay sit top right, and the component pauses when off screen. Lanes run left to right above 720px and top to bottom below. Reduced motion shows the final step with no controls. The story data lives in `src/Components/DeployStory`, shared with the Deploy Sequence.
+The "what it is" panel tells one change end to end in two lanes. `petstore_web` (consumer) and `petstore_api` (provider) each run dev â CI, meet at the broker and leave for production. A floating PR card rides each lane: `#142 Show vaccination badge` reads two new fields, and `#88 Send vaccination fields` ships them. Cards are Raised panes with an Ash mono number, a status at the right, an Ink sans title and two field pips. They move by CSS `transform` on a `<g>` that has no `transform` attribute, since a CSS transform on a translated group drops its translate. Nodes are Page squares with a 1.6px stroke icon. The active node steps up to Raised with an Ink stroke. Lit wires draw in with `pathLength` dash offsets. The broker answers with a stroke transition to Break Red or Pass Green and one fading ring, never a shake. The consumer card parks red, "waiting on petstore_api", until the provider deploys. Under the diagram sit the caption, eleven step segments (the current one fills over its duration) and the step's CLI output, copied from a real run of `bidirekt` against a broker. No `exit` lines, since the CLI never prints them; the verdict colour carries the result. Pause and Replay sit top right, and the component pauses when off screen. Lanes run left to right above 720px and top to bottom below. Reduced motion shows the final step with no controls. The story data lives in `src/Components/DeployStory`, shared with the Deploy Sequence.
 
 ### Deploy Sequence
 
@@ -294,11 +300,11 @@ The docs version of the same story ("How the broker works"), placed by a ` ```di
 
 ### Copy Command
 
-A 10px, Hairline-bordered Pane Black field: Ash `$`, Ink Geist Mono command, and a hairline-separated "Copy" label button that reads "Copied" for 1.6s or falls back to selecting the text with "Press ⌘C". Full width and wrapping below 480px.
+A 10px, Hairline-bordered Pane Black field: Ash `$`, Ink Geist Mono command, and a hairline-separated "Copy" label button that reads "Copied" for 1.6s or falls back to selecting the text with "Press âC". Full width and wrapping below 480px.
 
 ### Links
 
-Ink text with a Signal White underline at 3px offset; hover turns the text Signal White. SDK lists use an Ash underline that brightens to Ink.
+Ink text with a Signal Yellow underline at 3px offset; hover turns the text Signal Yellow. SDK lists use an Ash underline that brightens to Ink.
 
 ## Do's and Don'ts
 
@@ -307,14 +313,14 @@ Ink text with a Signal White underline at 3px offset; hover turns the text Signa
 - **Do** separate every surface from its ground with one tonal step plus a 1px Hairline (rgba(255,255,255,0.08)).
 - **Do** show the product with real contracts, real `can-i-deploy` output and real SDK code, in Geist Mono.
 - **Do** keep green and red to verdicts, exit codes and diff rows.
-- **Do** step emphasis up the grey ladder (Ash, Smoke, Ink, Signal White) instead of adding color.
+- **Do** step emphasis up the grey ladder (Ash, Smoke, Ink) instead of adding color.
 - **Do** keep 16px side gutters and reflow (stack, wrap, relabel) rather than scroll sideways.
 - **Do** give every pressable the 0.97 press scale and fine-pointer-only hover.
 
 ### Don't:
 
-- **Don't** introduce a second accent hue; white is the only accent.
+- **Don't** introduce a second accent hue; the emoji yellow is the only accent.
 - **Don't** add drop shadows, glows or gradients; the inner Sheen is the only shadow.
 - **Don't** set body, labels or buttons in Bricolage Grotesque.
 - **Don't** invent customers, logos, testimonials or usage numbers as social proof.
-- **Don't** use icon fonts or emoji as icons; arrows are inline SVG strokes, and the 🤝 mark is the brand mark only.
+- **Don't** use icon fonts or emoji as icons; arrows are inline SVG strokes, and the ð¤ mark is the brand mark only.

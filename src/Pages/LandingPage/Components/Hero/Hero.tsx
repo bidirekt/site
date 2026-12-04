@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="grid grid-cols-[minmax(0,1fr)] justify-items-center gap-6 pt-12 pb-16 text-center min-[721px]:pt-16 min-[721px]:pb-24"
+      className="grid-backdrop grid grid-cols-[minmax(0,1fr)] justify-items-center gap-6 pt-12 pb-16 text-center min-[721px]:pt-16 min-[721px]:pb-24"
     >
       <h1
         id="hero-title"
