@@ -1,6 +1,6 @@
 import { Arrow } from '#/Components/Arrow'
 
-const GITHUB_URL = 'https://github.com/bidirekt'
+const GITHUB_URL = 'https://github.com/bidirekt/bidirekt'
 const NAV_LINK = 'pressable whitespace-nowrap text-secondary hover:text-primary'
 
 export function SiteNav() {

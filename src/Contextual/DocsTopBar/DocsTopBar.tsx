@@ -66,7 +66,7 @@ export function DocsTopBar({
           contact
         </a>
         <a
-          href="https://github.com/bidirekt/site"
+          href="https://github.com/bidirekt/bidirekt"
           target="_blank"
           rel="noreferrer"
           className="pressable hidden text-[14px] whitespace-nowrap text-secondary hover:text-primary min-[821px]:block"

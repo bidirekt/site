@@ -5,6 +5,7 @@ import { REPOS, repoName, useLatestReleases } from './useLatestReleases'
 import type { LatestRelease, Repo } from './useLatestReleases'
 
 const GITHUB_URL = 'https://github.com/bidirekt'
+const REPO_URL = `${GITHUB_URL}/bidirekt`
 const FOOTER_LINK = 'pressable text-secondary hover:text-primary'
 const FOOTER_INLINE_LINK = `${FOOTER_LINK} underline decoration-muted underline-offset-[3px] hover:decoration-primary`
 const SEPARATOR = ' · '
@@ -42,7 +43,7 @@ export function SiteFooter() {
           <a href="/contact/" className={FOOTER_LINK}>
             contact
           </a>
-          <ExternalLink href={GITHUB_URL} className={FOOTER_LINK}>
+          <ExternalLink href={REPO_URL} className={FOOTER_LINK}>
             github
           </ExternalLink>
           <a href="/privacy/" className={FOOTER_LINK}>
