@@ -9,7 +9,7 @@ export const button = tv({
   base: 'inline-block cursor-pointer whitespace-nowrap pressable',
   variants: {
     variant: {
-      primary: `${SURFACE} border-primary bg-primary text-page hover:border-white hover:bg-white`,
+      primary: `${SURFACE} border-accent bg-accent text-page hover:border-accent-hover hover:bg-accent-hover`,
       secondary: `${SURFACE} border-line bg-pane text-primary shadow-sheen hover:bg-hover`,
       ghost:
         'bg-transparent p-0 text-[14px] text-muted hover:text-primary focus-visible:text-primary',

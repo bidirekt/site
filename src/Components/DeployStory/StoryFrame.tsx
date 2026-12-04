@@ -5,9 +5,6 @@ import { STEPS } from './steps'
 import type { OutputLine } from './steps'
 import type { StepPlayer } from './useStepPlayer'
 
-const CONTROL =
-  'pressable cursor-pointer rounded-[8px] px-2.5 py-1 font-sans text-[13px] font-medium text-secondary hover:bg-raised hover:text-primary'
-
 const OUTPUT_TONE: Record<NonNullable<OutputLine['tone']>, string> = {
   command: 'text-primary',
   failed: 'text-failure',
@@ -40,25 +37,11 @@ export function StoryFrame({ label, player, children }: StoryFrameProps) {
       aria-label={label}
       className={pane().root({ className: 'overflow-hidden' })}
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
+      <div className="px-4 pt-3">
         <span className="font-mono text-[12px] text-muted">
           production · petstore_api {step.deployed.api} · petstore_web{' '}
           {step.deployed.web}
         </span>
-        {player.animated && (
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              className={CONTROL}
-              onClick={player.togglePlaying}
-            >
-              {playLabel(player.playing)}
-            </button>
-            <button type="button" className={CONTROL} onClick={player.replay}>
-              Replay
-            </button>
-          </div>
-        )}
       </div>
       <div className="px-4 pt-2">{children}</div>
       <div
@@ -121,11 +104,6 @@ function OutputText({ line }: { line: OutputLine }) {
 function outputTone(line: OutputLine): string {
   if (line.tone === undefined) return ''
   return OUTPUT_TONE[line.tone]
-}
-
-function playLabel(playing: boolean): string {
-  if (playing) return 'Pause'
-  return 'Play'
 }
 
 function segmentState(

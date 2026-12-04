@@ -7,7 +7,7 @@ export function FinalCall() {
   return (
     <section
       aria-labelledby="final-title"
-      className="grid justify-items-center gap-5 py-20 text-center min-[721px]:py-28"
+      className="grid-backdrop grid justify-items-center gap-5 py-20 text-center min-[721px]:py-28"
     >
       <h2
         id="final-title"

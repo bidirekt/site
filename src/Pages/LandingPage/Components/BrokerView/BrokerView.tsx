@@ -16,9 +16,9 @@ export function BrokerView() {
         <div className="overflow-hidden rounded-pane border border-line bg-pane shadow-sheen">
           <img
             src="/media/home/compatibility.png"
-            alt="The Compatibility page of the broker: petstore_api 2.0.0 is blocked in dev because it breaks petstore_web, and petstore_web 1.1.0 is up to date in dev and ready for staging."
+            alt="The Compatibility page of the broker with eight services in dev, staging and production: petstore_api 2.0.0 is blocked in dev because it breaks admin_web and petstore_web, payments_api 1.1.0 is blocked in dev because it breaks checkout_web, orders_api 1.2.0 is ready for production, petstore_web 1.1.0 is ready for staging, and the rest are up to date or not asked yet."
             width={1280}
-            height={584}
+            height={1145}
             loading="lazy"
             decoding="async"
             className="block h-auto w-full"

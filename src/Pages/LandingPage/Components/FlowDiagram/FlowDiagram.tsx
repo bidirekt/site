@@ -188,7 +188,7 @@ const ICONS = {
 }
 
 export function FlowDiagram() {
-  const player = useStepPlayer({ autoplay: true })
+  const player = useStepPlayer()
   const step = STEPS[player.index]
   return (
     <StoryFrame

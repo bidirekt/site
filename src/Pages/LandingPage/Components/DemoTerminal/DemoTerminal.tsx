@@ -1,6 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { pane } from '#/Components/Pane'
-import { ExitChip } from '../ExitChip'
 import { SCRIPT } from './script'
 import type { LineKind, ScriptLine } from './script'
 
@@ -23,13 +22,9 @@ const LINE_CLASS: Record<LineKind, string> = {
   added: 'text-success',
 }
 
-const CONTROL =
-  'pressable cursor-pointer rounded-[8px] px-2.5 py-1 font-sans text-[13px] font-medium text-secondary hover:bg-raised hover:text-primary'
-
 export function DemoTerminal() {
   const [shown, setShown] = useState(SCRIPT.length)
   const [typed, setTyped] = useState(0)
-  const [paused, setPaused] = useState(false)
   const [visible, setVisible] = useState(true)
   const [animated, setAnimated] = useState(false)
   const root = useRef<HTMLElement>(null)
@@ -52,7 +47,7 @@ export function DemoTerminal() {
   }, [])
 
   useEffect(() => {
-    if (!animated || paused || !visible) return
+    if (!animated || !visible) return
     const timer = setTimeout(
       () => {
         if (shown >= SCRIPT.length) {
@@ -71,7 +66,7 @@ export function DemoTerminal() {
       nextDelay(shown, typed),
     )
     return () => clearTimeout(timer)
-  }, [animated, paused, visible, shown, typed])
+  }, [animated, visible, shown, typed])
 
   useEffect(() => {
     const element = screen.current
@@ -79,14 +74,7 @@ export function DemoTerminal() {
     element.scrollTop = element.scrollHeight
   }, [animated, shown, typed])
 
-  function replay() {
-    setShown(0)
-    setTyped(0)
-    setPaused(false)
-  }
-
   const current = SCRIPT.at(shown)
-  const exitCode = lastExitCode(shown)
 
   return (
     <section
@@ -94,27 +82,10 @@ export function DemoTerminal() {
       aria-label="The petstore demo, replayed"
       className={pane().root({ className: 'overflow-hidden text-left' })}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
-        <span className="min-w-0 truncate font-mono text-[12px] text-muted">
+      <div className="border-b border-line px-4 py-2">
+        <span className="block truncate font-mono text-[12px] text-muted">
           ~/petstore-example
         </span>
-        <div className="flex shrink-0 items-center gap-2">
-          {animated && exitCode !== undefined && <ExitChip code={exitCode} />}
-          {animated && (
-            <>
-              <button
-                type="button"
-                className={CONTROL}
-                onClick={() => setPaused(!paused)}
-              >
-                {pauseLabel(paused)}
-              </button>
-              <button type="button" className={CONTROL} onClick={replay}>
-                Replay
-              </button>
-            </>
-          )}
-        </div>
       </div>
       <div
         ref={screen}
@@ -163,16 +134,4 @@ function nextDelay(shown: number, typed: number): number {
   if (SCRIPT.at(shown - 1)?.exitCode !== undefined) return AFTER_VERDICT_MS
   if (line.kind === 'step') return AFTER_STEP_MS
   return AFTER_LINE_MS
-}
-
-function lastExitCode(shown: number): number | undefined {
-  const withExit = SCRIPT.slice(0, shown).filter(
-    (line) => line.exitCode !== undefined,
-  )
-  return withExit.at(-1)?.exitCode
-}
-
-function pauseLabel(paused: boolean): string {
-  if (paused) return 'Play'
-  return 'Pause'
 }
