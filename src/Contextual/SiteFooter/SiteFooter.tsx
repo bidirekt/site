@@ -49,6 +49,9 @@ export function SiteFooter() {
           <a href="/privacy/" className={FOOTER_LINK}>
             privacy
           </a>
+          <a href="/security/" className={FOOTER_LINK}>
+            security
+          </a>
           <CookieSettingsButton variant="ghost" className={FOOTER_LINK}>
             cookie settings
           </CookieSettingsButton>
