@@ -1,6 +1,6 @@
 ---
 title: Run the broker
-description: How to start the broker and Postgres on your machine with Docker Compose or Homebrew, or run its binary without Docker, how to upgrade it, create the admin on the first access and sign in the CLI with their own profile and API key, and how to run the broker's Docker image in production with its Postgres database, admin, health check and exposure.
+description: How to start the broker and Postgres on your machine with Docker Compose or Homebrew, or run its binary without Docker, how to upgrade it, create the admin on the first access and sign in the CLI with their own profile and API key, and how to run the broker's Docker image in production with its Postgres database, admin, health check and exposure, and how to verify a release and pin the image by digest.
 ---
 
 ## Local
@@ -213,6 +213,40 @@ The broker does not serve TLS. Put a reverse proxy of your choice in front of it
 Open the broker at exactly `BIDIREKT_PUBLIC_URL`, and give the CLI that address too. From any other address, even one that reaches the same broker, its pages refuse every action.
 
 Behind a proxy, every request reaches the broker from the proxy's address, so the sign-in limit would count everyone's failures together. List that address in `BIDIREKT_TRUSTED_PROXIES`. With the broker in Docker and the proxy on the same host, as on this page, that address is the Docker network's gateway, not `127.0.0.1`: `docker network inspect bridge -f '{{range .IPAM.Config}}{{.Gateway}}{{end}}'` prints it, usually `172.17.0.1`. The broker then takes the client's IP from the `X-Forwarded-For` header, read from the right past the listed proxies, so a value the client writes in the header changes nothing. From any other address the header is ignored. Without the variable the header is always ignored.
+
+## Verify a release
+
+Each release is signed by the broker's release workflow on GitHub, with cosign and no stored key: the image by its digest, and `checksums.txt` with the bundle `checksums.txt.sigstore.json` next to it in the release. The notes of each release at https://github.com/bidirekt/bidirekt/releases show the image digest. The checks below need cosign: https://docs.sigstore.dev/cosign/system_config/installation/ shows how to install it. In the commands below, replace `<tag>` with the release's tag, such as `v0.8.0`, and `sha256:<digest>` with the digest from its notes.
+
+To check the image:
+
+```
+$ cosign verify ghcr.io/bidirekt/broker@sha256:<digest> \
+    --certificate-identity https://github.com/bidirekt/bidirekt/.github/workflows/release.yml@refs/tags/<tag> \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+A tag can be pushed again; a digest always names the same image. To run exactly the image you verified, pin it by digest in place of the tag, in `docker run` or in the compose:
+
+```yaml
+  broker:
+    image: ghcr.io/bidirekt/broker@sha256:<digest>
+```
+
+To check a binary from [Without Docker](#without-docker), download `checksums.txt` and its bundle next to the archive, verify the signature, then the archive:
+
+```
+$ curl -sSfLO https://github.com/bidirekt/bidirekt/releases/download/<tag>/checksums.txt
+$ curl -sSfLO https://github.com/bidirekt/bidirekt/releases/download/<tag>/checksums.txt.sigstore.json
+$ cosign verify-blob --bundle checksums.txt.sigstore.json \
+    --certificate-identity https://github.com/bidirekt/bidirekt/.github/workflows/release.yml@refs/tags/<tag> \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    checksums.txt
+Verified OK
+$ sha256sum --check --ignore-missing checksums.txt
+```
+
+On macOS, `shasum -a 256 --check --ignore-missing checksums.txt` does the same check.
 
 ## Upgrade
 
