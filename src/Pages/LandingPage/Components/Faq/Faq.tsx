@@ -1,11 +1,15 @@
 import type { ReactNode } from 'react'
 
-type Question = { question: string; answer: ReactNode }
+type Question = {
+  question: string
+  answer: string
+  answerWithLinks?: ReactNode
+}
 
 const LINK =
   'text-primary underline decoration-accent underline-offset-[3px] hover:text-accent'
 
-const QUESTIONS: Array<Question> = [
+export const QUESTIONS: Array<Question> = [
   {
     question: 'Do I have to rewrite my OpenAPI spec?',
     answer:
@@ -13,7 +17,9 @@ const QUESTIONS: Array<Question> = [
   },
   {
     question: 'How do I keep the YAML honest with the real code?',
-    answer: (
+    answer:
+      'Generate it from the code instead of writing it by hand. The Bidirekt agent skill reads your service and writes its contract files, and fixes them from a can-i-deploy report. The TypeScript SDK, for TypeScript or JavaScript, the PHP SDK and the Go SDK write the contract file from your annotated code.',
+    answerWithLinks: (
       <>
         Generate it from the code instead of writing it by hand. The Bidirekt
         agent skill reads your service and writes its contract files, and fixes
@@ -59,7 +65,7 @@ export function Faq() {
         Questions
       </h2>
       <div>
-        {QUESTIONS.map(({ question, answer }, index) => (
+        {QUESTIONS.map(({ question, answer, answerWithLinks }, index) => (
           <details
             key={question}
             open={index === 0}
@@ -80,7 +86,7 @@ export function Faq() {
               </svg>
             </summary>
             <div className="max-w-[62ch] pb-6 text-[15.5px] text-secondary">
-              {answer}
+              {answerWithLinks ?? answer}
             </div>
           </details>
         ))}

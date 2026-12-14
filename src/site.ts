@@ -2,7 +2,10 @@ export const SITE_URL = 'https://bidirekt.com'
 
 export const HOSTED_WAITLIST_URL = 'https://forms.gle/JBhccKrq46b3BpXn6'
 
+const SITE_NAME = 'Bidirekt'
 const OG_IMAGE_URL = `${SITE_URL}/og.png`
+const OG_IMAGE_ALT =
+  'bidirekt: Catch breaking changes before production. Contract testing for microservices. No test environment.'
 
 export function isSiteLaunched(env: Record<string, unknown>): boolean {
   return env.VITE_SITE_LAUNCHED === 'true'
@@ -24,6 +27,10 @@ type PageHeadMeta =
 
 type PageHeadLink = { rel: string; href: string; type?: string }
 
+export function structuredDataScript(data: object) {
+  return { type: 'application/ld+json', children: JSON.stringify(data) }
+}
+
 export function canonicalUrl(path: string): string {
   return `${SITE_URL}${path.replace(/\/$/, '')}/`
 }
@@ -39,11 +46,14 @@ export function pageHead(
     meta: [
       { title },
       ...descriptionMeta(description, socialDescription),
+      { property: 'og:site_name', content: SITE_NAME },
       { property: 'og:title', content: title },
       { property: 'og:url', content: url },
       { property: 'og:image', content: OG_IMAGE_URL },
+      { property: 'og:image:alt', content: OG_IMAGE_ALT },
       { property: 'og:type', content: 'website' },
       { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: title },
     ],
     links: [{ rel: 'canonical', href: url }],
   }
