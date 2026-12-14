@@ -301,4 +301,5 @@ Core rule, for every kind of resource: the side that reads a body decides what m
 - [can-i-deploy](https://bidirekt.com/docs/ship/can-i-deploy.md): ask whether a version can be deployed, and how to read the report.
 - [Property breaks](https://bidirekt.com/docs/ship/property-breaks.md): every property break the report can print, with each side's fix.
 - [record-deployment](https://bidirekt.com/docs/ship/record-deployment.md): record a deployment, rollbacks included.
+- [Use in CI](https://bidirekt.com/docs/ship/ci.md): a GitHub Actions workflow with `publish`, `can-i-deploy`, the deploy and `record-deployment`, what happens when `can-i-deploy` says no, and several environments.
 - [CLI reference](https://bidirekt.com/docs/reference/cli.md): help output, broker address, config file, exit codes and output, every command.

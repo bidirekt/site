@@ -17,5 +17,6 @@ Bidirekt has two parts: the `bidirekt` CLI, which every pipeline and developer m
 - **To learn by doing:** follow [Getting started](start/getting-started.md).
 - **To put it in your project now:** run [Try on your project](start/try.md); your coding agent or an SDK ([TypeScript](contracts/typescript-sdk.md), [PHP](contracts/php-sdk.md), [Go](contracts/go-sdk.md)) writes the contracts.
 - **To know why it works this way:** [Why bidirectional](concepts/why-bidirectional.md), then [How the broker works](concepts/how-the-broker-works.md).
+- **To wire it into CI:** [Use in CI](ship/ci.md) and [can-i-deploy](ship/can-i-deploy.md).
 - **When a report says you broke something:** [REST breaks](rest/breaks.md), [GraphQL breaks](graphql/breaks.md), [Property breaks](ship/property-breaks.md).
 - **To run the broker for a team:** [Run the broker](start/run-the-broker.md) and [Use the admin](start/use-the-admin.md).

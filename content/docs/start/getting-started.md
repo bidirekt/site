@@ -149,6 +149,7 @@ compared with: petstore_web
 
 ## Where next
 
+- Gate your pipeline: [Use in CI](../ship/ci.md).
 - Check files before committing: [validate](../ship/validate.md).
 - Let your coding agent or an SDK write the contracts: [Try on your project](try.md), [TypeScript SDK](../contracts/typescript-sdk.md).
 - Learn the file format: [The contract file](../contracts/the-contract-file.md).
