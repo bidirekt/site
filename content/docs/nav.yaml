@@ -4,6 +4,8 @@
   items:
     - label: Demo
       path: start/demo.md
+    - label: Getting started
+      path: start/getting-started.md
     - label: Try on your project
       path: start/try.md
     - label: Install

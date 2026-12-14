@@ -274,6 +274,7 @@ Core rule, for every kind of resource: the side that reads a body decides what m
 
 - [Overview](https://bidirekt.com/docs/README.md): what Bidirekt is, its CLI and its broker, and where to start.
 - [Demo](https://bidirekt.com/docs/start/demo.md): the petstore demo step by step, from a `can-i-deploy` break to the fix.
+- [Getting started](https://bidirekt.com/docs/start/getting-started.md): first contracts written by hand, publish, a `can-i-deploy` break and its fix.
 - [Try on your project](https://bidirekt.com/docs/start/try.md): what `bidirekt.com/try` installs and the seven steps it prints.
 - [Install](https://bidirekt.com/docs/start/install.md): the CLI with curl, with Homebrew, from the GitHub Release or as a Docker image, verifying a release's signature, upgrading it, pointing it at a broker, and the agent skill.
 - [Run the broker](https://bidirekt.com/docs/start/run-the-broker.md): the local Docker Compose broker, the broker with Homebrew and as a binary, upgrading it with a database backup, the admin created on the first access and its `local` profile signed in with `bidirekt login`, the broker image in production: its settings (`BIDIREKT_PUBLIC_URL`, `BIDIREKT_TRUSTED_PROXIES`, `BIDIREKT_TOKEN_SIGNING_KEY`), start-up checks, the admin created on the first access and the sign-in limits, the HTTPS reverse proxy, and verifying a release's signature and pinning the image by digest.

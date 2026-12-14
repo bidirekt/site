@@ -13,4 +13,9 @@ Bidirekt has two parts: the `bidirekt` CLI, which every pipeline and developer m
 
 ## Where to start
 
-To see it work, run the [Demo](start/demo.md): a break caught by `can-i-deploy` on the petstore example, then fixed. To set up your own project in one command, run [Try on your project](start/try.md). [Install](start/install.md) installs the CLI and the agent skill that lets your coding agent write the contracts, and [Run the broker](start/run-the-broker.md) runs the broker on your machine or in production. The [TypeScript SDK](contracts/typescript-sdk.md), for TypeScript or JavaScript, the [PHP SDK](contracts/php-sdk.md) and the [Go SDK](contracts/go-sdk.md) write the contract from annotated code.
+- **To see it work (Docker only):** run the [Demo](start/demo.md).
+- **To learn by doing:** follow [Getting started](start/getting-started.md).
+- **To put it in your project now:** run [Try on your project](start/try.md); your coding agent or an SDK ([TypeScript](contracts/typescript-sdk.md), [PHP](contracts/php-sdk.md), [Go](contracts/go-sdk.md)) writes the contracts.
+- **To know why it works this way:** [Why bidirectional](concepts/why-bidirectional.md), then [How the broker works](concepts/how-the-broker-works.md).
+- **When a report says you broke something:** [REST breaks](rest/breaks.md), [GraphQL breaks](graphql/breaks.md), [Property breaks](ship/property-breaks.md).
+- **To run the broker for a team:** [Run the broker](start/run-the-broker.md) and [Use the admin](start/use-the-admin.md).
