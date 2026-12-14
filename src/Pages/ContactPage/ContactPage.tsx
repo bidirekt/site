@@ -45,7 +45,7 @@ export function ContactPage() {
               expected, the command you ran and what it printed, and the
               versions: <Code>bidirekt --version</Code> for the CLI, and the{' '}
               <Code>brokerVersion</Code> that the broker&apos;s{' '}
-              <Code>/health</Code> returns.
+              <Code>/livez</Code> returns.
             </p>
             <div className={ACTIONS}>
               {ISSUE_REPOS.map((repo) => (
