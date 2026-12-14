@@ -1,6 +1,6 @@
 ---
 title: Install
-description: How to install the bidirekt CLI with curl, with Homebrew, from the GitHub Release or as a Docker image, upgrade it, point it at your broker, and install the agent skill that lets a coding agent write and fix the contract files. The TypeScript SDK, the PHP SDK and the Go SDK write them from annotated code instead.
+description: How to install the bidirekt CLI with curl, with Homebrew, from the GitHub Release or as a Docker image, verify a release, upgrade it, point it at your broker, and install the agent skill that lets a coding agent write and fix the contract files. The TypeScript SDK, the PHP SDK and the Go SDK write them from annotated code instead.
 ---
 
 ## With curl
@@ -77,6 +77,41 @@ $ docker run --rm --network host -v "$PWD:/work" -w /work \
     -e BIDIREKT_BROKER_URL=http://localhost:8080 -e BIDIREKT_API_KEY \
     ghcr.io/bidirekt/cli:0.7.0 publish contracts/ --participant petstore_web --version 2.3.0
 petstore_web contract publish successful
+```
+
+## Verify a release
+
+Each release is signed by the CLI's release workflow on GitHub, with cosign and no stored key: the image by its digest, and `checksums.txt` with the bundle `checksums.txt.sigstore.json` next to it in the release. The notes of each release at https://github.com/bidirekt/cli/releases show the image digest. The checks below need cosign: https://docs.sigstore.dev/cosign/system_config/installation/ shows how to install it. In the commands below, replace `<tag>` with the release's tag, such as `v0.7.0`, and `sha256:<digest>` with the digest from its notes.
+
+The install script checks the signature when `cosign` is on your `PATH`: it verifies `checksums.txt` before checking the archive, and installs nothing when the signature does not match. Without `cosign` it checks the sha256 only. A release older than the signing has no bundle; the script says so and installs it.
+
+To check the archive yourself, download `checksums.txt` and its bundle next to the archive, verify the signature, then the archive:
+
+```
+$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/<tag>/checksums.txt
+$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/<tag>/checksums.txt.sigstore.json
+$ cosign verify-blob --bundle checksums.txt.sigstore.json \
+    --certificate-identity https://github.com/bidirekt/cli/.github/workflows/release.yml@refs/tags/<tag> \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    checksums.txt
+Verified OK
+$ sha256sum --check --ignore-missing checksums.txt
+```
+
+On macOS, `shasum -a 256 --check --ignore-missing checksums.txt` does the same check.
+
+To check the image:
+
+```
+$ cosign verify ghcr.io/bidirekt/cli@sha256:<digest> \
+    --certificate-identity https://github.com/bidirekt/cli/.github/workflows/release.yml@refs/tags/<tag> \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+```
+
+A tag can be pushed again; a digest always names the same image. To run exactly the image you verified, use the digest in place of the tag:
+
+```
+$ docker run --rm ghcr.io/bidirekt/cli@sha256:<digest> version
 ```
 
 ## Upgrade
