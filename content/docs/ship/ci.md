@@ -25,7 +25,7 @@ jobs:
       BIDIREKT_API_KEY: ${{ secrets.BIDIREKT_API_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - run: curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v0.8.0/install.sh | sudo sh -s -- -b /usr/local/bin v0.8.0
+      - run: curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v{{CLI_VERSION}}/install.sh | sudo sh -s -- -b /usr/local/bin v{{CLI_VERSION}}
       - run: bidirekt publish --participant petstore_api --version ${{ github.sha }}
       - run: bidirekt can-i-deploy petstore_api --version ${{ github.sha }} --environment production
       - run: ./deploy.sh

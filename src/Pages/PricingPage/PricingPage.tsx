@@ -4,6 +4,7 @@ import { Pane } from '#/Components/Pane'
 import { SiteFooter } from '#/Contextual/SiteFooter'
 import { SiteNav } from '#/Contextual/SiteNav'
 import { HOSTED_WAITLIST_URL, pageHead } from '#/site'
+import { BROKER_VERSION } from '#/versions'
 
 const TITLE = 'Pricing'
 const DESCRIPTION =
@@ -41,7 +42,7 @@ const CHORES: Array<Chore> = [
     title: 'No server to run',
     text: 'Self-hosted, you run the broker and its Postgres database, keep the database off the internet, keep a signing key, and put a reverse proxy in front for HTTPS. Hosted, there is nothing to run.',
     commands: [
-      "docker run -d --name bidirekt-broker --restart unless-stopped \\\n    -p 127.0.0.1:8080:8080 \\\n    -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \\\n    -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \\\n    -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \\\n    ghcr.io/bidirekt/broker:0.9.0",
+      `docker run -d --name bidirekt-broker --restart unless-stopped \\\n    -p 127.0.0.1:8080:8080 \\\n    -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \\\n    -e BIDIREKT_PUBLIC_URL=https://bidirekt.example.com \\\n    -e BIDIREKT_TOKEN_SIGNING_KEY='<signing-key>' \\\n    ghcr.io/bidirekt/broker:${BROKER_VERSION}`,
     ],
   },
   {

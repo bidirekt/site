@@ -17,10 +17,10 @@ To see the result first, run the [Demo](demo.md).
 In an empty folder:
 
 ```
-$ curl -O https://raw.githubusercontent.com/bidirekt/bidirekt/v0.9.0/docker-compose.yaml
+$ curl -O https://raw.githubusercontent.com/bidirekt/bidirekt/v{{BROKER_VERSION}}/docker-compose.yaml
 $ docker compose up -d
 $ curl -s http://localhost:8080/livez
-{"status":"ok","brokerVersion":"0.9.0","apiVersion":2}
+{"status":"ok","brokerVersion":"{{BROKER_VERSION}}","apiVersion":2}
 ```
 
 Open http://localhost:8080 and create the admin with an email and a password. Open it at exactly `localhost`, not `127.0.0.1`: from `127.0.0.1` the broker refuses every action on its pages ([Run the broker](run-the-broker.md#local)).
