@@ -43,7 +43,7 @@ This site (bidirekt.com) is the product's public face: the landing page, the doc
 - Licenses: broker BSL 1.1 (converts to Apache 2.0 after 4 years, commercial license for competing uses); CLI and site Apache 2.0; SDKs MIT.
 - Voice: plain, technical, real domain terms; no metaphors standing in for technical vocabulary.
 - Visual stance (chosen 2026-11-27): the developer-tool category standard, dark, executed at resend.com's craft level, rather than a conceptual world.
-- No logo file exists; the favicon is a 🤝 emoji SVG.
+- No logo file exists; the favicon is the 🤝 emoji from Noto Emoji (Apache 2.0): `public/favicon.svg`, `favicon.ico` and `apple-touch-icon.png`.
 
 ## Evidence on Hand
 

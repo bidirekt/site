@@ -15,10 +15,9 @@ export const Route = createRootRoute({
       ...noindexUntilLaunch(),
     ],
     links: [
-      {
-        rel: 'icon',
-        href: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🤝</text></svg>',
-      },
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'stylesheet', href: appCss },
     ],
   }),
@@ -41,11 +40,25 @@ function RootShell({ children }: { children: ReactNode }) {
   )
 }
 
+export const NOT_FOUND_TITLE = 'Page not found · Bidirekt'
+
 export function NotFound() {
   return (
     <main className="flex min-h-svh items-center justify-center p-4">
-      <Pane>
-        <Button href="/">Back to home</Button>
+      <Pane bodyClassName="flex max-w-md flex-col gap-4 p-6">
+        <h1 className="font-display text-[28px] leading-[1.1] font-semibold tracking-[-0.02em] text-primary">
+          Page not found
+        </h1>
+        <p className="text-muted">
+          This page does not exist. The documentation covers everything Bidirekt
+          does; the home page explains what it is.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Button variant="primary" href="/docs/">
+            Read the documentation
+          </Button>
+          <Button href="/">Back to home</Button>
+        </div>
       </Pane>
     </main>
   )
