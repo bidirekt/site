@@ -1,6 +1,7 @@
 ---
 title: Try on your project
-description: What the try command installs in your project and on your machine, and the seven steps it prints to start using Bidirekt.
+seoTitle: Set up Bidirekt in your project with one command
+description: What bidirekt.com/try installs (broker compose file, CLI, agent skill) and the seven steps it prints to start.
 ---
 
 Run it in the root of the project you want to set up:

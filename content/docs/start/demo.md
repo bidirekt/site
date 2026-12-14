@@ -1,6 +1,7 @@
 ---
 title: Demo
-description: What the petstore demo does, step by step, from a change that breaks a deployed consumer to the fix that can be deployed.
+seoTitle: "Bidirekt demo: catch a breaking change with can-i-deploy"
+description: "Run the petstore demo with one command: a provider drops a field, can-i-deploy blocks the deploy, and the fix passes. Needs only Docker."
 ---
 
 The demo runs the petstore example on your machine. A provider, `petstore_api`, changes its contract in a way that breaks `petstore_web`, the consumer deployed in production. `can-i-deploy` catches the break, the contract is fixed, and the next version can be deployed. It needs Docker with Docker Compose, nothing else:

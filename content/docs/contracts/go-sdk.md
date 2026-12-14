@@ -1,6 +1,7 @@
 ---
 title: Go SDK
-description: How to write a service's contract from its Go code with the Go SDK: installation, an example with declarations and struct tags, the GraphQL consumer and graph, the generate command and the flow to publish. The full reference is the SDK's README.
+seoTitle: "Go SDK: generate Bidirekt contracts from structs"
+description: Declare provides and consumes in Go with struct tags and the bidirekt package, then run generate to write contracts/generated.yaml.
 ---
 
 The Go SDK writes the [contract file](the-contract-file.md) of a service from its Go code. You declare in Go code the REST resources the service provides or consumes, or the GraphQL fields it calls, mark the fields of each schema with the `bidirekt` struct tag, run `generate`, and get `contracts/generated.yaml`, which [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) take like any other contract file. It reads the source code and never runs your app.

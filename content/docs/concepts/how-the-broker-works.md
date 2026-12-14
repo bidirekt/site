@@ -1,6 +1,7 @@
 ---
 title: How the broker works
-description: The terms the broker uses, in the order a pipeline meets them, from participant to deployment.
+seoTitle: "How the Bidirekt broker works: participants, versions, can-i-deploy"
+description: "The terms the broker uses, in order: participant, environment, contract, version, snapshot, counterpart, can-i-deploy and deployment."
 ---
 
 The broker stores what each service declares it provides and consumes, and before a deployment it compares that declaration with what is already running in the target environment. Eight terms cover what it knows, in the order a pipeline meets them: participant, environment, contract, version, snapshot, counterpart, can-i-deploy and deployment; a GraphQL graph is a kind of counterpart. The commands are documented in the [CLI reference](../reference/cli.md).

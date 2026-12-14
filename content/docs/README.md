@@ -1,5 +1,6 @@
 ---
-description: What Bidirekt is, what its CLI and its broker do, and where to start.
+seoTitle: "Bidirekt documentation: contract testing with can-i-deploy"
+description: "Learn Bidirekt: declare what each service provides and consumes, publish to a broker, and ask can-i-deploy before every deploy. Start here."
 ---
 
 # Bidirekt

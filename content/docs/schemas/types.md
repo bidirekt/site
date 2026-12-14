@@ -1,5 +1,6 @@
 ---
 title: Types
+seoTitle: "Schema types in Bidirekt contracts: primitives and keys"
 description: The type of every schema node, the custom scalar of GraphQL included, the keys each type takes, and how integer, float and number compare.
 ---
 

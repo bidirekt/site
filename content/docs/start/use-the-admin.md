@@ -1,6 +1,7 @@
 ---
 title: Use the admin
-description: What the broker's web admin shows and changes, how to create an API key for the CLI and CI, what the read and write permissions allow, and how the admin invites and manages users.
+seoTitle: "Bidirekt broker admin: API keys, permissions and users"
+description: "The broker's web admin: create API keys for the CLI and CI, what read and write permissions allow, the pages it shows, and how to manage users."
 ---
 
 The broker serves its admin at its `BIDIREKT_PUBLIC_URL`, such as http://localhost:8080 for the [local broker](run-the-broker.md#local). The first access creates the admin, as in [Admin and users](run-the-broker.md#admin-and-users); everyone else signs in with the invite the admin sends them. A session ends after 8 hours without use, or 7 days after sign-in.

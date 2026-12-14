@@ -18,6 +18,7 @@ export function docsPageHead(page: DocsPageContent | undefined) {
 }
 
 function docsPageTitle(page: DocsPageContent): string {
+  if (page.seoTitle !== null) return page.seoTitle
   if (page.path === OVERVIEW_PATH) return 'Documentation · Bidirekt'
   return `${page.title} · Bidirekt docs`
 }

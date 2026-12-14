@@ -1,6 +1,7 @@
 ---
 title: TypeScript SDK
-description: How to write a service's contract from its TypeScript or JavaScript code with the TypeScript SDK: installation, an example with decorators and tags, the GraphQL consumer and graph, the generate command and the flow to publish. The full reference is the SDK's README.
+seoTitle: "TypeScript SDK: generate Bidirekt contracts from your code"
+description: Annotate TypeScript or JavaScript code with decorators or tags and run generate to get contracts/generated.yaml. Node.js 22.12+.
 ---
 
 The TypeScript SDK writes the [contract file](the-contract-file.md) of a service from its TypeScript or JavaScript code. You annotate the schemas and the handlers that provide or consume each REST resource, or call a GraphQL API, with decorators or with `@bidirekt` tags in `/** */` comments, run `generate`, and get `contracts/generated.yaml`, which [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) take like any other contract file. It reads the source code and never runs your app.

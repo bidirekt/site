@@ -1,6 +1,7 @@
 ---
 title: The contract file
-description: The rules every contract file follows, for every kind of resource: its keys and resources, which side decides what a body must hold, how to describe what the code does, several files, what is not compared and the file rules.
+seoTitle: "Bidirekt contract file format: provides, consumes, schemas"
+description: "The YAML contract file: provides, consumes and schemas keys, which side decides what a body must hold, several files, and what is not compared."
 ---
 
 A contract file is a YAML document with three keys: `provides` declares the resources a participant provides, `consumes` the resources it consumes, and `schemas` the schemas of their bodies. Both sides of an integration write the same format. A participant that provides a GraphQL API publishes its GraphQL schema files too, beside its YAML or alone ([GraphQL: Resources](../graphql/resources.md)). The file holds only the declaration: the participant name and the version are flags of [`bidirekt publish`](../ship/publish.md), never keys in the file.

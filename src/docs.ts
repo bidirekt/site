@@ -20,6 +20,7 @@ export type DocsEntry = { path: string; label: string; group: string | null }
 export type DocsPageContent = {
   path: string
   title: string
+  seoTitle: string | null
   description: string | null
   body: string
   isPlaceholder: boolean
@@ -100,6 +101,7 @@ export function loadDocsPage(path: string): DocsPageContent | null {
   return {
     path,
     title: meta.title ?? firstTopHeadingText(body) ?? entry.label,
+    seoTitle: meta.seoTitle ?? null,
     description: meta.description ?? null,
     body,
     isPlaceholder: isPlaceholderBody(body),

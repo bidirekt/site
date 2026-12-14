@@ -1,6 +1,7 @@
 ---
 title: Run the broker
-description: How to start the broker and Postgres on your machine with Docker Compose or Homebrew, or run its binary without Docker, how to upgrade it, create the admin on the first access and sign in the CLI with their own profile and API key, and how to run the broker's Docker image in production with its Postgres database, admin, health check and exposure, and how to verify a release and pin the image by digest.
+seoTitle: "Run the Bidirekt broker: Docker Compose, Homebrew, production"
+description: "Start the Bidirekt broker and Postgres locally with Docker Compose or Homebrew, then run it in production: admin, health check, upgrades."
 ---
 
 ## Local

@@ -15,7 +15,7 @@ import { WhatItIs } from './Components/WhatItIs'
 
 const TITLE = 'Bidirectional contract testing for microservices · Bidirekt'
 const DESCRIPTION =
-  'Each service declares what it provides and what it reads. can-i-deploy tells you, before the deploy, which service a version breaks and the fix for each side. REST and GraphQL, no test environment.'
+  'Know which service your deploy breaks: services declare what they provide and read, and can-i-deploy names the field and the fix. REST and GraphQL.'
 const SOCIAL_DESCRIPTION =
   'Know which service your deploy breaks. Contract testing in both directions, without the test environment.'
 

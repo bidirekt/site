@@ -1,6 +1,7 @@
 ---
 title: validate
-description: How to check contract files before you commit, and optionally compare them with an environment, without publishing them.
+seoTitle: "bidirekt validate: check contract files before you commit"
+description: Check contract files, and optionally compare them with an environment, without publishing a version.
 ---
 
 ```

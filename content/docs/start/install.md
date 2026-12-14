@@ -1,6 +1,7 @@
 ---
 title: Install
-description: How to install the bidirekt CLI with curl, with Homebrew, from the GitHub Release or as a Docker image, verify a release, upgrade it, point it at your broker, and install the agent skill that lets a coding agent write and fix the contract files. The TypeScript SDK, the PHP SDK and the Go SDK write them from annotated code instead.
+seoTitle: "Install the Bidirekt CLI: curl, Homebrew, Docker"
+description: Install the bidirekt CLI on Linux or macOS with curl, Homebrew, a GitHub release or Docker, point it at your broker, and add the agent skill.
 ---
 
 ## With curl

@@ -1,6 +1,7 @@
 ---
 title: GraphQL breaks
-description: How the report shows a GraphQL break, the breaks of a field that come before any property is compared, the property breaks of GraphQL, and the fixes of each.
+seoTitle: "GraphQL breaking changes: removed fields and failed composition"
+description: Every GraphQL break a can-i-deploy report can print, from a missing field to a graph that fails to compose, the property breaks, and the fix for each.
 ---
 
 A GraphQL break is about one field of the query or the mutation root, named by its operation and field, as `query pet`. Six breaks come before any property is compared, because there is nothing to compare yet. The first three come when the consumer is under check, the last three when the provider is:

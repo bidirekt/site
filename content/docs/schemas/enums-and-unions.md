@@ -1,5 +1,6 @@
 ---
 title: Enums and unions
+seoTitle: "Enums and unions in Bidirekt contracts: members and comparison"
 description: How members lists the values of an enum and the schemas of a union, what each rejects, and how the two sides compare them.
 ---
 
