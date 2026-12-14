@@ -1,6 +1,7 @@
 ---
 title: record-deployment
-description: How to record that a version is now deployed to an environment, rollbacks included.
+seoTitle: "bidirekt record-deployment: record a deploy or a rollback"
+description: Tell the broker a version is now deployed to an environment, rollbacks included. It never blocks.
 ---
 
 ```

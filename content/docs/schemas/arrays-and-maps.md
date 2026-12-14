@@ -1,5 +1,6 @@
 ---
 title: Arrays and maps
+seoTitle: "Arrays and maps in Bidirekt contracts: items and values"
 description: How items describes every element of an array and values every value of a map, and how a map compares with an object.
 ---
 

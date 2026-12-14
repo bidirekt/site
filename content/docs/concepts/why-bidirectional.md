@@ -1,6 +1,7 @@
 ---
 title: Why bidirectional
-description: What breaks between two integrating services, how consumer-driven and provider-driven contract testing catch it, and why in Bidirekt both sides declare and nothing runs.
+seoTitle: "Bidirectional contract testing: how it differs from consumer-driven"
+description: Why services break each other, how consumer-driven and provider-driven testing catch it, and why Bidirekt compares declarations without running anything.
 ---
 
 Contract testing checks that the two sides of an integration agree on what they exchange.

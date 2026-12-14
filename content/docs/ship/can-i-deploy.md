@@ -1,6 +1,7 @@
 ---
 title: can-i-deploy
-description: How to ask whether a version can be deployed to an environment, how to read the report, and how to read a property block.
+seoTitle: "bidirekt can-i-deploy: check a version before you deploy"
+description: Ask whether a version can go to an environment, read the report line by line, and fix each break. Exits 1 when the answer is no.
 ---
 
 `can-i-deploy` is the broker's answer to one question: can this version of this participant be deployed to this environment without breaking anything deployed there? To answer it, the broker takes the [snapshot](../concepts/how-the-broker-works.md#snapshot) behind the version and compares it with every [counterpart](../concepts/how-the-broker-works.md#counterpart) in the environment.

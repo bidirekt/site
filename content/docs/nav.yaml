@@ -4,6 +4,8 @@
   items:
     - label: Demo
       path: start/demo.md
+    - label: Getting started
+      path: start/getting-started.md
     - label: Try on your project
       path: start/try.md
     - label: Install
@@ -68,6 +70,8 @@
       path: ship/property-breaks.md
     - label: record-deployment
       path: ship/record-deployment.md
+    - label: Use in CI
+      path: ship/ci.md
 - label: Reference
   items:
     - label: CLI reference

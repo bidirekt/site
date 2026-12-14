@@ -1,6 +1,7 @@
 ---
 title: CLI reference
-description: The bidirekt help output, broker address, config file, exit codes and output, with every command and where it is documented.
+seoTitle: "Bidirekt CLI reference: commands, flags, exit codes"
+description: The bidirekt help output, broker address and API key resolution, config file, exit codes and every command.
 ---
 
 `bidirekt` is the command-line client of the broker. [Overview](#overview) has the help output, [Broker address](#broker-address) and [Config file](#config-file) how the CLI finds its broker and its API key, [When the broker refuses](#when-the-broker-refuses) the errors the broker answers with, [Exit codes and output](#exit-codes-and-output) the exit codes and output streams, and [Commands](#commands) lists every command, in the order a pipeline uses them.

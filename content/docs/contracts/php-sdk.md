@@ -1,6 +1,7 @@
 ---
 title: PHP SDK
-description: How to write a service's contract from its PHP code with the PHP SDK: installation, an example with attributes and docblock tags, the GraphQL consumer and graph, the generate command and the flow to publish. The full reference is the SDK's README.
+seoTitle: "PHP SDK: generate Bidirekt contracts from attributes"
+description: Describe REST and GraphQL contracts with PHP attributes or docblock tags and generate contracts/generated.yaml for publish.
 ---
 
 The PHP SDK writes the [contract file](the-contract-file.md) of a service from its PHP code. You annotate the schemas and the handlers that provide or consume each REST resource, or call a GraphQL API, with attributes or with `@bidirekt` tags in docblocks, run `generate`, and get `contracts/generated.yaml`, which [`validate`](../ship/validate.md) and [`publish`](../ship/publish.md) take like any other contract file. It reads the source code and never runs your app.

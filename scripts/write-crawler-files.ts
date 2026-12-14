@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { SITE_URL, canonicalUrl, isSiteLaunched } from '../src/site.ts'
+import { BROKER_VERSION, CLI_VERSION, withVersions } from '../src/versions.ts'
 
 const CLIENT_DIR = 'dist/client'
 const PAGE_FILE = 'index.html'
@@ -9,6 +10,8 @@ const TITLE = /<title>([^<]*)<\/title>/
 const INTERNAL_HREF = /href="(\/[^"#?]*)/g
 const LLMS_TXT = 'public/llms.txt'
 const DOCS_NAV = 'content/docs/nav.yaml'
+const VERSIONED_FILES = ['llms.txt']
+const TRY_SCRIPT = 'public/try'
 const LLMS_DOCS_LINK = new RegExp(
   `^- \\[[^\\]]*\\]\\(${SITE_URL}/docs/([^)]+)\\)`,
   'gm',
@@ -19,8 +22,35 @@ type NavNode = { path?: string; items?: Array<NavNode> }
 assertTitlesUnique(pageFiles())
 assertPageLinksCanonical(pageFiles())
 assertLlmsTxtListsDocs()
+assertTryPinsVersions()
+writeVersions()
 writeFileSync(`${CLIENT_DIR}/robots.txt`, robotsTxt())
 writeFileSync(`${CLIENT_DIR}/sitemap.xml`, sitemapXml(pageUrls()))
+
+// CI runs public/try as it is, unbuilt, so it keeps literal versions.
+function assertTryPinsVersions(): void {
+  const script = readFileSync(TRY_SCRIPT, 'utf8')
+  const pins = [
+    `CLI_VERSION=v${CLI_VERSION}`,
+    `bidirekt/bidirekt/v${BROKER_VERSION}/docker-compose.yaml`,
+    `bidirekt/cli/v${CLI_VERSION}/install.sh`,
+  ]
+  for (const pin of pins) {
+    if (!script.includes(pin)) {
+      throw new Error(`${TRY_SCRIPT}: expected ${pin}, as in src/versions.ts`)
+    }
+  }
+}
+
+function writeVersions(): void {
+  for (const file of VERSIONED_FILES) {
+    const path = `${CLIENT_DIR}/${file}`
+    writeFileSync(
+      path,
+      withVersions(readFileSync(path, 'utf8'), `public/${file}`),
+    )
+  }
+}
 
 function robotsTxt(): string {
   const allowAll = 'User-agent: *\nAllow: /\n'

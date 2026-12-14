@@ -1,1 +1,1 @@
-export { Faq } from './Faq'
+export { Faq, QUESTIONS } from './Faq'

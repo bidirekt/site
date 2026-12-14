@@ -14,7 +14,7 @@ const LINKEDIN_URL = 'https://www.linkedin.com/in/alefcastelo'
 const CLA_SIGNATURE = 'I have read the CLA Document and I hereby sign the CLA'
 const ISSUE_REPOS = [
   { name: 'cli', label: 'CLI issues' },
-  { name: 'broker', label: 'Broker issues' },
+  { name: 'bidirekt', label: 'Broker issues' },
   { name: 'typescript-sdk', label: 'TypeScript SDK issues' },
   { name: 'go-sdk', label: 'Go SDK issues' },
   { name: 'php-sdk', label: 'PHP SDK issues' },
@@ -73,7 +73,7 @@ export function ContactPage() {
             </p>
             <div className={ACTIONS}>
               <ExternalButton
-                href={`${GITHUB_URL}/broker/blob/main/SECURITY.md`}
+                href={`${GITHUB_URL}/bidirekt/blob/main/SECURITY.md`}
               >
                 Security policy
               </ExternalButton>
@@ -95,11 +95,11 @@ export function ContactPage() {
             </p>
             <div className={ACTIONS}>
               <ExternalButton
-                href={`${GITHUB_URL}/broker/blob/main/CONTRIBUTING.md`}
+                href={`${GITHUB_URL}/bidirekt/blob/main/CONTRIBUTING.md`}
               >
                 Contributing guide
               </ExternalButton>
-              <ExternalButton href={`${GITHUB_URL}/broker/blob/main/CLA.md`}>
+              <ExternalButton href={`${GITHUB_URL}/bidirekt/blob/main/CLA.md`}>
                 CLA
               </ExternalButton>
             </div>
@@ -115,7 +115,7 @@ export function ContactPage() {
               <ExternalButton href={`${GITHUB_URL}/cli/releases`}>
                 CLI releases
               </ExternalButton>
-              <ExternalButton href={`${GITHUB_URL}/broker/releases`}>
+              <ExternalButton href={`${GITHUB_URL}/bidirekt/releases`}>
                 Broker releases
               </ExternalButton>
             </div>

@@ -1,6 +1,7 @@
 ---
 title: GraphQL resources
-description: How a GraphQL provider publishes its schema, how a consumer declares the queries and mutations it calls, how GraphQL types become schemas and compare, the publish errors, and what a GraphQL contract does not compare.
+seoTitle: "GraphQL contract testing: schemas, queries and mutations"
+description: How a GraphQL provider publishes its schema, how a consumer declares the queries and mutations it calls, how types compare, and what is not compared.
 ---
 
 A `graphql` block declares GraphQL resources. Each field of the query or the mutation root is two resources: its `arguments`, which the consumer sends and the provider reads, and its `returns`, which the provider produces and the consumer reads. Each one is compared on its own. What holds for every kind of resource is in [The contract file](../contracts/the-contract-file.md#resources).

@@ -9,6 +9,7 @@ import {
   docsMarkdownUrl,
   stripMarkdownExtension,
 } from '#/docsPaths'
+import { withVersions } from '#/versions'
 import navSource from '../content/docs/nav.yaml?raw'
 
 export type DocsLeaf = { label: string; path: string; isPlaceholder: boolean }
@@ -20,6 +21,7 @@ export type DocsEntry = { path: string; label: string; group: string | null }
 export type DocsPageContent = {
   path: string
   title: string
+  seoTitle: string | null
   description: string | null
   body: string
   isPlaceholder: boolean
@@ -46,10 +48,10 @@ const rawFiles = import.meta.glob('../content/docs/**/*.md', {
 })
 
 const markdownByPath = new Map(
-  Object.entries(rawFiles).map(([key, raw]) => [
-    key.slice(GLOB_PREFIX.length),
-    raw,
-  ]),
+  Object.entries(rawFiles).map(([key, raw]) => {
+    const path = key.slice(GLOB_PREFIX.length)
+    return [path, withVersions(raw, `content/docs/${path}`)]
+  }),
 )
 
 export const DOCS_TREE: Array<DocsNode> = parseDocsNav(
@@ -100,6 +102,7 @@ export function loadDocsPage(path: string): DocsPageContent | null {
   return {
     path,
     title: meta.title ?? firstTopHeadingText(body) ?? entry.label,
+    seoTitle: meta.seoTitle ?? null,
     description: meta.description ?? null,
     body,
     isPlaceholder: isPlaceholderBody(body),

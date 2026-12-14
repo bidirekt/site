@@ -1,6 +1,7 @@
 ---
 title: REST resource breaks
-description: The breaks of a REST resource that come before any property is compared, how the report shows them, and their fixes.
+seoTitle: "REST breaking changes: missing endpoints, statuses and bodies"
+description: Every REST break that comes before any property is compared, such as a removed endpoint or an unanswered status, how the report shows it, and the fix.
 ---
 
 Nine breaks come before any property is compared, because there is nothing to compare yet. The first five come when the consumer is under check, the last four when the provider is:

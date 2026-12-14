@@ -1,6 +1,7 @@
 ---
 title: REST resources
-description: What identifies a REST resource, how its endpoint, request and responses are written, which statuses each side declares, and what a REST contract does not compare.
+seoTitle: "REST contract testing: endpoints, requests and responses"
+description: "How a REST resource is identified and written: endpoint, request and responses, the statuses each side declares, and what a REST contract does not compare."
 ---
 
 A `rest` block declares REST resources. A REST resource is the request of an endpoint and method, or one response of an endpoint, method and status, and each one is compared on its own. What holds for every kind of resource is in [The contract file](../contracts/the-contract-file.md#resources).

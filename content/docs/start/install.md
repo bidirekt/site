@@ -1,23 +1,24 @@
 ---
 title: Install
-description: How to install the bidirekt CLI with curl, with Homebrew, from the GitHub Release or as a Docker image, verify a release, upgrade it, point it at your broker, and install the agent skill that lets a coding agent write and fix the contract files. The TypeScript SDK, the PHP SDK and the Go SDK write them from annotated code instead.
+seoTitle: "Install the Bidirekt CLI: curl, Homebrew, Docker"
+description: Install the bidirekt CLI on Linux or macOS with curl, Homebrew, a GitHub release or Docker, point it at your broker, and add the agent skill.
 ---
 
 ## With curl
 
 ```
-$ curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v0.8.0/install.sh | sh
-bidirekt 0.8.0 installed to /home/you/.local/bin/bidirekt
+$ curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v{{CLI_VERSION}}/install.sh | sh
+bidirekt {{CLI_VERSION}} installed to /home/you/.local/bin/bidirekt
 ```
 
 The script downloads the latest release for your system, checks it against the release's `checksums.txt` and installs it in `~/.local/bin`, without `sudo`. A checksum that does not match stops it before anything is installed. When the directory is not on your `PATH`, it prints the line to add to your shell profile.
 
-To pin a version, pass it to the script, with or without the `v`: `sh -s -- v0.8.0` and `sh -s -- 0.8.0` install the same release.
+To pin a version, pass it to the script, with or without the `v`: `sh -s -- v{{CLI_VERSION}}` and `sh -s -- {{CLI_VERSION}}` install the same release.
 
 `-b` picks the directory. A directory owned by root, such as `/usr/local/bin`, needs `sudo` on the `sh`:
 
 ```
-$ curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v0.8.0/install.sh | sudo sh -s -- -b /usr/local/bin v0.8.0
+$ curl -sSfL https://raw.githubusercontent.com/bidirekt/cli/v{{CLI_VERSION}}/install.sh | sudo sh -s -- -b /usr/local/bin v{{CLI_VERSION}}
 ```
 
 The CLI is built for Linux and macOS, on `x86_64` and `arm64`.
@@ -31,7 +32,7 @@ $ brew tap bidirekt/tap
 $ brew trust bidirekt/tap
 $ brew install bidirekt
 $ bidirekt version
-bidirekt version 0.8.0
+bidirekt version {{CLI_VERSION}}
 ```
 
 `brew upgrade bidirekt` installs a new release; the tap follows the releases within an hour of each one.
@@ -41,24 +42,24 @@ bidirekt version 0.8.0
 Every release at https://github.com/bidirekt/cli/releases has one archive per system, named `bidirekt_<version>_<os>_<arch>`: `linux` and `darwin` in `amd64` and `arm64`, as `.tar.gz`. Check the archive against `checksums.txt` before extracting it:
 
 ```
-$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/v0.8.0/bidirekt_0.8.0_linux_amd64.tar.gz
-$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/v0.8.0/checksums.txt
+$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/v{{CLI_VERSION}}/bidirekt_{{CLI_VERSION}}_linux_amd64.tar.gz
+$ curl -sSfLO https://github.com/bidirekt/cli/releases/download/v{{CLI_VERSION}}/checksums.txt
 $ sha256sum --check --ignore-missing checksums.txt
-bidirekt_0.8.0_linux_amd64.tar.gz: OK
-$ tar -xzf bidirekt_0.8.0_linux_amd64.tar.gz bidirekt
+bidirekt_{{CLI_VERSION}}_linux_amd64.tar.gz: OK
+$ tar -xzf bidirekt_{{CLI_VERSION}}_linux_amd64.tar.gz bidirekt
 $ ./bidirekt version
-bidirekt version 0.8.0
+bidirekt version {{CLI_VERSION}}
 ```
 
 On macOS, `shasum -a 256 --check --ignore-missing checksums.txt` does the same check.
 
 ## With Docker
 
-The CLI also ships as a Docker image, `ghcr.io/bidirekt/cli`, for `linux/amd64` and `linux/arm64`. Each release is tagged only with its full version, such as `0.8.0`; there is no `latest`:
+The CLI also ships as a Docker image, `ghcr.io/bidirekt/cli`, for `linux/amd64` and `linux/arm64`. Each release is tagged only with its full version, such as `{{CLI_VERSION}}`; there is no `latest`:
 
 ```
-$ docker run --rm ghcr.io/bidirekt/cli:0.8.0 version
-bidirekt version 0.8.0
+$ docker run --rm ghcr.io/bidirekt/cli:{{CLI_VERSION}} version
+bidirekt version {{CLI_VERSION}}
 ```
 
 To publish, mount the project as the working directory and pass the broker's URL in `BIDIREKT_BROKER_URL` and an [API key](use-the-admin.md#api-keys) in `BIDIREKT_API_KEY`. `-e BIDIREKT_API_KEY` without a value passes on the one exported in your shell, so the key stays out of the command line:
@@ -66,7 +67,7 @@ To publish, mount the project as the working directory and pass the broker's URL
 ```
 $ docker run --rm -v "$PWD:/work" -w /work \
     -e BIDIREKT_BROKER_URL=https://broker.acme.example -e BIDIREKT_API_KEY \
-    ghcr.io/bidirekt/cli:0.8.0 publish contracts/ --participant petstore_web --version 2.3.0
+    ghcr.io/bidirekt/cli:{{CLI_VERSION}} publish contracts/ --participant petstore_web --version 2.3.0
 petstore_web contract publish successful
 ```
 
@@ -75,13 +76,13 @@ Inside the container, `localhost` is the container itself. To reach the [local b
 ```
 $ docker run --rm --network host -v "$PWD:/work" -w /work \
     -e BIDIREKT_BROKER_URL=http://localhost:8080 -e BIDIREKT_API_KEY \
-    ghcr.io/bidirekt/cli:0.8.0 publish contracts/ --participant petstore_web --version 2.3.0
+    ghcr.io/bidirekt/cli:{{CLI_VERSION}} publish contracts/ --participant petstore_web --version 2.3.0
 petstore_web contract publish successful
 ```
 
 ## Verify a release
 
-Each release is signed by the CLI's release workflow on GitHub, with cosign and no stored key: the image by its digest, and `checksums.txt` with the bundle `checksums.txt.sigstore.json` next to it in the release. The notes of each release at https://github.com/bidirekt/cli/releases show the image digest. The checks below need cosign: https://docs.sigstore.dev/cosign/system_config/installation/ shows how to install it. In the commands below, replace `<tag>` with the release's tag, such as `v0.8.0`, and `sha256:<digest>` with the digest from its notes.
+Each release is signed by the CLI's release workflow on GitHub, with cosign and no stored key: the image by its digest, and `checksums.txt` with the bundle `checksums.txt.sigstore.json` next to it in the release. The notes of each release at https://github.com/bidirekt/cli/releases show the image digest. The checks below need cosign: https://docs.sigstore.dev/cosign/system_config/installation/ shows how to install it. In the commands below, replace `<tag>` with the release's tag, such as `v{{CLI_VERSION}}`, and `sha256:<digest>` with the digest from its notes.
 
 The install script checks the signature when `cosign` is on your `PATH`: it verifies `checksums.txt` before checking the archive, and installs nothing when the signature does not match. Without `cosign` it checks the sha256 only. A release older than the signing has no bundle; the script says so and installs it.
 
@@ -121,7 +122,7 @@ Install the new release the way you installed the CLI:
 - **curl**: run the install script again. Without a version it installs the latest release over the one in `~/.local/bin`.
 - **Homebrew**: `brew upgrade bidirekt`. The tap follows the releases within an hour of each one.
 - **GitHub Release**: download and check the new archive as above, and replace the `bidirekt` binary.
-- **Docker**: change the tag, such as `ghcr.io/bidirekt/cli:0.8.0`.
+- **Docker**: change the tag, such as `ghcr.io/bidirekt/cli:{{CLI_VERSION}}`.
 
 `bidirekt version` shows the version installed. Upgrade the [broker](run-the-broker.md#upgrade) first: a broker that no longer works with an older CLI answers its first command with the version to install.
 

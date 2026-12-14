@@ -1,4 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { NotFound } from '#/routes/__root'
+import { NOT_FOUND_TITLE, NotFound } from '#/routes/__root'
 
-export const Route = createFileRoute('/404')({ component: NotFound })
+export const Route = createFileRoute('/404')({
+  head: () => ({ meta: [{ title: NOT_FOUND_TITLE }] }),
+  component: NotFound,
+})

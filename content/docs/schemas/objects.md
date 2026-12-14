@@ -1,6 +1,7 @@
 ---
 title: Objects
-description: How properties describes the members of an object, and which property and schema names are valid.
+seoTitle: "Object schemas in Bidirekt contracts: properties and names"
+description: How properties describes the members of an object schema, and which property and schema names a contract file accepts.
 ---
 
 `properties` maps each member name to its own node, nested as deep as the body is:

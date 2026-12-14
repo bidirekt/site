@@ -1,6 +1,7 @@
 ---
 title: Graphs
-description: How subgraphs declare a federated graph, how the broker composes it in each environment, how a consumer of the graph and a subgraph are checked, what composition checks, the graph page, and the known gaps.
+seoTitle: GraphQL federation contract testing with Bidirekt graphs
+description: How subgraphs declare a federated graph, how the broker composes it per environment, and how consumers and subgraphs are checked.
 ---
 
 A federated graph is the API that a router serves by composing several subgraphs, each a participant that publishes its own GraphQL schema. In Bidirekt the graph is only a name, declared by its subgraphs; nobody creates it and it is not a participant. A consumer calls the graph by that name, and the broker checks it against the graph composed from the subgraphs deployed in the environment.

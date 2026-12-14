@@ -1,6 +1,7 @@
 ---
 title: Optional and nullable
-description: What the optional and nullable flags say about a value, and where each one is accepted.
+seoTitle: Optional and nullable properties in Bidirekt contracts
+description: What optional and nullable say about a value, where optional is rejected, and how the provider and the consumer each write them.
 ---
 
 Two flags, `true` or `false`, say what a value may lack, and they are independent of each other:

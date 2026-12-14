@@ -1,6 +1,7 @@
 ---
 title: publish
-description: How to publish one or more contract files as a version of a participant.
+seoTitle: "bidirekt publish: upload contract files as a version"
+description: "Publish one or more contract files as a version of a participant: arguments, the contracts/ folder, limits and validation errors."
 ---
 
 ```
