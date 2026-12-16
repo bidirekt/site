@@ -194,7 +194,7 @@ The members compare as any union: by key, and a member that only the provider de
 
 ### Inheritance
 
-A base schema with a `discriminator`, and children that start with `allOf: [{$ref: Pet}, …]`, is inheritance. A `$ref` to the base becomes a union of its children: each member is the base merged with the child, keyed by `mapping`, or else by the child's schema name. The children are the ones `mapping` lists, or else every component whose `allOf` refers to the base. The union declares the base's properties, so a consumer that reads the base as an object, with only its own fields, reads them without listing the members ([Fields of a union](../schemas/enums-and-unions.md#fields-of-a-union)).
+A base schema with a `discriminator`, and children that start with `allOf: [{$ref: Pet}, …]`, is inheritance. A `$ref` to the base becomes a union of its children: each member is the base merged with the child, keyed by `mapping`, or else by the child's schema name. The children are the ones `mapping` lists, or else every component whose `allOf` refers to the base. In responses the union declares the base's properties, so a consumer that reads the base as an object, with only its own fields, reads them without listing the members ([Fields of a union](../schemas/enums-and-unions.md#fields-of-a-union)).
 
 A `$ref` straight to a child is the merged child, and a base with a `discriminator` and no children stays a plain object.
 
