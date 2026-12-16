@@ -59,7 +59,7 @@ contract validation failed
   - contracts/petstore_api.yaml: provides.rest conflicts with the OpenAPI contracts/openapi.yaml, which is this provider's REST contract
 ```
 
-The same publish may still carry YAML files with `consumes`, for the providers this service calls, and `provides.graphql`. A service that writes its contract with the [TypeScript SDK](../contracts/typescript-sdk.md), the [PHP SDK](../contracts/php-sdk.md) or the [Go SDK](../contracts/go-sdk.md) and has an OpenAPI document uses the SDK only for `consumes`: `contracts/generated.yaml` declares what the service calls, and the OpenAPI document declares what it provides.
+The same publish may still carry YAML files with `consumes`, for the providers this service calls, and `provides.graphql`. A service that writes its contract with the [TypeScript SDK](../contracts/typescript-sdk.md), the [PHP SDK](../contracts/php-sdk.md) or the [Go SDK](../contracts/go-sdk.md) and has an OpenAPI document writes no `provides.rest` with the SDK: `contracts/generated.yaml` still declares what the service calls (`consumes`) and its `provides.graphql`, and the OpenAPI document declares the REST API it provides.
 
 ## Operations become resources
 
@@ -115,7 +115,7 @@ with the same `Pet`.
 
 - **Endpoints.** The endpoint is the key under `paths`, without the `servers` URL: `/pets/{petId}` above is `/pets/*`, not `/v1/pets/*`. A segment that is one whole parameter, `{petId}`, becomes `*`. A segment that mixes a parameter with text, or holds a character other than letters, digits, `.`, `_`, `~` and `-`, is rejected: `path "/pets/{petId}.json" has segment "{petId}.json", which is neither text nor a whole {parameter}`. Two paths that become the same endpoint, such as `/pets/{id}` and `/pets/{name}`, declare the same resources twice: `duplicate resource "provides GET /pets/* 200", declared at paths /pets/{name} get responses 200 and at paths /pets/{id} get responses 200`.
 - **Methods.** `get`, `post`, `put`, `patch`, `delete` and `query` are converted; `head`, `options`, `trace` and `additionalOperations` are not.
-- **Statuses.** A status from 100 to 599 is a response resource. `default` and ranges such as `2XX` are not carried, so a consumer that declares a status the document covers only with `default` breaks with `petstore_web reads response 404, but petstore_api answers only 200` ([Resource breaks](breaks.md#every-break)). A provider lists the statuses its code returns, as in YAML ([Which statuses to declare](resources.md#which-statuses-to-declare)).
+- **Statuses.** A status from 100 to 599 is a response resource. `default` and ranges such as `2XX` are not carried, so a consumer that declares a status the document covers only with `default` breaks with `petstore_web reads response 404, but petstore_api answers only 200` ([Resource breaks](breaks.md#every-break)). An operation whose only response is `default` declares no response, so without a request body its method is not provided at all: `petstore_web calls GET /pets/*, but petstore_api doesn't provide it`. A provider lists the statuses its code returns, as in YAML ([Which statuses to declare](resources.md#which-statuses-to-declare)).
 - **Bodies.** The media type is read without its parameters, so `application/json; charset=utf-8` is `application/json`. `application/json` is taken first, then the first `+json` type in alphabetical order, then `*/*` or `application/*`, which many generators write for JSON. A body with only other types, such as a form or a multipart body, is not carried: a request body is then left out, and so is a response. A media type without `schema` is [`any`](../schemas/types.md#any), and a response without `content`, such as a `204`, is `~` ([Bodies not described](resources.md#bodies-not-described)). `requestBody.required: false` is ignored.
 - **Not carried.** Parameters (path, query, header, cookie), `servers`, `security`, examples and streamed items, as YAML has no key for them ([What is not compared](resources.md#what-is-not-compared)). Keys starting with `x-` are skipped.
 
@@ -136,7 +136,7 @@ Every schema construct that has a Bidirekt equivalent converts with the same mea
 | `enum` of strings / `const` string | `enum` / `enum` with one member |
 | `enum` or `const` of another type | the base type, without its values |
 | `null` in an `enum`, `nullable: true`, `type: [X, "null"]`, a `{type: "null"}` member of `oneOf` or `anyOf` | `nullable: true` on the rest |
-| `allOf` | one object with the properties and `required` of every member; a nested `$ref` stays a `ref`, so a model that refers to itself converts |
+| `allOf` | what every member allows: objects merge into one object with the properties and `required` of every member, and a nested `$ref` stays a `ref`, so a model that refers to itself converts; other members keep the narrower schema, so `allOf: [{type: string}, {format: uuid}]` is `string` and `allOf: [{$ref: Status}, {description: …}]` is `ref: Status` |
 | `allOf`, `oneOf` or `anyOf` with one member, once `null` is removed | that member: `allOf: [{$ref: Pet}]` with `nullable` is `ref: Pet` with `nullable` |
 | `oneOf`, `anyOf`, a `type` list | a `union` ([Alternatives become unions](#alternatives-become-unions)) |
 | `properties` beside `oneOf` or `anyOf` | a union that declares those properties ([Fields of a union](../schemas/enums-and-unions.md#fields-of-a-union)) |
@@ -145,7 +145,7 @@ Every schema construct that has a Bidirekt equivalent converts with the same mea
 | `readOnly` / `writeOnly` property | only in responses / only in requests |
 | `description`, `example`, `examples`, `pattern`, `minimum`, `maximum`, `minLength`, `default`, `not`, `if`/`then`/`else`, and the other checks of values | not carried |
 
-Two members of an `allOf` that give one property different types are rejected: `allOf declares "id" as integer and string at components schemas Dog allOf`.
+A property that several members of an `allOf` declare keeps the narrower schema: `enum` over `string`, `integer` or `float` over `number`, an object over a `map`, and an inline `enum: [cat]` over a `$ref` to an enum of `cat` and `dog`. A member with only `format: float` or `double` makes a `number` a `float`, and one with `format: int32` or `int64` makes it an `integer`. Arrays and maps compare their items and values the same way. Only types that exclude each other, such as `string` and `integer`, are rejected, with one violation per property: `allOf declares "id" as integer and string at components schemas Dog allOf`.
 
 Component and property names keep their spelling. A name that holds `.`, `[`, `]`, `{`, `}`, `(` or `)` is written quoted in a path, as `Pet["user.name"]` ([Names](../schemas/objects.md#names)).
 

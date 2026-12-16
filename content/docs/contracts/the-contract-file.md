@@ -147,7 +147,7 @@ contract validation failed
 ```
 
 - One YAML document per YAML file. A second document after `---` is rejected with `cannot post contract to broker: malformed contract file: petstore_api.yaml: multiple documents are not supported`.
-- YAML anchors and aliases are rejected in a Bidirekt contract file (an OpenAPI document may use them) with `cannot post contract to broker: malformed contract file: petstore_api.yaml: anchors and aliases are not supported`. To reuse a shape, name it under `schemas` and point to it with [`ref`](../schemas/references.md).
+- YAML anchors and aliases are rejected in every contract file, an OpenAPI document included, with `cannot post contract to broker: malformed contract file: petstore_api.yaml: anchors and aliases are not supported`. To reuse a shape, name it under `schemas` and point to it with [`ref`](../schemas/references.md), or in an OpenAPI document with `$ref`.
 - YAML comments are allowed. They are ignored when the file is parsed.
 
 How the file is published, and what the broker answers, is in [`publish`](../ship/publish.md). [`validate`](../ship/validate.md) prints the same errors, with `cannot validate contract on broker:` in place of `cannot post contract to broker:`.
