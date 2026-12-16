@@ -11,6 +11,7 @@ A federated graph is the API that a router serves by composing several subgraphs
 A subgraph publishes its schema with the `@link` of Apollo Federation 2, and a YAML file that names its graph:
 
 ```yaml
+contract: bidirekt
 provides:
   graphql:
     graph: petstore_graph
@@ -57,6 +58,7 @@ cannot post participant to broker: "petstore_graph" is a graph name; pick anothe
 A consumer names the graph under `consumes`, as it names a provider, and writes the fields it calls as for any [GraphQL provider](resources.md#the-consumer-declares-what-it-calls):
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_graph:
     graphql:

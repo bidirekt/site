@@ -253,7 +253,8 @@ function SkillPanel() {
 }
 
 function generatedYaml(idField: string): string {
-  return `provides:
+  return `contract: bidirekt
+provides:
   rest:
     /pets/*:
       get:

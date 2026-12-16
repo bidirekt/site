@@ -34,6 +34,8 @@
   items:
     - label: Resources
       path: rest/resources.md
+    - label: OpenAPI
+      path: rest/openapi.md
     - label: Resource breaks
       path: rest/breaks.md
 - label: GraphQL

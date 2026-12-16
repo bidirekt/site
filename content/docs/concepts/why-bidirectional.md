@@ -56,6 +56,7 @@ Bidirekt is neither consumer-driven nor provider-driven. **Both sides declare, s
 The pet API, `petstore_api`, declares every resource it provides, with the schema of each body: it creates, reads, updates and deletes pets, and a pet has `petId`, `name` and `status`. The web app, `petstore_web`, declares under the name `petstore_api` only the part it depends on: it calls `GET /pets/*`, one of the four methods the API serves, and reads `name` and `status`, two of the three fields:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     rest:

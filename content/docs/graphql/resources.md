@@ -68,6 +68,7 @@ The broker reads the schema with the rules of GraphQL. A schema that GraphQL rej
 `petstore_web` calls three fields of `petstore_api`. Under `query` and `mutation`, each key is a field of the root, with `arguments`, the schema of the arguments it sends, and `returns`, the schema of what it reads:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     graphql:
@@ -145,6 +146,7 @@ schemas:
 Two parts of a consumer may call the same field with different arguments, or read different fields of it. `returns` and `arguments` then take a list of schemas, and `~` in `arguments` stands for a call that sends no argument:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     graphql:
@@ -173,6 +175,7 @@ A custom scalar is `type: scalar` with its `name`, as `bornAt` above. It matches
 A consumer whose code names a GraphQL type, as a query that declares the variables `$id: ID!` or `$status: Status`, declares that name with `name`. GraphQL rejects such a query when the provider's argument has another type, even one that accepts the same values:
 
 ```yaml
+contract: bidirekt
 schemas:
   PetArgs:
     type: object
@@ -249,6 +252,7 @@ A field that leaves the interface breaks a consumer that reads it on the interfa
 A consumer that reads `__typename` declares it as an `enum` of the type names it reads, written in place:
 
 ```yaml
+contract: bidirekt
 schemas:
   Pet:
     type: object
@@ -263,6 +267,7 @@ schemas:
 or as a `ref` to an `enum` schema, which compares the same:
 
 ```yaml
+contract: bidirekt
 schemas:
   Pet:
     type: object

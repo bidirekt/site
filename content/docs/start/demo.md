@@ -4,7 +4,7 @@ seoTitle: "Bidirekt demo: catch a breaking change with can-i-deploy"
 description: "Run the petstore demo with one command: a provider drops a field, can-i-deploy blocks the deploy, and the fix passes. Needs only Docker."
 ---
 
-The demo runs the petstore example on your machine. A provider, `petstore_api`, changes its contract in a way that breaks `petstore_web`, the consumer deployed in production. `can-i-deploy` catches the break, the contract is fixed, and the next version can be deployed. It needs Docker with Docker Compose, nothing else:
+The demo runs the petstore example on your machine. A provider, `petstore_api`, whose contract is an OpenAPI document ([REST: OpenAPI](../rest/openapi.md)), changes it in a way that breaks `petstore_web`, the consumer deployed in production. `can-i-deploy` catches the break, the contract is fixed, and the next version can be deployed. It needs Docker with Docker Compose, nothing else:
 
 ```
 $ curl -sL bidirekt.com/demo | sh
@@ -24,9 +24,9 @@ Each step starts with a title, `Step N of 6 — <what happens>`, and each comman
 
 1. **Start the broker**: removes what an earlier run left, starts Postgres and the broker with `docker compose up -d --wait`, and pulls the CLI image and the curl image `setup.sh` runs in. Then `setup.sh` creates an admin and an API key that can write, without a browser, and the demo exports the key as `BIDIREKT_API_KEY`, which every `./bidirekt` command sends.
 2. **Set up what is in production**: creates the `production` environment and the participants `petstore_api` and `petstore_web`, publishes version `1.0.0` of each from `deployed/`, and records both as deployed to `production`.
-3. **Publish the proposed change**: publishes `contracts/petstore_api.yaml` as `petstore_api` `2.0.0`. Its `Pet` schema no longer has `status`.
+3. **Publish the proposed change**: publishes `contracts/petstore_api.yaml` as `petstore_api` `2.0.0`. Its `Pet` schema no longer has `status`, neither in `properties` nor in `required`.
 4. **Check it**: `can-i-deploy` says `2.0.0` cannot be deployed, because `petstore_web` reads `Pet.status`.
-5. **Fix the contract**: adds `status` back to `Pet`, publishes `3.0.0` and checks it again, and this time it can be deployed.
+5. **Fix the contract**: adds `status` back to the `properties` and the `required` of `Pet`, publishes `3.0.0` and checks it again, and this time it can be deployed.
 6. **Clean up**: `docker compose down -v` removes the containers and the data, and `contracts/petstore_api.yaml` goes back to the proposed change, so the demo can run again.
 
 ## The break
@@ -52,22 +52,24 @@ The report names the counterpart it breaks, `petstore_web` with the version depl
 
 ## The fix
 
-Step 5 draws a vim session on the screen, without running vim, and types the two lines of `status` under `Pet`:
+Step 5 draws a vim session on the screen, without running vim, and types the two lines of `status` in `Pet`, one under `properties` and one under `required`:
 
 ```
 $ vim contracts/petstore_api.yaml
- 13 schemas:
- 14   Pet:
- 15     type: object
- 16     properties:
- 17       petId:
- 18         type: integer
- 19       name:
- 20         type: string
- 21       status:
- 22         type: string
- 23       weight:
- 24         type: float
+ 31 components:
+ 32   schemas:
+ 33     Pet:
+ 34       type: object
+ 35       properties:
+ 36         petId: { type: integer }
+ 37         name: { type: string }
+ 38         status: { type: string }
+ 39         weight: { type: number, format: float }
+ 40       required:
+ 41         - petId
+ 42         - name
+ 43         - status
+ 44         - weight
 :wq
 ```
 
