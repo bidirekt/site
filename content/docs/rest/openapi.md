@@ -113,7 +113,7 @@ provides:
 
 with the same `Pet`.
 
-- **Endpoints.** The endpoint is the key under `paths`, without the `servers` URL: `/pets/{petId}` above is `/pets/*`, not `/v1/pets/*`. A segment that is one whole parameter, `{petId}`, becomes `*`. A segment that mixes a parameter with text, or holds a character other than letters, digits, `.`, `_`, `~` and `-`, is rejected: `path "/pets/{petId}.json" has segment "{petId}.json", which is neither text nor a whole {parameter}`. Two paths that become the same endpoint, such as `/pets/{id}` and `/pets/{name}`, declare the same resources twice: `duplicate resource "GET /pets/* 200", declared at paths /pets/{name} get responses 200 and at paths /pets/{id} get responses 200`.
+- **Endpoints.** The endpoint is the key under `paths`, without the `servers` URL: `/pets/{petId}` above is `/pets/*`, not `/v1/pets/*`. A segment that is one whole parameter, `{petId}`, becomes `*`. A segment that mixes a parameter with text, or holds a character other than letters, digits, `.`, `_`, `~` and `-`, is rejected: `path "/pets/{petId}.json" has segment "{petId}.json", which is neither text nor a whole {parameter}`. Two paths that become the same endpoint, such as `/pets/{id}` and `/pets/{name}`, declare the same resources twice: `duplicate resource "provides GET /pets/* 200", declared at paths /pets/{name} get responses 200 and at paths /pets/{id} get responses 200`.
 - **Methods.** `get`, `post`, `put`, `patch`, `delete` and `query` are converted; `head`, `options`, `trace` and `additionalOperations` are not.
 - **Statuses.** A status from 100 to 599 is a response resource. `default` and ranges such as `2XX` are not carried, so a consumer that declares a status the document covers only with `default` breaks with `petstore_web reads response 404, but petstore_api answers only 200` ([Resource breaks](breaks.md#every-break)). A provider lists the statuses its code returns, as in YAML ([Which statuses to declare](resources.md#which-statuses-to-declare)).
 - **Bodies.** The media type is read without its parameters, so `application/json; charset=utf-8` is `application/json`. `application/json` is taken first, then the first `+json` type in alphabetical order, then `*/*` or `application/*`, which many generators write for JSON. A body with only other types, such as a form or a multipart body, is not carried: a request body is then left out, and so is a response. A media type without `schema` is [`any`](../schemas/types.md#any), and a response without `content`, such as a `204`, is `~` ([Bodies not described](resources.md#bodies-not-described)). `requestBody.required: false` is ignored.
@@ -145,7 +145,7 @@ Every schema construct that has a Bidirekt equivalent converts with the same mea
 | `readOnly` / `writeOnly` property | only in responses / only in requests |
 | `description`, `example`, `examples`, `pattern`, `minimum`, `maximum`, `minLength`, `default`, `not`, `if`/`then`/`else`, and the other checks of values | not carried |
 
-Two members of an `allOf` that give one property different types are rejected: `allOf declares "id" as integer and string at components schemas Dog`.
+Two members of an `allOf` that give one property different types are rejected: `allOf declares "id" as integer and string at components schemas Dog allOf`.
 
 Component and property names keep their spelling. A name that holds `.`, `[`, `]`, `{`, `}`, `(` or `)` is written quoted in a path, as `Pet["user.name"]` ([Names](../schemas/objects.md#names)).
 

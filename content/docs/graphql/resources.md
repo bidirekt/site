@@ -245,7 +245,7 @@ Node:
       ref: PetSpecies
 ```
 
-A field that leaves the interface breaks a consumer that reads it on the interface, and a type that stops implementing it breaks a consumer that reads it as a member. A union with `properties` exists only in GraphQL: in a schema that a REST resource reaches, it is rejected at publish.
+A field that leaves the interface breaks a consumer that reads it on the interface, and a type that stops implementing it breaks a consumer that reads it as a member.
 
 ## Reading the type name
 
@@ -341,7 +341,6 @@ Each line below is printed after the file's name, as in [publish](../ship/publis
 - `"name" is not allowed on a string schema at schemas PetArgs properties id, use it with "type: scalar", "type: object" or "type: enum" (GraphQL contracts only)`: `name` on a `string`, `array`, `map` or `union`, and on an `object` or `enum` in a schema that a REST resource reaches.
 - `"arguments" must name a schema without "name" at consumes petstore_api graphql query pet: PetArgs names the GraphQL type PetInput, a field's arguments are not a GraphQL type: remove its "name"`: `name` on the schema that `arguments` names.
 - `missing "returns" at consumes petstore_api graphql query pet`: a field called without `returns`.
-- `"properties" is not allowed on a union schema at schemas Pet properties node, use it with "type: object"`: a union with `properties` in a schema that a REST resource reaches.
 - `invalid GraphQL field name "pets(first: 10)" at consumes petstore_api graphql query, write the field name only; arguments go in "arguments"`: a key under `query` or `mutation` that is not a GraphQL name, such as `"pets(first: 10)": {returns: PetList}`.
 
 The errors of a subgraph's `graph` are in [Graphs](graphs.md#declaring-the-graph).

@@ -111,7 +111,7 @@ A union that breaks these rules is rejected at publish:
 - with an inline primitive whose key is not its type, as `code: {type: string}`: `inline member "code" must be named after its type, "string"`
 - with `;` or a control character in a member key: `member key "card;x" must not contain ";" or control characters at schemas Order properties payment`
 
-Any other key in a member, such as `nullable` beside `type`, or `type` beside `ref`, is an unknown key, and a `ref` to a name that no schema declares is rejected as any `ref` is ([References](references.md)).
+Any other key in a member, such as `nullable` or `ref` beside `type`, is an unknown key, and a `ref` to a name that no schema declares is rejected as any `ref` is ([References](references.md)).
 
 ### Fields of a union
 

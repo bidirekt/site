@@ -33,7 +33,7 @@ The endpoint is part of a resource's identity, so a consumer's endpoint matches 
 - A dynamic segment is `*`, one per segment: `/pets/*`, `/owners/*/pets/*`. Any other form is rejected at publish:
   - `/pets/{petId}`, `/pets/:petId`, `/pets/<petId>`, `/pets/[petId]`, `/pets/p*` → `dynamic path segments must use *`
   - `/pets//photos`, `/pets;v=2`, `/pets/a b` → `malformed path`
-- A trailing slash is removed: `/pets/` is `/pets`, and a provider that writes both has declared the same resources twice, rejected at publish with `duplicate resource "provides GET /pets 200", declared twice`.
+- A trailing slash is removed: `/pets/` is `/pets`, and a provider that writes both has declared the same resources twice, rejected at publish with `duplicate resource "provides GET /pets 200", declared at provides rest /pets get responses 200 and at provides rest /pets get responses 200`.
 - The methods are `get`, `post`, `put`, `patch`, `delete` and `query`, the HTTP `QUERY` method, in lowercase. Any other key under an endpoint is rejected.
 
 An endpoint copied from an OpenAPI document keeps its named parameter and is rejected. When each dynamic segment is one whole parameter, the report gives the endpoint to write:
@@ -138,7 +138,7 @@ A provider's files may split its endpoints, the methods of one endpoint and even
 
 ```error title="publish error"
 contract validation failed
-  - pets_errors.yaml: duplicate resource "provides POST /pets request", also declared in pets.yaml
+  - pets_errors.yaml: duplicate resource "provides POST /pets request" at provides rest /pets post request, also declared in pets.yaml at provides rest /pets post request
 ```
 
 A consumer may instead declare the same resource in several files; how they join, including a file that writes `~`, is in [Several files](../contracts/the-contract-file.md#several-files).
