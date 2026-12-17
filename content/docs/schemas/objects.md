@@ -47,7 +47,7 @@ Pet:
 
 ## Names
 
-A property name, a schema name or the key of a [union member](enums-and-unions.md#unions) is written as the body has it, such as `content-type`, `@type`, `$ref`, `first name` or `user.name`, except `__typename`, which is reserved to GraphQL: it is an `enum` of type names ([Reading the type name](../graphql/resources.md#reading-the-type-name)), rejected with another type and in a schema that a REST resource reaches.
+A property name, a schema name or the key of a [union member](enums-and-unions.md#unions) is written as the body has it, such as `content-type`, `@type`, `$ref`, `first name` or `user.name`, except `__typename`, which is reserved to GraphQL: it is an `enum` of type names ([Reading the type name](../graphql/resources.md#reading-the-type-name)), rejected with another type and in a schema of a Bidirekt contract file that a REST resource reaches. An [OpenAPI document](../rest/openapi.md) may name a property `__typename`.
 
 `.`, `[`, `]`, `{`, `}`, `(` and `)` also write the paths the broker compares and shows ([Reading a property block](../ship/can-i-deploy.md#reading-a-property-block)), so where a name holds one of them, the path writes it between quotes: a property in brackets, `Pet["user.name"]` and `$.owner["first.name"]`, a schema name in brackets at the start, `["com.acme.Card"].number`, and a member in parentheses, `Order.payment("card.v2")`. A name without these characters is never quoted. A consumer that declares `user.name` matches a provider that declares `user.name`, whichever side writes it in YAML or in an [OpenAPI document](../rest/openapi.md).
 

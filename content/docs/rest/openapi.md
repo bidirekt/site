@@ -35,7 +35,7 @@ A Swagger 2.0 document is rejected with `Swagger 2.0 is not supported: convert i
 
 A publish holds one OpenAPI document, and the files after the first, in alphabetical order, are rejected with `a second OpenAPI document, the first is contracts/openapi.yaml: send one per publish`.
 
-A `$ref` points inside the document: to `components` (`schemas`, `responses`, `requestBodies`, `pathItems`), to a path item, or deeper, as `#/components/schemas/Pet/properties/owner`. A `$ref` to another file or to a URL is rejected:
+A `$ref` points inside the document: to `components` (`schemas`, `responses`, `requestBodies`, `pathItems`), to a path item, or deeper, as `#/components/schemas/Pet/properties/owner`. A deeper `$ref` becomes its own schema, named after the pointer: `Pet/properties/owner`, the name a can-i-deploy line shows. A `$ref` to another file or to a URL is rejected:
 
 ```error title="publish error"
 contract validation failed
@@ -59,7 +59,7 @@ contract validation failed
   - contracts/petstore_api.yaml: provides.rest conflicts with the OpenAPI contracts/openapi.yaml, which is this provider's REST contract
 ```
 
-The same publish may still carry YAML files with `consumes`, for the providers this service calls, and `provides.graphql`. A service that writes its contract with the [TypeScript SDK](../contracts/typescript-sdk.md), the [PHP SDK](../contracts/php-sdk.md) or the [Go SDK](../contracts/go-sdk.md) and has an OpenAPI document writes no `provides.rest` with the SDK: `contracts/generated.yaml` still declares what the service calls (`consumes`) and its `provides.graphql`, and the OpenAPI document declares the REST API it provides.
+The same publish may still carry YAML files with `consumes`, for the providers this service calls, and `provides.graphql`. A service that writes its contract with the [TypeScript SDK](../contracts/typescript-sdk.md), the [PHP SDK](../contracts/php-sdk.md) or the [Go SDK](../contracts/go-sdk.md) and has an OpenAPI document declares no REST provides in the code, so `contracts/generated.yaml` carries no `provides.rest`: it still declares what the service calls (`consumes`) and its `provides.graphql`, and the OpenAPI document declares the REST API it provides.
 
 ## Operations become resources
 
@@ -145,7 +145,7 @@ Every schema construct that has a Bidirekt equivalent converts with the same mea
 | `readOnly` / `writeOnly` property | only in responses / only in requests |
 | `description`, `example`, `examples`, `pattern`, `minimum`, `maximum`, `minLength`, `default`, `not`, `if`/`then`/`else`, and the other checks of values | not carried |
 
-A property that several members of an `allOf` declare keeps the narrower schema: `enum` over `string`, `integer` or `float` over `number`, an object over a `map`, and an inline `enum: [cat]` over a `$ref` to an enum of `cat` and `dog`. A member with only `format: float` or `double` makes a `number` a `float`, and one with `format: int32` or `int64` makes it an `integer`. Arrays and maps compare their items and values the same way. Only types that exclude each other, such as `string` and `integer`, are rejected, with one violation per property: `allOf declares "id" as integer and string at components schemas Dog allOf`.
+A property that several members of an `allOf` declare keeps the narrower schema: `enum` over `string`, `integer` or `float` over `number`, an object over a `map`, and an inline `enum: [cat]` over a `$ref` to an enum of `cat` and `dog`. Two `$ref`s to different objects, such as `Dog` and `Pet`, give the one that already is what both allow, or else a schema named `Dog & Pet` with what both allow, so two models that refer to themselves convert too. A member with only `format: float` or `double` makes a `number` a `float`, and one with `format: int32` or `int64` makes it an `integer`. Arrays and maps compare their items and values the same way. Only types that exclude each other, such as `string` and `integer`, are rejected, with one violation per property: `allOf declares "id" as integer and string at components schemas Dog allOf`.
 
 Component and property names keep their spelling. A name that holds `.`, `[`, `]`, `{`, `}`, `(` or `)` is written quoted in a path, as `Pet["user.name"]` ([Names](../schemas/objects.md#names)).
 

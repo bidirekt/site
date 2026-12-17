@@ -531,7 +531,7 @@ The contract describes what the code does, not the type the code declares ([Desc
 
 ## From code to deploy
 
-`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes annotated in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). A service that provides a REST API with an OpenAPI document publishes the document beside it, and then writes no `provides.rest` with the SDK, still `consumes` and `provides.graphql` ([REST: OpenAPI](../rest/openapi.md#beside-yaml-contract-files)). Never edit the file: the next `generate` writes over it. Regenerate it whenever an annotation or an annotated type changes, commit it with the code, and ship it like any contract file:
+`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes annotated in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). A service that provides a REST API with an OpenAPI document publishes the document beside it and declares no REST provides in the code, so `generated.yaml` carries no `provides.rest`, still `consumes` and `provides.graphql` ([REST: OpenAPI](../rest/openapi.md#beside-yaml-contract-files)). Never edit the file: the next `generate` writes over it. Regenerate it whenever an annotation or an annotated type changes, commit it with the code, and ship it like any contract file:
 
 ```
 $ npx @bidirekt/typescript-sdk-cli generate

@@ -495,7 +495,7 @@ In the example, `nickname` needs no option: with `omitempty`, `encoding/json` le
 
 ## From code to deploy
 
-`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). A service that provides a REST API with an OpenAPI document publishes the document beside it, and then writes no `provides.rest` with the SDK, still `consumes` and `provides.graphql` ([REST: OpenAPI](../rest/openapi.md#beside-yaml-contract-files)). Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
+`contracts/generated.yaml` is the service's contract file: a service adopts the SDK as a whole, with every resource and schema it provides or consumes declared in its code. A subgraph's contract is that file together with its GraphQL schema ([GraphQL](#graphql)). A service that provides a REST API with an OpenAPI document publishes the document beside it and declares no REST provides in the code, so `generated.yaml` carries no `provides.rest`, still `consumes` and `provides.graphql` ([REST: OpenAPI](../rest/openapi.md#beside-yaml-contract-files)). Regenerate the file whenever a declaration or a marked type changes, and commit it with the code. Then the flow is the same as with a hand-written file:
 
 ```
 $ go tool go-sdk generate
