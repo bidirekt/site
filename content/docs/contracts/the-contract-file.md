@@ -4,13 +4,14 @@ seoTitle: "Bidirekt contract file format: provides, consumes, schemas"
 description: "The YAML contract file: provides, consumes and schemas keys, which side decides what a body must hold, several files, and what is not compared."
 ---
 
-A contract file is a YAML document with three keys: `provides` declares the resources a participant provides, `consumes` the resources it consumes, and `schemas` the schemas of their bodies. Both sides of an integration write the same format. A participant that provides a GraphQL API publishes its GraphQL schema files too, beside its YAML or alone ([GraphQL: Resources](../graphql/resources.md)). The file holds only the declaration: the participant name and the version are flags of [`bidirekt publish`](../ship/publish.md), never keys in the file.
+A contract file is a YAML document that starts with `contract: bidirekt`, followed by three keys: `provides` declares the resources a participant provides, `consumes` the resources it consumes, and `schemas` the schemas of their bodies. Both sides of an integration write the same format. A participant that provides a GraphQL API publishes its GraphQL schema files too, beside its YAML or alone ([GraphQL: Resources](../graphql/resources.md)), and a participant that provides a REST API may publish its OpenAPI document instead of declaring it under `provides` ([REST: OpenAPI](../rest/openapi.md)). The file holds only the declaration: the participant name and the version are flags of [`bidirekt publish`](../ship/publish.md), never keys in the file.
 
 ## Example
 
 The provider `petstore_api` serves one pet by id:
 
 ```yaml
+contract: bidirekt
 provides:
   rest:
     /pets/*:
@@ -31,6 +32,7 @@ schemas:
 The consumer `petstore_web` reads that pet, and from it only the name:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     rest:
@@ -47,7 +49,7 @@ schemas:
         type: string
 ```
 
-The two files have the same shape. All three keys are optional, and one file may carry both `provides` and `consumes`: a service in the middle of a chain declares both sides in the same contract.
+The two files have the same shape. `contract: bidirekt` is what makes a YAML file a Bidirekt contract file, so every file carries it, a file with only `schemas` too. The three other keys are optional, and one file may carry both `provides` and `consumes`: a service in the middle of a chain declares both sides in the same contract.
 
 ## Resources
 
@@ -136,9 +138,16 @@ A change in any of the items below never makes `can-i-deploy` fail:
 ## File rules
 
 - Every key at every level is checked against the grammar of this page, [REST](../rest/resources.md), [GraphQL](../graphql/resources.md) and [Schemas](../schemas/types.md). A key the grammar does not know, such as `options`, an uppercase `GET`, a top-level `version` or `enum`, is a violation. The report lists the violations of every file, and nothing is stored. The checks between files, such as a name declared twice, run once every file has the right shape ([publish](../ship/publish.md)).
-- The extension of a YAML file must be `.yaml` or `.yml`, and that of a GraphQL schema file `.graphql`, `.graphqls` or `.gql`. The CLI refuses a file passed with anything else before contacting the broker: `unsupported contract file extension: "petstore_api.txt"`. Inside a folder, such a file is skipped ([publish](../ship/publish.md)).
+- The extension of a YAML file must be `.yaml` or `.yml`, that of an OpenAPI document `.yaml`, `.yml` or `.json`, and that of a GraphQL schema file `.graphql`, `.graphqls` or `.gql`. A Bidirekt contract file is never `.json`. The CLI refuses a file passed with anything else before contacting the broker: `unsupported contract file extension: "petstore_api.txt"`. Inside a folder, such a file is skipped ([publish](../ship/publish.md)).
+- The broker tells each file's format by its content: a `.yaml` or `.yml` file whose first level has `contract: bidirekt` is a Bidirekt contract file, and a file whose first level has `openapi` is an OpenAPI document ([REST: OpenAPI](../rest/openapi.md)). A file with neither, an empty file included, is rejected:
+
+```error title="publish error"
+contract validation failed
+  - petstore_api.yaml: not a contract file: expected contract: bidirekt or one of openapi: 3.x
+```
+
 - One YAML document per YAML file. A second document after `---` is rejected with `cannot post contract to broker: malformed contract file: petstore_api.yaml: multiple documents are not supported`.
-- YAML anchors and aliases are rejected with `cannot post contract to broker: malformed contract file: petstore_api.yaml: anchors and aliases are not supported`. To reuse a shape, name it under `schemas` and point to it with [`ref`](../schemas/references.md).
+- YAML anchors and aliases are rejected in every contract file, an OpenAPI document included, with `cannot post contract to broker: malformed contract file: petstore_api.yaml: anchors and aliases are not supported`. To reuse a shape, name it under `schemas` and point to it with [`ref`](../schemas/references.md), or in an OpenAPI document with `$ref`.
 - YAML comments are allowed. They are ignored when the file is parsed.
 
 How the file is published, and what the broker answers, is in [`publish`](../ship/publish.md). [`validate`](../ship/validate.md) prints the same errors, with `cannot validate contract on broker:` in place of `cannot post contract to broker:`.

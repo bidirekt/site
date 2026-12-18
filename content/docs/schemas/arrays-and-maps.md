@@ -130,4 +130,4 @@ petstore_web (1.4.0, deployed):
       · GET /owners/* response 200 at "$.pets" (petstore_web: Owner.pets)
 ```
 
-The fix is to describe the same shape on both sides. When the keys are fixed, both sides declare them as `properties` of an `object`, and leave out a key with a reserved character in its name ([Names](objects.md#names)). When the keys vary, both sides declare a `map`.
+The fix is to describe the same shape on both sides. When the keys are fixed, both sides declare them as `properties` of an `object` ([Names](objects.md#names)). When the keys vary, both sides declare a `map`.

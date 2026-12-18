@@ -36,8 +36,8 @@ export const SCRIPT: Array<ScriptLine> = [
   },
   { kind: 'step', text: '', step: 'Fix the contract and check 3.0.0' },
   { kind: 'command', text: 'vim contracts/petstore_api.yaml' },
-  { kind: 'added', text: '+       status:' },
-  { kind: 'added', text: '+         type: string' },
+  { kind: 'added', text: '+       status: { type: string }' },
+  { kind: 'added', text: '+       - status' },
   {
     kind: 'command',
     text: 'bidirekt publish contracts/petstore_api.yaml --participant petstore_api --version 3.0.0',

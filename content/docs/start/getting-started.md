@@ -56,6 +56,7 @@ An environment is where services run; a participant is one service ([How the bro
 `petstore_api/contracts/api.yaml`: the API serves one pet by id and says what a pet has.
 
 ```yaml
+contract: bidirekt
 provides:
   rest:
     /pets/*:
@@ -80,6 +81,7 @@ schemas:
 `petstore_web/contracts/web.yaml`: the web app calls that endpoint and reads only `name` and `status`. It names the provider under `consumes`.
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     rest:

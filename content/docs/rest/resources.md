@@ -9,6 +9,7 @@ A `rest` block declares REST resources. A REST resource is the request of an end
 A request and its responses live together under the same method:
 
 ```yaml
+contract: bidirekt
 provides:
   rest:
     /pets:
@@ -32,12 +33,13 @@ The endpoint is part of a resource's identity, so a consumer's endpoint matches 
 - A dynamic segment is `*`, one per segment: `/pets/*`, `/owners/*/pets/*`. Any other form is rejected at publish:
   - `/pets/{petId}`, `/pets/:petId`, `/pets/<petId>`, `/pets/[petId]`, `/pets/p*` → `dynamic path segments must use *`
   - `/pets//photos`, `/pets;v=2`, `/pets/a b` → `malformed path`
-- A trailing slash is removed: `/pets/` is `/pets`, and a provider that writes both has declared the same resources twice, rejected at publish with `duplicate resource "provides GET /pets 200", declared twice`.
-- The methods are `get`, `post`, `put`, `patch` and `delete`, in lowercase. Any other key under an endpoint is rejected.
+- A trailing slash is removed: `/pets/` is `/pets`, and a provider that writes both has declared the same resources twice, rejected at publish with `duplicate resource "provides GET /pets 200", declared at provides rest /pets/ get responses 200 and at provides rest /pets get responses 200`.
+- The methods are `get`, `post`, `put`, `patch`, `delete` and `query`, the HTTP `QUERY` method, in lowercase. Any other key under an endpoint is rejected.
 
 An endpoint copied from an OpenAPI document keeps its named parameter and is rejected. When each dynamic segment is one whole parameter, the report gives the endpoint to write:
 
 ```yaml
+contract: bidirekt
 provides:
   rest:
     /pets/{petId}:
@@ -51,11 +53,24 @@ contract validation failed
   - petstore_api.yaml: invalid endpoint "/pets/{petId}" in provides, write "/pets/*" (dynamic path segments must use *)
 ```
 
-Written as `/pets/*`, it publishes, and it matches a consumer that also writes `/pets/*`.
+Written as `/pets/*`, it publishes, and it matches a consumer that also writes `/pets/*`. A provider that has an OpenAPI document can publish the document itself, and its `{petId}` becomes `*` ([OpenAPI](openapi.md)).
 
 ## Requests
 
-`request` names the schema of the request body, as `NewPet` above. A body exists only on `post`, `put` and `patch`, so `request` is accepted on those three methods and nowhere else. A method may have a `request` and no `responses`.
+`request` names the schema of the request body, as `NewPet` above. A body exists only on `post`, `put`, `patch` and `query`, so `request` is accepted on those four methods and nowhere else. A method may have a `request` and no `responses`.
+
+`query` is for a read whose criteria travel in the body, and a report writes it in uppercase, as `QUERY /pets/search request`:
+
+```yaml
+contract: bidirekt
+provides:
+  rest:
+    /pets/search:
+      query:
+        request: PetSearch
+        responses:
+          200: Pets
+```
 
 ## Responses
 
@@ -71,6 +86,7 @@ Each status is its own resource, so the statuses each side lists decide what can
 `petstore_web` shows a "pet not found" page on a `404` without reading its body, so its `404` is `~` ([Bodies not described](#bodies-not-described)), and it shows one generic message for every other error:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     rest:
@@ -86,6 +102,7 @@ consumes:
 `~` in place of a schema name, as in `request: ~` or `200: ~`, is a body the contract does not describe ([The contract file](../contracts/the-contract-file.md#bodies-not-described) says what that means for each side). A status left without a value, such as `204:`, is the same `~`, since YAML reads both as null. Write `~` for a response without a body, and for a request or response body that is a file or a multipart form:
 
 ```yaml
+contract: bidirekt
 provides:
   rest:
     /files:
@@ -121,7 +138,7 @@ A provider's files may split its endpoints, the methods of one endpoint and even
 
 ```error title="publish error"
 contract validation failed
-  - pets_errors.yaml: duplicate resource "provides POST /pets request", also declared in pets.yaml
+  - pets_errors.yaml: duplicate resource "provides POST /pets request" at provides rest /pets post request, also declared in pets.yaml at provides rest /pets post request
 ```
 
 A consumer may instead declare the same resource in several files; how they join, including a file that writes `~`, is in [Several files](../contracts/the-contract-file.md#several-files).

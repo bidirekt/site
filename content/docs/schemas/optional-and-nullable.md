@@ -7,7 +7,7 @@ description: What optional and nullable say about a value, where optional is rej
 Two flags, `true` or `false`, say what a value may lack, and they are independent of each other:
 
 - `optional: true` says the key may be missing. It is accepted only on a property, with or without a `ref` beside it. A property is required unless it says so; there is no `required` list.
-- `nullable: true` says the key is there and its value may be `null` or the declared type. It is accepted on a property, `items`, `values` and the root of a schema, but not on a [union member](enums-and-unions.md#unions), which holds only its `ref`.
+- `nullable: true` says the key is there and its value may be `null` or the declared type. It is accepted on a property, `items`, `values` and the root of a schema, but not on a [union member](enums-and-unions.md#unions), which holds only its `ref` or its primitive `type`.
 
 ```yaml
 Owner:

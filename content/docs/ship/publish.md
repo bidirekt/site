@@ -11,13 +11,13 @@ petstore_api contract publish successful
 
 ## Arguments
 
-- `contracts folder or file...`: the [contracts folder](#the-contracts-folder), contract files, YAML (`.yaml` or `.yml`) or GraphQL schemas (`.graphql`, `.graphqls` or `.gql`), or both. Without any, `publish` reads the `contracts/` folder of the current directory. All of them publish together as one contract ([Several files](../contracts/the-contract-file.md#several-files)).
+- `contracts folder or file...`: the [contracts folder](#the-contracts-folder), contract files: Bidirekt YAML (`.yaml` or `.yml`), an OpenAPI document (`.yaml`, `.yml` or `.json`, [REST: OpenAPI](../rest/openapi.md)) or GraphQL schemas (`.graphql`, `.graphqls` or `.gql`), in any mix. Without any, `publish` reads the `contracts/` folder of the current directory. All of them publish together as one contract ([Several files](../contracts/the-contract-file.md#several-files)).
 - `--participant`: the participant the contract belongs to. It must exist, or the publish fails with `participant "petstore_api" not found → create it with: bidirekt create-participant petstore_api`, before the broker checks any file.
 - `--version`: any label, usually a commit hash or a release tag. Publish from a commit that holds the contract files: a version never changes, so files that are not committed yet should not take the hash of the commit before them. Commit first, then publish. A version with whitespace or a control character anywhere is refused with `cannot post contract to broker: version "1.0 beta" has whitespace or a control character`; build metadata, as in `1.0.0+build.5`, is accepted ([Version](../concepts/how-the-broker-works.md#version)).
 
 ## The contracts folder
 
-A folder you pass must be named `contracts`, such as `contracts/`, or `api/contracts/` when several services publish from one directory. Everything in it is the contract: it is read with its subfolders, and only its `.yaml`, `.yml`, `.graphql`, `.graphqls` and `.gql` files count; a contracts folder without any fails with `no contract files (.yaml, .yml, .graphql, .graphqls, .gql) in folder: "./notes/contracts"`.
+A folder you pass must be named `contracts`, such as `contracts/`, or `api/contracts/` when several services publish from one directory. Everything in it is the contract: it is read with its subfolders, and only its `.yaml`, `.yml`, `.json`, `.graphql`, `.graphqls` and `.gql` files count; a contracts folder without any fails with `no contract files (.yaml, .yml, .json, .graphql, .graphqls, .gql) in folder: "./notes/contracts"`.
 
 With no argument, `publish` reads `contracts/` in the current directory. Without that folder it fails with `no contract files given and no contracts/ folder here`.
 
@@ -54,7 +54,7 @@ contract validation failed
   - petstore_api.yaml: invalid endpoint "/pets/{petId}" in provides, write "/pets/*" (dynamic path segments must use *)
 ```
 
-The files are checked in two steps. First the shape of each file: its keys, its resources and its schema nodes. Only when every file passes come the checks between names: a resource or a schema declared twice, a property given two types or two lists of enum values by two files of a consumer, and a schema name that no schema declares. While any file has a shape violation, the report lists only the shape violations; after they are fixed, the next run lists the others. A GraphQL schema is read with the rules of GraphQL after the YAML passes its shape check, and its first error is the whole answer, with its file, line and column, such as `cannot post contract to broker: ./api/query.graphqls:2:17: Undefined type Pet.`. If `petstore_api.yaml` above also named an undeclared schema, `200: Pett`, the second run would print:
+The files are checked in two steps. First the format of each file ([File rules](../contracts/the-contract-file.md#file-rules)), and the shape of each Bidirekt contract file: its keys, its resources and its schema nodes. Only when every file passes come the conversion of an OpenAPI document ([REST: OpenAPI](../rest/openapi.md)) and the checks between names: a resource or a schema declared twice, a property given two types or two lists of enum values by two files of a consumer, and a schema name that no schema declares. While any file has a format or shape violation, the report lists only those violations; after they are fixed, the next run lists the others. A problem in an OpenAPI document is the whole answer of the second step, without the checks between names. A GraphQL schema is read with the rules of GraphQL after the YAML passes its shape check, and its first error is the whole answer, with its file, line and column, such as `cannot post contract to broker: ./api/query.graphqls:2:17: Undefined type Pet.`. If `petstore_api.yaml` above also named an undeclared schema, `200: Pett`, the second run would print:
 
 ```error title="publish error"
 contract validation failed

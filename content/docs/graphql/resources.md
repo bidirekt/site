@@ -68,6 +68,7 @@ The broker reads the schema with the rules of GraphQL. A schema that GraphQL rej
 `petstore_web` calls three fields of `petstore_api`. Under `query` and `mutation`, each key is a field of the root, with `arguments`, the schema of the arguments it sends, and `returns`, the schema of what it reads:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     graphql:
@@ -145,6 +146,7 @@ schemas:
 Two parts of a consumer may call the same field with different arguments, or read different fields of it. `returns` and `arguments` then take a list of schemas, and `~` in `arguments` stands for a call that sends no argument:
 
 ```yaml
+contract: bidirekt
 consumes:
   petstore_api:
     graphql:
@@ -173,6 +175,7 @@ A custom scalar is `type: scalar` with its `name`, as `bornAt` above. It matches
 A consumer whose code names a GraphQL type, as a query that declares the variables `$id: ID!` or `$status: Status`, declares that name with `name`. GraphQL rejects such a query when the provider's argument has another type, even one that accepts the same values:
 
 ```yaml
+contract: bidirekt
 schemas:
   PetArgs:
     type: object
@@ -242,13 +245,14 @@ Node:
       ref: PetSpecies
 ```
 
-A field that leaves the interface breaks a consumer that reads it on the interface, and a type that stops implementing it breaks a consumer that reads it as a member. A union with `properties` exists only in GraphQL: in a schema that a REST resource reaches, it is rejected at publish.
+A field that leaves the interface breaks a consumer that reads it on the interface, and a type that stops implementing it breaks a consumer that reads it as a member.
 
 ## Reading the type name
 
 A consumer that reads `__typename` declares it as an `enum` of the type names it reads, written in place:
 
 ```yaml
+contract: bidirekt
 schemas:
   Pet:
     type: object
@@ -263,6 +267,7 @@ schemas:
 or as a `ref` to an `enum` schema, which compares the same:
 
 ```yaml
+contract: bidirekt
 schemas:
   Pet:
     type: object
@@ -336,7 +341,6 @@ Each line below is printed after the file's name, as in [publish](../ship/publis
 - `"name" is not allowed on a string schema at schemas PetArgs properties id, use it with "type: scalar", "type: object" or "type: enum" (GraphQL contracts only)`: `name` on a `string`, `array`, `map` or `union`, and on an `object` or `enum` in a schema that a REST resource reaches.
 - `"arguments" must name a schema without "name" at consumes petstore_api graphql query pet: PetArgs names the GraphQL type PetInput, a field's arguments are not a GraphQL type: remove its "name"`: `name` on the schema that `arguments` names.
 - `missing "returns" at consumes petstore_api graphql query pet`: a field called without `returns`.
-- `"properties" is not allowed on a union schema at schemas Pet properties node, use it with "type: object"`: a union with `properties` in a schema that a REST resource reaches.
 - `invalid GraphQL field name "pets(first: 10)" at consumes petstore_api graphql query, write the field name only; arguments go in "arguments"`: a key under `query` or `mutation` that is not a GraphQL name, such as `"pets(first: 10)": {returns: PetList}`.
 
 The errors of a subgraph's `graph` are in [Graphs](graphs.md#declaring-the-graph).
