@@ -1,5 +1,5 @@
 export const CLI_VERSION = '0.9.0'
-export const BROKER_VERSION = '0.10.0'
+export const BROKER_VERSION = '0.10.1'
 
 const VERSIONS = new Map([
   ['CLI_VERSION', CLI_VERSION],
