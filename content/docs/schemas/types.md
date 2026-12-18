@@ -76,7 +76,7 @@ contract validation failed
   - petstore_api.yaml: "items" is not allowed on a string schema at schemas Pet properties tags, use it with "type: array"
 ```
 
-`members` belongs to two types, so its line names both: `"members" is not allowed on a string schema at schemas Pet properties status, use it with "type: enum" or "type: union"` ([Enums and unions](enums-and-unions.md)). `name` on another type says where it belongs: `"name" is not allowed on an object schema at schemas Pet properties bornAt, use it with "type: scalar" (GraphQL contracts only)`.
+`members` belongs to two types, so its line names both: `"members" is not allowed on a string schema at schemas Pet properties status, use it with "type: enum" or "type: union"` ([Enums and unions](enums-and-unions.md)). `name` on another type says where it belongs: `"name" is not allowed on a string schema at schemas Pet properties bornAt, use it with "type: scalar", "type: object" or "type: enum" (GraphQL contracts only)`.
 
 Any node but a [union member](enums-and-unions.md#unions), which holds only its `ref` or its `type`, may also carry `description`, which is never compared ([What is not compared](../contracts/the-contract-file.md#what-is-not-compared)). A description holds ASCII letters and digits, with a single space between words, such as `In kilograms`. Anything else (punctuation, accents, a line break, two spaces) is rejected at publish with the violation `schema.description_syntax`:
 
