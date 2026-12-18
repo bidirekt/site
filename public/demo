@@ -4,7 +4,7 @@
 set -eu
 
 # Pinned to a petstore-example commit, which has no tags, so changes on its main never reach this script.
-EXAMPLE_COMMIT=ec4cf1c0e5481359b4ffdde22f1c251e145591da
+EXAMPLE_COMMIT=3647711f3b6b683716af7a3fc33f29a2dcec5651
 TARBALL_URL=https://codeload.github.com/bidirekt/petstore-example/tar.gz/$EXAMPLE_COMMIT
 DEFAULT_DIR=./petstore-example
 
