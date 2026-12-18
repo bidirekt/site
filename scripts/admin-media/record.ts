@@ -15,7 +15,7 @@ const HOME_OUT = join(HERE, '../../public/media/home')
 const COMPOSE_FILE = join(HERE, 'compose.yaml')
 const BROKER = 'http://localhost:18090'
 const PETSTORE_TARBALL =
-  'https://codeload.github.com/bidirekt/petstore-example/tar.gz/a89a6d594e096415bb7eb352a9531bdcf2d24d77'
+  'https://codeload.github.com/bidirekt/petstore-example/tar.gz/65244602a2d1928d8fa5289861dc3971cfee33ed'
 const ADMIN = {
   email: 'admin@petstore.example.com',
   password: 'petstore-admin-password',
