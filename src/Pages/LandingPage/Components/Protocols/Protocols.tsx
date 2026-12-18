@@ -3,7 +3,7 @@ import { Arrow } from '#/Components/Arrow'
 import { BrandIcon } from '#/Components/BrandIcon'
 import { opticalBox } from '#/opticalBox'
 
-type Protocol = { name: string; icon: ReactNode; href?: string }
+type Protocol = { name: string; icon: ReactNode; href: string }
 
 const ICON = 'h-7'
 
@@ -17,6 +17,7 @@ const PROTOCOLS: Array<Protocol> = [
   {
     name: 'OpenAPI',
     icon: <BrandIcon brand="openapiinitiative" className={ICON} />,
+    href: '/docs/rest/openapi/',
   },
 ]
 
@@ -45,11 +46,10 @@ export function Protocols() {
         </ul>
       </div>
       <p className="max-w-[62ch] text-center text-[15px] text-pretty text-secondary">
-        Your OpenAPI document stays as it is: the contract is a separate,
-        smaller YAML file, in the same format on both sides, and not generated
-        from OpenAPI today.{' '}
-        <a href="/docs/contracts/the-contract-file/" className={LINK}>
-          The contract file
+        A REST provider publishes the OpenAPI document it already has, as it is;
+        its consumers write a small YAML file with only what they read.{' '}
+        <a href="/docs/rest/openapi/" className={LINK}>
+          OpenAPI
           <Arrow direction="right" />
         </a>
       </p>
@@ -58,17 +58,6 @@ export function Protocols() {
 }
 
 function ProtocolItem({ protocol }: { protocol: Protocol }) {
-  if (protocol.href === undefined) {
-    return (
-      <span className={`${ITEM} text-muted`}>
-        {protocol.icon}
-        {protocol.name}
-        <span className="rounded-full border border-line px-2 py-0.5 font-sans text-[12px] font-medium tracking-normal text-secondary">
-          Soon
-        </span>
-      </span>
-    )
-  }
   return (
     <a
       href={protocol.href}

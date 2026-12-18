@@ -13,7 +13,7 @@ export const QUESTIONS: Array<Question> = [
   {
     question: 'Do I have to rewrite my OpenAPI spec?',
     answer:
-      'No. Your OpenAPI document stays as it is. The Bidirekt contract is a separate, smaller YAML file: only the endpoints and fields each side actually uses, in the same format on both sides. It is not generated from OpenAPI today.',
+      'No. A REST provider publishes the OpenAPI 3.0, 3.1 or 3.2 document it already has as its contract, as it is, and the broker converts it. Consumers write a small YAML file with only the endpoints and fields they use.',
   },
   {
     question: 'How do I keep the YAML honest with the real code?',
