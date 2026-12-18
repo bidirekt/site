@@ -31,7 +31,7 @@ services:
       retries: 15
 
   cli:
-    image: ghcr.io/bidirekt/cli:0.9.0
+    image: ghcr.io/bidirekt/cli:0.9.1
     profiles: [cli]
     environment:
       BIDIREKT_BROKER_URL: http://broker:8080
