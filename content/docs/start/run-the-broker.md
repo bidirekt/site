@@ -190,11 +190,41 @@ Nothing here is required. These are the choices worth making:
 
 ### Admin and users
 
-The admin is created on the first access: until it exists, every page of the broker opens the setup, where you create it with an email and a password of 8 to 128 characters. After that the setup is gone, and the admin signs in at `<BIDIREKT_PUBLIC_URL>/sign-in` with that email and password.
+The admin is created on the first access: until it exists, every page of the broker opens the setup, where you create it with an email and a password of 8 to 128 characters. After that the setup is gone, and the admin signs in at `<BIDIREKT_PUBLIC_URL>/sign-in` with that email and password. To create it before anyone can open the broker, use [`create-admin`](#migrate-and-create-the-admin-from-the-command-line) instead.
 
 The admin is a user with the permission `admin`. It invites and manages the other users, and every user creates their own API keys for the CLI and CI, in the admin: see [Use the admin](use-the-admin.md), with [Users](use-the-admin.md#users), [API keys](use-the-admin.md#api-keys) and [Permissions](use-the-admin.md#permissions).
 
 Failed sign-ins are limited per IP, over 15 minutes: after 10 for one email, that account's next attempts from that IP get `too many attempts, try again later`; after 50 for any accounts, every attempt from that IP does. Successful sign-ins never count.
+
+### Migrate and create the admin from the command line
+
+The image and the binary also run two commands that do one job against the database and exit, without starting the broker. They read only `BIDIREKT_DATABASE_URL` and `BIDIREKT_DATABASE_CONNECT_RETRIES`. Write the command after the image, or after the binary.
+
+`migrate` migrates the database and exits with code 0, or 1 when it fails. The broker still migrates when it starts, so this is optional: use it to migrate in its own step, such as before the new version starts in a deploy:
+
+```
+$ docker run --rm \
+    -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \
+    ghcr.io/bidirekt/broker:{{BROKER_VERSION}} migrate
+```
+
+`create-admin --email <email>` creates the admin without the setup, on a migrated database. It reads the admin's password hash on stdin, never the password itself: an argon2id hash as a PHC string, `$argon2id$v=19$m=<memory>,t=<time>,p=<threads>$<salt>$<key>`. Any tool that writes one works, such as the `argon2` command (`brew install argon2`, or `apt install argon2`). The broker only sees the hash, so it cannot check the password: choose one of 8 to 128 characters, as the setup asks. These commands hash the password with the settings the broker uses for its own hashes, then create the admin:
+
+```
+$ read -rs PASSWORD
+$ printf '%s' "$PASSWORD" | argon2 "$(openssl rand -base64 16)" -id -e -k 19456 -t 2 -p 1 > admin.hash
+$ docker run --rm -i \
+    -e BIDIREKT_DATABASE_URL='postgres://bidirekt:<password>@db.example.com:5432/bidirekt?sslmode=require' \
+    ghcr.io/bidirekt/broker:{{BROKER_VERSION}} create-admin --email admin@example.com < admin.hash
+created the admin admin@example.com
+```
+
+With the binary, the same command is `./bidirekt-broker create-admin --email admin@example.com < admin.hash`, with `BIDIREKT_DATABASE_URL` set. It can run again: when the admin already has that email, it changes nothing and exits with code 0, printing `the admin admin@example.com already exists, nothing changed`. Otherwise it exits with code 1 and says why:
+
+- `create-admin: another admin already exists`
+- `create-admin: a user who is not the admin already has this email`
+- `create-admin: --email is not a valid email address`
+- `create-admin: stdin is not an argon2id PHC string ($argon2id$v=19$m=<memory>,t=<time>,p=<threads>$<salt>$<key>)`
 
 ### Health
 
@@ -211,7 +241,7 @@ The image's own Docker healthcheck calls it, so `docker ps` shows the container 
 
 ### Exposing it
 
-The broker does not serve TLS. Put a reverse proxy of your choice in front of it, such as Caddy or Nginx, to serve HTTPS: outside `localhost` and `127.0.0.1`, `BIDIREKT_PUBLIC_URL` must be `https://`. Every example on this page publishes the port on `127.0.0.1` only, so only the proxy reaches it. Until the admin exists, whoever opens `BIDIREKT_PUBLIC_URL` first creates it: create it right after the first start, before the proxy lets anyone else in.
+The broker does not serve TLS. Put a reverse proxy of your choice in front of it, such as Caddy or Nginx, to serve HTTPS: outside `localhost` and `127.0.0.1`, `BIDIREKT_PUBLIC_URL` must be `https://`. Every example on this page publishes the port on `127.0.0.1` only, so only the proxy reaches it. Until the admin exists, whoever opens `BIDIREKT_PUBLIC_URL` first creates it: create it right after the first start, before the proxy lets anyone else in, or before the first start with [`create-admin`](#migrate-and-create-the-admin-from-the-command-line).
 
 Open the broker at exactly `BIDIREKT_PUBLIC_URL`, and give the CLI that address too. From any other address, even one that reaches the same broker, its pages refuse every action.
 
