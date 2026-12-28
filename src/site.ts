@@ -1,6 +1,7 @@
 export const SITE_URL = 'https://bidirekt.com'
 
-export const HOSTED_WAITLIST_URL = 'https://forms.gle/JBhccKrq46b3BpXn6'
+export const HOSTED_SIGNUP_URL = 'https://app.bidirekt.com/signup'
+export const HOSTED_SIGN_IN_URL = 'https://app.bidirekt.com/login'
 
 const SITE_NAME = 'Bidirekt'
 const OG_IMAGE_URL = `${SITE_URL}/og.png`

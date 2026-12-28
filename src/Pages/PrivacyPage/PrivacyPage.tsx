@@ -7,7 +7,7 @@ import { pageHead } from '#/site'
 
 const TITLE = 'Privacy'
 const DESCRIPTION =
-  'What bidirekt.com measures with Google Analytics, the cookies it sets only if you accept, and your rights under the LGPD and the GDPR.'
+  'What bidirekt.com measures with Google Analytics, what the hosted broker keeps about you, and your rights under the LGPD and the GDPR.'
 const LINKEDIN_URL = 'https://www.linkedin.com/in/alefcastelo/'
 const PANE_TITLE =
   'font-display text-[22px] leading-[1.25] font-semibold tracking-[-0.02em] text-primary'
@@ -35,15 +35,15 @@ export function PrivacyPage() {
       <SiteNav />
       <section className="mx-auto w-full max-w-[1120px] px-4 pt-12 pb-8 md:pt-24 md:pb-16">
         <h1 className="mb-8 text-[clamp(34px,4.6vw,52px)] leading-[1.05] font-display font-semibold tracking-[-0.035em] text-pretty text-primary">
-          No cookies until you accept.
+          No tracking cookies until you accept.
         </h1>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-4">
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
-            <h2 className={PANE_TITLE}>Who runs the site</h2>
+            <h2 className={PANE_TITLE}>Who runs Bidirekt</h2>
             <p className={PANE_TEXT}>
-              Bidirekt and this site are run by Alef Araujo Castelo, the
-              controller of the personal data described here. For any privacy
-              question or request, write to him on LinkedIn.
+              Bidirekt, this site and the hosted broker are run by Alef Araujo
+              Castelo, the controller of the personal data described here. For
+              any privacy question or request, write to him on LinkedIn.
             </p>
             <div className="mt-auto flex flex-wrap gap-2">
               <Button variant="primary" href={LINKEDIN_URL}>
@@ -90,15 +90,35 @@ export function PrivacyPage() {
               choice is saved only in your browser.
             </p>
             <p className={PANE_TEXT}>
-              The Get notified button on the pricing page opens a Google Form.
-              What you fill in there, your email included, is kept in Google
-              Forms and used to tell you when the hosted broker is ready and to
+              Before the hosted broker opened, the pricing page linked to a
+              Google Form. What you filled in there, your email included, is
+              kept in Google Forms and used to tell you that it is ready and to
               shape it.
             </p>
             <p className={PANE_TEXT}>
               The site is hosted on GitHub Pages and served through Cloudflare,
               and the footer asks GitHub for the latest releases, so Cloudflare
               and GitHub receive your IP address, which they log for security.
+            </p>
+          </Pane>
+          <Pane bodyClassName="flex flex-1 flex-col gap-3">
+            <h2 className={PANE_TITLE}>Hosted broker</h2>
+            <p className={PANE_TEXT}>
+              When you create an account or accept an invite, the hosted broker
+              keeps your email, your organization&apos;s name, and only a hash
+              of your password and of your API keys. It also keeps what your
+              team records: contracts, checks and deployments.
+            </p>
+            <p className={PANE_TEXT}>
+              This data is used only to run your account. Each organization has
+              its own database. The app at app.bidirekt.com sets only the
+              cookies that sign you up and keep you signed in.
+            </p>
+            <p className={PANE_TEXT}>
+              Resend delivers the emails, so it receives your email address and
+              their content. The servers run at Hostinger, and encrypted backups
+              are kept at Cloudflare for about a week. To have your account
+              deleted, write on LinkedIn.
             </p>
           </Pane>
           <Pane bodyClassName="flex flex-1 flex-col gap-3">

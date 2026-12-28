@@ -42,7 +42,7 @@ export const QUESTIONS: Array<Question> = [
   {
     question: 'Do I need to host the broker?',
     answer:
-      'Yes, it is self-hosted: one Docker image and a Postgres database. One admin, created on the first access, invites users by email with read or write permission, and every API call needs a token of one of those users. Serve it over HTTPS from a reverse proxy. A hosted broker, run by us, is coming soon.',
+      'No. The hosted broker, run by us, is in beta and free while it lasts: create an account and point the CLI at https://bidirekt.cloud. You can also run it yourself, with one Docker image and a Postgres database, served over HTTPS from a reverse proxy. Either way, one admin invites users by email with read or write permission, and every API call needs a token of one of those users.',
   },
   {
     question: 'What is the license?',

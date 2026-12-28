@@ -1,5 +1,5 @@
 import { Arrow } from '#/Components/Arrow'
-import { HOSTED_WAITLIST_URL } from '#/site'
+import { HOSTED_SIGN_IN_URL } from '#/site'
 
 const GITHUB_URL = 'https://github.com/bidirekt/bidirekt'
 const NAV_LINK = 'pressable whitespace-nowrap text-secondary hover:text-primary'
@@ -38,7 +38,7 @@ export function SiteNav() {
               <Arrow direction="external" />
             </a>
             <a
-              href={HOSTED_WAITLIST_URL}
+              href={HOSTED_SIGN_IN_URL}
               target="_blank"
               rel="noreferrer"
               className={`${NAV_LINK} max-[480px]:hidden`}

@@ -3,12 +3,12 @@ import { Button } from '#/Components/Button'
 import { Pane } from '#/Components/Pane'
 import { SiteFooter } from '#/Contextual/SiteFooter'
 import { SiteNav } from '#/Contextual/SiteNav'
-import { HOSTED_WAITLIST_URL, pageHead } from '#/site'
+import { HOSTED_SIGNUP_URL, pageHead } from '#/site'
 import { BROKER_VERSION } from '#/versions'
 
 const TITLE = 'Pricing'
 const DESCRIPTION =
-  'Run the Bidirekt broker yourself for free, or get notified when the hosted broker, run by us, is ready.'
+  'Run the Bidirekt broker yourself for free, or create an account on the hosted broker, run by us and free during the beta.'
 const CONTENT = 'mx-auto w-full max-w-[1120px] px-4'
 const SECTION = 'border-t border-line py-16 min-[721px]:py-[88px]'
 const SECTION_TITLE =
@@ -32,7 +32,6 @@ const HOSTED_FEATURES = [
   'No server or database to run',
   'Upgrades applied by us',
   'Backups taken by us',
-  'SSO with Okta, Google Workspace and Microsoft Entra ID',
 ]
 
 type Chore = { title: string; text: string; commands?: Array<string> }
@@ -63,8 +62,8 @@ const CHORES: Array<Chore> = [
     ],
   },
   {
-    title: 'Sign in with SSO',
-    text: 'Your team signs in to the admin with Okta, Google Workspace or Microsoft Entra ID. Self-hosted, the admin invites each user by email.',
+    title: 'SSO, planned',
+    text: 'Your team will sign in to the admin with Okta, Google Workspace or Microsoft Entra ID. Until then, the admin invites each user by email, as in a self-hosted broker.',
   },
 ]
 
@@ -72,17 +71,17 @@ const QUESTIONS = [
   {
     question: 'Is Hosted a different product?',
     answer:
-      'No. It is the same broker, CLI and SDKs. Your CLI and your CI point at the hosted broker instead of yours.',
+      'No. It is the same broker, CLI and SDKs. Your CLI and your CI point at https://bidirekt.cloud instead of your own broker.',
   },
   {
-    question: 'When will Hosted be ready?',
+    question: 'Is Hosted ready to use?',
     answer:
-      'We are building it. Leave your email with Get notified and we will write to you when it opens.',
+      'It is in beta and open to everyone. Create your account, confirm your email and your organization gets its own database.',
   },
   {
     question: 'How much will Hosted cost?',
     answer:
-      'The price will be announced before Hosted opens. Self-hosted is free.',
+      'It is free during the beta. We will announce the price before charging. Self-hosted is free.',
   },
   {
     question: 'Can I keep running the broker myself?',
@@ -106,12 +105,12 @@ export function PricingPage() {
           Run it yourself, or let us run it.
         </h1>
         <p className="mb-6 max-w-[62ch] text-[17px] text-pretty text-secondary min-[721px]:text-[19px]">
-          The same broker either way. Self-hosted is free today. Hosted is
-          coming, for teams that would rather not run a server.
+          The same broker either way. Self-hosted is free. Hosted is in beta,
+          for teams that would rather not run a server.
         </p>
         <div className="mb-10 flex flex-wrap items-center gap-x-4 gap-y-2">
-          <WaitlistButton>Get notified when Hosted opens</WaitlistButton>
-          <p className="text-[14px] text-muted">Opens a short Google Form.</p>
+          <SignupButton />
+          <p className="text-[14px] text-muted">Free during the beta.</p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-4">
           <Pane
@@ -121,18 +120,21 @@ export function PricingPage() {
             <div className="flex items-center justify-between gap-3">
               <h2 className={PANE_TITLE}>Hosted</h2>
               <span className="rounded-full border border-edge px-2.5 py-0.5 text-[12px] font-medium text-primary">
-                Coming soon
+                Beta
               </span>
             </div>
-            <p className={PLAN_PRICE}>Price announced before it opens</p>
-            <p className="text-[14px] text-muted">Run by us</p>
+            <p className={PLAN_PRICE}>Free during the beta</p>
+            <p className="text-[14px] text-muted">Run by us · available now</p>
             <p className={PANE_TEXT}>
-              We run the broker for you. Leave your email and we&apos;ll let you
-              know when it&apos;s ready.
+              We run the broker for you, with a database for each organization.
+              We&apos;ll announce the price before charging.
             </p>
             <Features items={HOSTED_FEATURES} />
+            <p className="text-[14px] text-muted">
+              Planned: SSO with Okta, Google Workspace and Microsoft Entra ID.
+            </p>
             <div className="mt-auto flex flex-wrap gap-2 pt-2">
-              <WaitlistButton />
+              <SignupButton />
             </div>
           </Pane>
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
@@ -163,7 +165,7 @@ export function PricingPage() {
           </h2>
           <p className={SECTION_LEDE}>
             Self-hosting is free, and it is work. These are the chores Hosted
-            does for you, with the commands you run for them today.
+            does for you, with the commands you run for them yourself.
           </p>
           <div className="grid grid-cols-2 gap-4 max-[720px]:grid-cols-1">
             {CHORES.map((chore) => (
@@ -213,14 +215,14 @@ export function PricingPage() {
       <section className={`${CONTENT} pb-16 min-[721px]:pb-[88px]`}>
         <Pane bodyClassName="flex flex-col items-center gap-5 px-6 py-12 text-center">
           <h2 className="max-w-[20ch] font-display text-[clamp(30px,4vw,44px)] leading-[1.1] font-semibold tracking-[-0.03em] text-balance">
-            Want Hosted when it opens?
+            Start on Hosted today.
           </h2>
           <p className="max-w-[52ch] text-[17px] text-pretty text-secondary">
-            Leave your email and we&apos;ll let you know. Until then, the
-            self-hosted broker is free to run.
+            Hosted is free during the beta, and the self-hosted broker is free
+            to run.
           </p>
           <div className="flex flex-wrap justify-center gap-2">
-            <WaitlistButton />
+            <SignupButton />
             <Button href="/docs/start/run-the-broker/">
               Run the broker
               <Arrow direction="right" />
@@ -233,10 +235,10 @@ export function PricingPage() {
   )
 }
 
-function WaitlistButton({ children = 'Get notified' }: { children?: string }) {
+function SignupButton() {
   return (
-    <Button variant="primary" href={HOSTED_WAITLIST_URL}>
-      {children}
+    <Button variant="primary" href={HOSTED_SIGNUP_URL}>
+      Create your account
       <Arrow direction="external" />
     </Button>
   )
