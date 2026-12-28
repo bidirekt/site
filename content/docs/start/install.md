@@ -136,7 +136,7 @@ For [your own broker](run-the-broker.md), create an API key on its Profile page,
 $ bidirekt login
 Profile [default]:
 Broker URL: https://broker.example.com
-Create an API key at https://broker.example.com/profile/api-keys/new and paste it here.
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
 API key:
 Signed in to https://broker.example.com as profile default
 ```

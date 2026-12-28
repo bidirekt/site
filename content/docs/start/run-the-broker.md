@@ -65,7 +65,7 @@ Give the local broker its own profile, so it never mixes with your real one. In 
 ```
 $ bidirekt login --profile local
 Broker URL: http://localhost:8080
-Create an API key at http://localhost:8080/profile/api-keys/new and paste it here.
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
 API key:
 Signed in to http://localhost:8080 as profile local
 $ bidirekt create-environment production --profile local

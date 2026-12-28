@@ -24,6 +24,11 @@ Open https://app.bidirekt.com/profile/api-keys/new, create a `write` key and cop
 
 ```
 $ bidirekt login
+Profile [default]:
+Broker URL: https://bidirekt.cloud
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
+API key:
+Signed in to https://bidirekt.cloud as profile default
 ```
 
 ## 3. Create the environment and the two participants

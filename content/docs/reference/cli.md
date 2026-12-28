@@ -110,7 +110,7 @@ not signed in to https://broker.example.com — run "bidirekt login" or set BIDI
 A key without the permission the command needs, such as a `read` key running `publish`, gets:
 
 ```error title="CLI error"
-the API key can't do this — check its permission at https://broker.example.com/profile
+the API key can't do this — check its permission in the Bidirekt admin (Profile)
 ```
 
 A `--version` with whitespace or a control character anywhere, such as `1.0 beta`, is refused by `publish`, `can-i-deploy` and `record-deployment`, each after its own prefix:
@@ -161,7 +161,7 @@ Create an API key on your Profile page in the broker first, as in [API keys](../
 $ bidirekt login
 Profile [default]: acme
 Broker URL: https://broker.acme.example
-Create an API key at https://broker.acme.example/profile/api-keys/new and paste it here.
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
 API key:
 Signed in to https://broker.acme.example as profile acme
 ```
@@ -176,7 +176,7 @@ A profile is one broker. A company with one broker only needs `default`. A group
 
 After signing in, `login` warns on stderr about what still differs from the new profile:
 
-- `the previous key is still valid — revoke it at https://broker.acme.example/profile`, when the profile had another key.
+- `the previous key is still valid — revoke it in the Bidirekt admin (Profile)`, when the profile had another key.
 - `BIDIREKT_BROKER_URL and BIDIREKT_API_KEY are set and win over this profile`.
 - `only one of BIDIREKT_BROKER_URL and BIDIREKT_API_KEY is set — commands will fail until both or neither are`.
 
@@ -243,7 +243,7 @@ One name per line, in the order configured on the broker. Use it to check an env
 
 ```
 $ bidirekt logout --profile acme
-Signed out of https://broker.acme.example (profile acme). The key is still valid — revoke it at https://broker.acme.example/profile
+Signed out of https://broker.acme.example (profile acme). The key is still valid — revoke it in the Bidirekt admin (Profile)
 ```
 
 - `--profile`: the profile to sign out of. Without it, `BIDIREKT_PROFILE`, then `default`.
