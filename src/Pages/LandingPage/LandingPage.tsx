@@ -4,9 +4,9 @@ import { SITE_URL, pageHead, structuredDataScript } from '#/site'
 import { BrokerView } from './Components/BrokerView'
 import { Catches } from './Components/Catches'
 import { CiGate } from './Components/CiGate'
+import { Community } from './Components/Community'
 import { Comparison } from './Components/Comparison'
 import { Faq, QUESTIONS } from './Components/Faq'
-import { FinalCall } from './Components/FinalCall'
 import { Hero } from './Components/Hero'
 import { Protocols } from './Components/Protocols'
 import { Sdks } from './Components/Sdks'
@@ -121,7 +121,7 @@ export function LandingPage() {
         </div>
         <div className={PLAIN}>
           <div className={CONTENT}>
-            <FinalCall />
+            <Community />
           </div>
         </div>
       </main>

@@ -66,7 +66,7 @@ const QUESTIONS = [
       'It works and it is backed up, but it is new and has no uptime guarantee. If your deploys cannot wait for it, run your own broker.',
   },
   {
-    question: 'Is it a different product from the self-hosted broker?',
+    question: 'Is it different from the self-hosted broker?',
     answer:
       'No. It is the same broker, CLI and SDKs. Only the address changes: your CLI and your CI point at https://bidirekt.cloud instead of your own broker.',
   },

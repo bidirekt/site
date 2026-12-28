@@ -1,5 +1,5 @@
 import { Arrow } from '#/Components/Arrow'
-import { HOSTED_SIGN_IN_URL } from '#/site'
+import { HOSTED_SIGNUP_URL, HOSTED_SIGN_IN_URL } from '#/site'
 
 const GITHUB_URL = 'https://github.com/bidirekt/bidirekt'
 const NAV_LINK = 'pressable whitespace-nowrap text-secondary hover:text-primary'
@@ -48,7 +48,9 @@ export function SiteNav() {
             </a>
           </div>
           <a
-            href="/#try"
+            href={HOSTED_SIGNUP_URL}
+            target="_blank"
+            rel="noreferrer"
             className="pressable rounded-[10px] bg-accent px-3.5 py-1.5 text-[14px] font-medium whitespace-nowrap text-page hover:bg-accent-hover"
           >
             Try it

@@ -77,7 +77,7 @@ jobs:
           cd project
           sh ../public/try < /dev/null | tee ../try.out
           grep -qx 'Bidirekt is set up. Next:' ../try.out
-          test -s bidirekt/compose.yaml
+          grep -q 'https://bidirekt.cloud' ../try.out
           test "$(~/.local/bin/bidirekt version)" = "bidirekt version $(sed -n 's/^CLI_VERSION=v//p' ../public/try)"
         # Unlike the default, an explicit bash runs with -o pipefail, so a failing /try fails the step despite tee.
         shell: bash

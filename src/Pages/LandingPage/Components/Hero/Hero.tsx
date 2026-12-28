@@ -1,8 +1,10 @@
 import { Arrow } from '#/Components/Arrow'
+import { Button } from '#/Components/Button'
+import { HOSTED_SIGNUP_URL } from '#/site'
 import { DemoTerminal } from '../DemoTerminal'
-import { CopyCommand } from '../CopyCommand'
 
-const DEMO_COMMAND = 'curl -sL bidirekt.com/demo | sh'
+const LINK =
+  'pressable text-secondary underline decoration-muted underline-offset-[3px] hover:text-primary hover:decoration-primary'
 
 export function Hero() {
   return (
@@ -26,25 +28,38 @@ export function Hero() {
         </strong>
         . Nothing runs. Works with REST and GraphQL.
       </p>
-      <div className="mt-2 grid w-full max-w-[560px] justify-items-center gap-3">
-        <CopyCommand command={DEMO_COMMAND} className="w-full text-[15px]" />
+      <div className="mt-2 grid justify-items-center gap-4">
+        <div className="flex flex-wrap justify-center gap-2">
+          <Button
+            variant="primary"
+            href={HOSTED_SIGNUP_URL}
+            className="px-4 py-2.5 text-[16px]"
+          >
+            Try it now
+            <Arrow direction="external" />
+          </Button>
+          <Button href="/docs/" className="px-4 py-2.5 text-[16px]">
+            Read the docs
+            <Arrow direction="right" />
+          </Button>
+        </div>
         <p className="text-[14px] text-muted">
-          Runs the petstore demo with Docker: a breaking change, can-i-deploy
-          catching it, and the fix.
+          On the hosted broker, open to the community in beta. Or{' '}
+          <a href="/docs/start/run-the-broker/" className={LINK}>
+            run your own
+          </a>
+          .
         </p>
-        <a
-          href="/docs/"
-          className="pressable text-[15px] text-secondary hover:text-primary"
-        >
-          Read the docs
-          <Arrow direction="right" />
-        </a>
       </div>
       <div className="mt-6 w-full max-w-[1120px]">
         <DemoTerminal />
         <p className="mt-3 text-[13px] text-muted">
           Output of the petstore demo. The deploy and record-deployment lines
-          are the next step in CI.
+          are the next step in CI.{' '}
+          <a href="/docs/start/demo/" className={LINK}>
+            Run it with Docker, without an account
+            <Arrow direction="right" />
+          </a>
         </p>
       </div>
     </section>

@@ -3,8 +3,7 @@
 set -eu
 
 CLI_VERSION=v0.9.1
-# Pinned to the broker v0.10.1 and CLI v0.9.1 releases, so changes on main never reach this script.
-COMPOSE_URL=https://raw.githubusercontent.com/bidirekt/bidirekt/v0.10.1/docker-compose.yaml
+# Pinned to the CLI v0.9.1 release, so changes on main never reach this script.
 INSTALL_URL=https://raw.githubusercontent.com/bidirekt/cli/v0.9.1/install.sh
 # install.sh's default directory, which may be off PATH.
 BIN_DIR=$HOME/.local/bin
@@ -30,15 +29,6 @@ confirm() {
 main() {
   confirm
 
-  if [ -e bidirekt/compose.yaml ]; then
-    echo "Kept the existing bidirekt/compose.yaml."
-  else
-    compose=$(curl -fsSL "$COMPOSE_URL") || fail "could not download $COMPOSE_URL"
-    mkdir -p bidirekt
-    printf '%s\n' "$compose" >bidirekt/compose.yaml
-    echo "Downloaded the broker's compose file to bidirekt/compose.yaml."
-  fi
-
   bin=$(command -v bidirekt) || bin=$BIN_DIR/bidirekt
   if [ "$("$bin" version 2>/dev/null)" = "bidirekt version ${CLI_VERSION#v}" ]; then
     echo "bidirekt ${CLI_VERSION#v} is already installed."
@@ -57,21 +47,17 @@ main() {
     echo "Install the agent skill with: npx skills add bidirekt/skills -a claude-code codex (needs Node.js)"
   fi
 
-  docker compose version >/dev/null 2>&1 ||
-    echo "The broker runs with Docker: https://docs.docker.com/get-docker/"
-
   cat <<'EOF'
 
 Bidirekt is set up. Next:
 
-1. Start the broker and create the admin
-   docker compose -f bidirekt/compose.yaml up -d
-   Open http://localhost:8080 and create the admin with an email and a password
+1. Create your account on the hosted broker
+   https://app.bidirekt.com/signup
 
 2. Create an API key and sign the CLI in
-   Open http://localhost:8080/profile/api-keys/new and create a write key
-   bidirekt login --profile local
-   export BIDIREKT_PROFILE=local
+   Open https://app.bidirekt.com/profile/api-keys/new and create a write key
+   bidirekt login
+   Broker URL: https://bidirekt.cloud
 
 3. Create the environment and one participant per service
    bidirekt create-environment production
@@ -90,6 +76,7 @@ Bidirekt is set up. Next:
    bidirekt record-deployment <service> --version <version> --environment production
 
 Walkthrough: https://bidirekt.com/docs/start/try
+To run your own broker instead: https://bidirekt.com/docs/start/run-the-broker
 EOF
 }
 
