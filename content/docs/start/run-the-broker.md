@@ -4,9 +4,11 @@ seoTitle: "Run the Bidirekt broker: Docker Compose, Homebrew, production"
 description: "Start the Bidirekt broker and Postgres locally with Docker Compose or Homebrew, then run it in production: admin, health check, upgrades."
 ---
 
+The hosted broker at https://bidirekt.cloud needs nothing on this page ([Getting started](getting-started.md)). Run your own when the contracts have to stay on your machine or your servers.
+
 ## Local
 
-To try Bidirekt on your machine, `docker-compose.yaml` in https://github.com/bidirekt/bidirekt starts Postgres and the broker on `localhost:8080`:
+To run the broker on your machine, `docker-compose.yaml` in https://github.com/bidirekt/bidirekt starts Postgres and the broker on `localhost:8080`:
 
 ```yaml
 # Local use only: fixed credentials, broker exposed on localhost:8080.
@@ -63,7 +65,7 @@ Give the local broker its own profile, so it never mixes with your real one. In 
 ```
 $ bidirekt login --profile local
 Broker URL: http://localhost:8080
-Create an API key at http://localhost:8080/profile/api-keys/new and paste it here.
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
 API key:
 Signed in to http://localhost:8080 as profile local
 $ bidirekt create-environment production --profile local

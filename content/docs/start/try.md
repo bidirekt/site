@@ -1,7 +1,7 @@
 ---
 title: Try on your project
 seoTitle: Set up Bidirekt in your project with one command
-description: What bidirekt.com/try installs (broker compose file, CLI, agent skill) and the seven steps it prints to start.
+description: What bidirekt.com/try installs (the CLI and the agent skill) and the seven steps it prints to start on the hosted broker.
 ---
 
 Run it in the root of the project you want to set up:
@@ -14,29 +14,21 @@ It asks once, `Set up Bidirekt in <folder>? [Y/n]`, and `n` stops it before anyt
 
 ## What it installs
 
-- `bidirekt/compose.yaml` in the project: the broker's `docker-compose.yaml` from https://github.com/bidirekt/bidirekt, the same file [Run the broker](run-the-broker.md#local) shows, saved under this name. A `bidirekt/compose.yaml` that already exists is kept, with `Kept the existing bidirekt/compose.yaml.`
 - `~/.local/bin/bidirekt`: the CLI, version `{{CLI_VERSION}}`, installed with the script in [Install](install.md). When that version is already installed, it is skipped. When `~/.local/bin` is not on your `PATH`, it prints the line to add to your shell profile.
 - The [agent skill](install.md#agent-skill), with `npx skills add bidirekt/skills -a claude-code codex -y`: `.agents/skills/bidirekt/SKILL.md`, `.claude/skills/bidirekt` (a link to it) and `skills-lock.json`. Without Node.js, it prints `Install the agent skill with: npx skills add bidirekt/skills -a claude-code codex (needs Node.js)` and goes on.
 
-The broker runs with Docker. Without it, the CLI and the skill are still installed, and the script prints `The broker runs with Docker: https://docs.docker.com/get-docker/`.
+It installs no broker: the steps use the hosted one, in beta. To keep the broker on your machine or your servers instead, start it as in [Run the broker](run-the-broker.md), sign the CLI in to it, and go on from step 3.
 
 ## The seven steps
 
 It ends with `Bidirekt is set up. Next:` and the steps below, the same for every project. `<service>` is the participant's name, `<version>` the version you build, and `contracts/` the folder that holds the contract files ([The contracts folder](../ship/publish.md#the-contracts-folder)).
 
-1. **Start the broker and create the admin**, on `localhost:8080`, as in [Run the broker](run-the-broker.md#local):
+1. **Create your account** on the hosted broker, at https://app.bidirekt.com/signup: name your organization, confirm your email with the code you receive, and set a password.
+
+2. **Create an API key and sign the CLI in**, as in [login](../reference/cli.md#login). Open https://app.bidirekt.com/profile/api-keys/new, create a `write` key and copy it. Then run `login`, answer `https://bidirekt.cloud` as the broker URL and paste the key:
 
    ```
-   $ docker compose -f bidirekt/compose.yaml up -d
-   ```
-
-   Then open http://localhost:8080: the first access opens the setup, where you create the admin with an email and a password.
-
-2. **Create an API key and sign the CLI in** with its own profile, `local`, as in [Run the broker](run-the-broker.md#local) and [login](../reference/cli.md#login). Open http://localhost:8080/profile/api-keys/new, create a `write` key and copy it, then paste it when `login` asks:
-
-   ```
-   $ bidirekt login --profile local
-   $ export BIDIREKT_PROFILE=local
+   $ bidirekt login
    ```
 
 3. **Create the environment and one participant per service**, with [create-environment](../reference/cli.md#create-environment) and [create-participant](../reference/cli.md#create-participant):

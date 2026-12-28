@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { parse } from 'yaml'
 import { SITE_URL, canonicalUrl, isSiteLaunched } from '../src/site.ts'
-import { BROKER_VERSION, CLI_VERSION, withVersions } from '../src/versions.ts'
+import { CLI_VERSION, withVersions } from '../src/versions.ts'
 
 const CLIENT_DIR = 'dist/client'
 const PAGE_FILE = 'index.html'
@@ -32,7 +32,6 @@ function assertTryPinsVersions(): void {
   const script = readFileSync(TRY_SCRIPT, 'utf8')
   const pins = [
     `CLI_VERSION=v${CLI_VERSION}`,
-    `bidirekt/bidirekt/v${BROKER_VERSION}/docker-compose.yaml`,
     `bidirekt/cli/v${CLI_VERSION}/install.sh`,
   ]
   for (const pin of pins) {

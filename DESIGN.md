@@ -229,7 +229,7 @@ Flat. Depth is tonal: Void Black page, Pane Black surfaces, Raised Graphite for 
 
 **The No Glow Rule.** No drop shadows, no colored glows, no gradients behind content. A surface is separated from its ground by one tonal step and a hairline.
 
-**The Grid Backdrop Rule.** The landing hero, the landing closing call and the pricing hero sit on a 40px square grid of 1px Grid lines, masked by a radial fade so it disappears toward the edges (`grid-backdrop` in `src/styles.css`). Nowhere else: never behind code panes, tables or docs.
+**The Grid Backdrop Rule.** The landing hero, the landing closing call and the hosted page hero sit on a 40px square grid of 1px Grid lines, masked by a radial fade so it disappears toward the edges (`grid-backdrop` in `src/styles.css`). Nowhere else: never behind code panes, tables or docs.
 
 ## Shapes
 

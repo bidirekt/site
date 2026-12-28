@@ -4,7 +4,7 @@ seoTitle: "Bidirekt broker admin: API keys, permissions and users"
 description: "The broker's web admin: create API keys for the CLI and CI, what read and write permissions allow, the pages it shows, and how to manage users."
 ---
 
-The broker serves its admin at its `BIDIREKT_PUBLIC_URL`, such as http://localhost:8080 for the [local broker](run-the-broker.md#local). The first access creates the admin, as in [Admin and users](run-the-broker.md#admin-and-users); everyone else signs in with the invite the admin sends them. A session ends after 8 hours without use, or 7 days after sign-in.
+On the hosted broker, the admin is at https://app.bidirekt.com, and whoever signs up is the admin of the organization. Your own broker serves its admin at its `BIDIREKT_PUBLIC_URL`, such as http://localhost:8080 for the [local broker](run-the-broker.md#local). There, the first access creates the admin, as in [Admin and users](run-the-broker.md#admin-and-users); everyone else signs in with the invite the admin sends them. A session ends after 8 hours without use, or 7 days after sign-in.
 
 The CLI and the admin are two ways into the same broker. Publishing, can-i-deploy and recording deployments run from the CLI, in your pipeline; the admin shows what they stored, creates the API keys the CLI signs in with, manages users, and creates, renames and reorders participants and environments. The screenshots on this page come from the [petstore example](demo.md).
 

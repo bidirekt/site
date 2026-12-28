@@ -1,41 +1,34 @@
 ---
 title: Getting started
 seoTitle: "Getting started with Bidirekt: your first contract and break"
-description: Write a provider and a consumer contract, publish them to a local broker, and see can-i-deploy stop a breaking change.
+description: Write a provider and a consumer contract, publish them to the hosted broker, and see can-i-deploy stop a breaking change.
 ---
 
 In this guide you write two small contract files by hand, publish them, and see Bidirekt stop a breaking change before it ships. It needs no coding agent and no SDK; those come later.
 
-**You need:** Docker with Docker Compose, and the `bidirekt` CLI ([Install](install.md), one command).
+**You need:** the `bidirekt` CLI ([Install](install.md), one command) and an email address.
 
-**You end up with:** a local broker, two participants, `petstore_api`, a provider, and `petstore_web`, its consumer, and a `can-i-deploy` answer you can read.
+**You end up with:** an account on the hosted broker, two participants, `petstore_api`, a provider, and `petstore_web`, its consumer, and a `can-i-deploy` answer you can read.
 
 To see the result first, run the [Demo](demo.md).
 
-## 1. Start the broker
+## 1. Create your account
 
-In an empty folder:
+The hosted broker is in beta and open to everyone. Sign up at https://app.bidirekt.com/signup: name your organization, confirm your email with the code you receive, and set a password.
 
-```
-$ curl -O https://raw.githubusercontent.com/bidirekt/bidirekt/v{{BROKER_VERSION}}/docker-compose.yaml
-$ docker compose up -d
-$ curl -s http://localhost:8080/livez
-{"status":"ok","brokerVersion":"{{BROKER_VERSION}}","apiVersion":2}
-```
-
-Open http://localhost:8080 and create the admin with an email and a password. Open it at exactly `localhost`, not `127.0.0.1`: from `127.0.0.1` the broker refuses every action on its pages ([Run the broker](run-the-broker.md#local)).
+To use a broker on your own machine instead, start it as in [Run the broker](run-the-broker.md#local), which also signs the CLI in, and go on from step 3. The example participants of this guide stay in your organization, so a local broker is also the choice when you want to erase everything afterwards.
 
 ## 2. Sign the CLI in
 
-In the browser, open **Profile**, then **New API key** (http://localhost:8080/profile/api-keys/new), create a `write` key and copy it ([API keys](use-the-admin.md#api-keys)). Then paste it when `login` asks:
+Open https://app.bidirekt.com/profile/api-keys/new, create a `write` key and copy it ([API keys](use-the-admin.md#api-keys)). Then run `login`, answer `https://bidirekt.cloud` as the broker URL and paste the key:
 
 ```
-$ bidirekt login --profile local
-Broker URL: http://localhost:8080
-Create an API key at http://localhost:8080/profile/api-keys/new and paste it here.
+$ bidirekt login
+Profile [default]:
+Broker URL: https://bidirekt.cloud
+Create an API key in the Bidirekt admin (Profile → API keys) and paste it here.
 API key:
-Signed in to http://localhost:8080 as profile local
-$ export BIDIREKT_PROFILE=local
+Signed in to https://bidirekt.cloud as profile default
 ```
 
 ## 3. Create the environment and the two participants

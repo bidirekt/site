@@ -11,7 +11,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      BIDIREKT_BROKER_URL: https://bidirekt.example.com
+      BIDIREKT_BROKER_URL: https://bidirekt.cloud
       BIDIREKT_API_KEY: \${{ secrets.BIDIREKT_API_KEY }}
     steps:
       - uses: actions/checkout@v4

@@ -12,7 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as HostedRouteImport } from './routes/hosted'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SecurityRouteImport } from './routes/security'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
@@ -33,9 +33,9 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
+const HostedRoute = HostedRouteImport.update({
+  id: '/hosted',
+  path: '/hosted',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -63,7 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/contact': typeof ContactRoute
-  '/pricing': typeof PricingRoute
+  '/hosted': typeof HostedRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/docs/$': typeof DocsSplatRoute
@@ -73,7 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/contact': typeof ContactRoute
-  '/pricing': typeof PricingRoute
+  '/hosted': typeof HostedRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/docs/$': typeof DocsSplatRoute
@@ -84,7 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/contact': typeof ContactRoute
-  '/pricing': typeof PricingRoute
+  '/hosted': typeof HostedRoute
   '/privacy': typeof PrivacyRoute
   '/security': typeof SecurityRoute
   '/docs/$': typeof DocsSplatRoute
@@ -96,7 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/contact'
-    | '/pricing'
+    | '/hosted'
     | '/privacy'
     | '/security'
     | '/docs/$'
@@ -106,7 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/contact'
-    | '/pricing'
+    | '/hosted'
     | '/privacy'
     | '/security'
     | '/docs/$'
@@ -116,7 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/contact'
-    | '/pricing'
+    | '/hosted'
     | '/privacy'
     | '/security'
     | '/docs/$'
@@ -127,7 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   ContactRoute: typeof ContactRoute
-  PricingRoute: typeof PricingRoute
+  HostedRoute: typeof HostedRoute
   PrivacyRoute: typeof PrivacyRoute
   SecurityRoute: typeof SecurityRoute
   DocsSplatRoute: typeof DocsSplatRoute
@@ -157,11 +157,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
+    '/hosted': {
+      id: '/hosted'
+      path: '/hosted'
+      fullPath: '/hosted'
+      preLoaderRoute: typeof HostedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -199,7 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   ContactRoute: ContactRoute,
-  PricingRoute: PricingRoute,
+  HostedRoute: HostedRoute,
   PrivacyRoute: PrivacyRoute,
   SecurityRoute: SecurityRoute,
   DocsSplatRoute: DocsSplatRoute,

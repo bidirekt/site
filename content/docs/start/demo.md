@@ -4,7 +4,7 @@ seoTitle: "Bidirekt demo: catch a breaking change with can-i-deploy"
 description: "Run the petstore demo with one command: a provider drops a field, can-i-deploy blocks the deploy, and the fix passes. Needs only Docker."
 ---
 
-The demo runs the petstore example on your machine. A provider, `petstore_api`, whose contract is an OpenAPI document ([REST: OpenAPI](../rest/openapi.md)), changes it in a way that breaks `petstore_web`, the consumer deployed in production. `can-i-deploy` catches the break, the contract is fixed, and the next version can be deployed. It needs Docker with Docker Compose, nothing else:
+The demo runs the petstore example on your machine. A provider, `petstore_api`, whose contract is an OpenAPI document ([REST: OpenAPI](../rest/openapi.md)), changes it in a way that breaks `petstore_web`, the consumer deployed in production. `can-i-deploy` catches the break, the contract is fixed, and the next version can be deployed. It needs Docker with Docker Compose and no account, because it starts its own broker and erases it at the end:
 
 ```
 $ curl -sL bidirekt.com/demo | sh

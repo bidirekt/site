@@ -127,9 +127,9 @@ export function SecurityPage() {
           <Pane bodyClassName="flex flex-1 flex-col gap-3">
             <h2 className={PANE_TITLE}>Running the broker</h2>
             <p className={PANE_TEXT}>
-              The broker is self-hosted: your contracts and deployments stay in
-              your own Postgres database. Its image runs as a non-root user and
-              has no shell.
+              Self-hosted, your contracts and deployments stay in your own
+              Postgres database. Its image runs as a non-root user and has no
+              shell.
             </p>
             <p className={PANE_TEXT}>
               It does not serve TLS: put a reverse proxy in front of it for
