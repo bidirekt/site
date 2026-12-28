@@ -90,10 +90,10 @@ export function PrivacyPage() {
               choice is saved only in your browser.
             </p>
             <p className={PANE_TEXT}>
-              Before the hosted broker opened, the pricing page linked to a
-              Google Form. What you filled in there, your email included, is
-              kept in Google Forms and used to tell you that it is ready and to
-              shape it.
+              Before the hosted broker opened, this site linked to a Google
+              Form. What you filled in there, your email included, is kept in
+              Google Forms and used to tell you that it is ready and to shape
+              it.
             </p>
             <p className={PANE_TEXT}>
               The site is hosted on GitHub Pages and served through Cloudflare,

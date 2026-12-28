@@ -20,7 +20,7 @@ This site (bidirekt.com) is the product's public face: the landing page, the doc
 
 - Nothing is run: the broker compares declarations, it does not execute tests or call services.
 - Bidirectional: the consumer can't read what the provider doesn't send, and the provider can't drop what a consumer still reads.
-- Two ways to run the broker: self-hosted, with one Docker image and a Postgres database, or Hosted, run by us.
+- Two ways to run the broker: self-hosted, with one Docker image and a Postgres database, or the hosted broker.
 - The contract is Bidirekt's own YAML; it does not replace an OpenAPI document and is not generated from OpenAPI today.
 
 ## Operating Context
@@ -35,7 +35,7 @@ This site (bidirekt.com) is the product's public face: the landing page, the doc
 - Contracts are YAML only. Resource kinds accepted today: REST and GraphQL (subgraphs can form a `graph:`). The product is not HTTP-bound: never describe it as "for HTTP services"; the vision is named contracts.
 - can-i-deploy is advisory; record-deployment never blocks. CI enforces.
 - Static prerendered site on GitHub Pages; no backend at runtime. Analytics load only after consent and after launch; the site is `noindex` until launch.
-- Hosted: in open beta since 2026-12-28, free during the beta; the price is undecided and is announced before charging. Signup at https://app.bidirekt.com/signup, broker at https://bidirekt.cloud. It is run by us and adds upgrades and backups. SSO (Okta, Google Workspace, Microsoft Entra ID) is planned and must not be presented as available.
+- Hosted: a broker open to the community since 2026-12-28, in beta, on /hosted. Signup at https://app.bidirekt.com/signup, broker at https://bidirekt.cloud. Present it as a community project to try and give feedback on, never as a product for sale: no plans, prices or sales comparison. SSO does not exist and must not be mentioned as available.
 
 ## Brand Commitments
 

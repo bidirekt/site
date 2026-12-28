@@ -14,7 +14,7 @@ npm install && npm run dev
 
 The docs are the Markdown files in `content/docs/`; `content/docs/nav.yaml` sets the sidebar tree and the page order.
 
-The CLI and broker versions the site shows live only in `src/versions.ts`. The docs and `public/llms.txt` write them as `{{CLI_VERSION}}` and `{{BROKER_VERSION}}`, replaced at build time; the landing and pricing pages import them. `public/try` keeps them written out, because CI runs it unbuilt, and the build fails when they differ from `src/versions.ts`.
+The CLI and broker versions the site shows live only in `src/versions.ts`. The docs and `public/llms.txt` write them as `{{CLI_VERSION}}` and `{{BROKER_VERSION}}`, replaced at build time; the landing page imports them. `public/try` keeps them written out, because CI runs it unbuilt, and the build fails when they differ from `src/versions.ts`.
 
 ## How it ships
 
