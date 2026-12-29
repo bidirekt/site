@@ -53,6 +53,8 @@ Graph names and participant names share one space. Once a subgraph has published
 cannot post participant to broker: "petstore_graph" is a graph name; pick another participant name
 ```
 
+The name is free again when the last participant that declared it, in any version, is [deleted](../start/use-the-admin.md#delete-a-participant).
+
 ## Consuming a graph
 
 A consumer names the graph under `consumes`, as it names a provider, and writes the fields it calls as for any [GraphQL provider](resources.md#the-consumer-declares-what-it-calls):
