@@ -6,7 +6,7 @@ description: "The broker's web admin: create API keys for the CLI and CI, what r
 
 On the hosted broker, the admin is at https://app.bidirekt.com, and whoever signs up is the admin of the organization. Your own broker serves its admin at its `BIDIREKT_PUBLIC_URL`, such as http://localhost:8080 for the [local broker](run-the-broker.md#local). There, the first access creates the admin, as in [Admin and users](run-the-broker.md#admin-and-users); everyone else signs in with the invite the admin sends them. A session ends after 8 hours without use, or 7 days after sign-in.
 
-The CLI and the admin are two ways into the same broker. Publishing, can-i-deploy and recording deployments run from the CLI, in your pipeline; the admin shows what they stored, creates the API keys the CLI signs in with, manages users, and creates, renames and reorders participants and environments. The screenshots on this page come from the [petstore example](demo.md).
+The CLI and the admin are two ways into the same broker. Publishing, can-i-deploy and recording deployments run from the CLI, in your pipeline; the admin shows what they stored, creates the API keys the CLI signs in with, manages users, creates and deletes participants, and creates, renames and reorders environments. The screenshots on this page come from the [petstore example](demo.md).
 
 ## API keys
 
@@ -15,7 +15,7 @@ The CLI and CI sign in to the broker with an API key. Every user, the admin incl
 ![Create an API key: Profile, New API key, name, permission and expiry, then copy the key](/media/admin/create-api-key.mp4)
 
 - **Name**: where the key runs, such as `laptop` or `payments CI`, up to 100 characters.
-- **Permission**: `read` or `write`, as in [Permissions](#permissions). A key never does more than its user: a `read` user only gets `read`. The admin's keys are `read` or `write` too, since users are managed only on the pages.
+- **Permission**: `read` or `write`, as in [Permissions](#permissions). A key never does more than its user: a `read` user only gets `read`. The admin's keys are `read` or `write` too, since managing users and deleting participants are done only on the pages.
 - **Expires**: in 30, 90 or 365 days, or never. 90 days is chosen at first.
 
 The broker shows the key once, right after it is created: copy it then, and paste it into [`bidirekt login`](../reference/cli.md#login) or into the CI secret for `BIDIREKT_API_KEY`. Every key starts with `bdk_`. The broker keeps only a hash of it, so a lost key can't be shown again: revoke it and create another.
@@ -34,11 +34,11 @@ Every user and every API key has a permission:
 
 - `read` sees every page of the admin, lists participants and environments, validates contracts and asks can-i-deploy.
 - `write` adds publishing contracts, recording deployments, creating participants and environments, and renaming and reordering environments.
-- `admin` belongs to the admin only: everything `write` does, plus managing users.
+- `admin` belongs to the admin only: everything `write` does, plus managing users and deleting participants.
 
 ## Pages
 
-Signed in, the admin's pages show everything the broker stores. Every user, `read` included, sees every page below; the forms that change something appear only to `write` and `admin` users.
+Signed in, the admin's pages show everything the broker stores. Every user, `read` included, sees every page below; the forms that change something appear only to `write` and `admin` users, and the one that deletes a participant only to the admin.
 
 The menu is Overview, Compatibility, Participants, Environments, Users (admin only) and Profile. Pages that list many rows show 25 per page, with numbered pages.
 
@@ -93,6 +93,27 @@ A `write` user also creates participants and environments, and renames and reord
 
 - **Create participant** and **Create environment** work as [`create-participant`](../reference/cli.md#create-participant) and [`create-environment`](../reference/cli.md#create-environment) do, except that a name already in use is an error: `participant already exists` or `environment already exists`. **Comes after** places a new environment as [`--after`](../reference/cli.md#create-environment) does. A participant can't take the name of a GraphQL graph either ([create-participant](../reference/cli.md#create-participant)).
 - **Rename** an environment at any time, from its page or with `POST /api/environments/rename` and `{"oldName":"production","newName":"prod"}`. Its deployments and checks stay with it, and each stored check keeps the name the environment had when it was asked. A pipeline that still passes the old name gets `environment not found` until it is updated.
+
+#### Delete a participant
+
+Only the admin can delete a participant, with **Delete participant** at the top of its pages, and only while nobody depends on it. The CLI and API keys can't do it, not even the admin's keys.
+
+Another participant depends on it when it calls it in a version running in any environment, or in its newest published version.
+
+A GraphQL subgraph is also in use through its [graph](../graphql/graphs.md), in each environment where it runs. There, the consumers of the graph are the ones running in that environment and the ones whose newest published version calls the graph:
+
+- A consumer depends on the subgraph when it would lose something it uses. What the other subgraphs still serve is not lost.
+- A graph that composes today and would stop composing without the subgraph prevents the deletion, even with no consumers.
+- When the graph does not compose today, or the subgraph is the only one of the graph in the environment, every consumer depends on it.
+
+A subgraph that runs nowhere is in use through its graph only when the graph has consumers and no other participant declares it, in a running or in its newest version.
+
+While the participant is in use, the page lists the participants that depend on it, each with the environments where that version runs or `newest published`, and the graphs that would stop composing, with their errors. Otherwise it asks you to confirm, and says how much is deleted and where the participant runs. Running in an environment does not prevent the deletion, but the providers it calls there are no longer protected from changes that break it.
+
+- **What is deleted**: the participant, with its contracts, versions, deployments and checks. Its name is free again, and a participant created with it starts with no history.
+- **What stays**: the checks of the other participants, which still show the deleted name, without a link. A participant whose last can-i-deploy was blocked by the deleted one stays **Blocked** until its next can-i-deploy.
+
+Deleting can't be undone.
 
 ## Users
 
