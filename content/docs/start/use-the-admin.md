@@ -106,7 +106,7 @@ A GraphQL subgraph is also in use through its [graph](../graphql/graphs.md), in 
 - A graph that composes today and would stop composing without the subgraph prevents the deletion, even with no consumers.
 - When the graph does not compose today, or the subgraph is the only one of the graph in the environment, every consumer depends on it.
 
-A subgraph that runs nowhere is in use through its graph only when the graph has consumers and no other participant declares it, in a running or in its newest version.
+When no other participant declares the graph, in a running or in its newest version, every participant whose running or newest version calls the graph depends on the subgraph, wherever each of them runs. This also holds for a subgraph that runs nowhere, and for a graph that only its newest version declares.
 
 While the participant is in use, the page lists the participants that depend on it, each with the environments where that version runs or `newest published`, and the graphs that would stop composing, with their errors. Otherwise it asks you to confirm, and says how much is deleted and where the participant runs. Running in an environment does not prevent the deletion, but the providers it calls there are no longer protected from changes that break it.
 
