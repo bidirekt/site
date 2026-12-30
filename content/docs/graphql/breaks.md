@@ -100,7 +100,7 @@ The participant calls a field that the provider's version deployed in the enviro
 
 ### `<participant> calls <operation> <field>, but <counterpart> is not deployed in <environment>`
 
-The provider has no deployment in the target environment, whatever it published. A provider name misspelled under `consumes` publishes fine and fails here. When `<counterpart>` is a graph, no subgraph of it is deployed in the environment, and its block has no version: `petstore_graph:`.
+The provider is not running in the target environment, whatever it published: it may be deployed elsewhere, [decommissioned](../start/use-the-admin.md#decommission-a-participant) there, or never published. A provider name misspelled under `consumes` publishes fine and fails here. When `<counterpart>` is a graph, no subgraph of it is deployed in the environment, and its block has no version: `petstore_graph:`.
 
 - Fix of `<participant>`: none
 - Fix of `<counterpart>`: `deploy it to <environment> first`, or `deploy a subgraph of it to <environment> first` for a graph

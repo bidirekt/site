@@ -95,7 +95,7 @@ Request: the provider declares the endpoint and method with no `request`.
 
 ### `<participant> calls <METHOD> <endpoint>, but <counterpart> is not deployed in <environment>`
 
-The provider has no deployment in the target environment, whatever it published: it may be deployed elsewhere, never published, or not be a participant at all. A provider name misspelled under `consumes`, such as `petstore_apl` for `petstore_api`, publishes fine and fails here with `petstore_web calls GET /pets/*, but petstore_apl is not deployed in production`.
+The provider is not running in the target environment, whatever it published: it may be deployed elsewhere, [decommissioned](../start/use-the-admin.md#decommission-a-participant) there, never published, or not be a participant at all. A provider name misspelled under `consumes`, such as `petstore_apl` for `petstore_api`, publishes fine and fails here with `petstore_web calls GET /pets/*, but petstore_apl is not deployed in production`.
 
 - Fix of `<participant>`: none
 - Fix of `<counterpart>`: `deploy it to <environment> first`
