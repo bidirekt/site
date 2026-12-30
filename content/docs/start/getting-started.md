@@ -16,7 +16,7 @@ To see the result first, run the [Demo](demo.md).
 
 The hosted broker is in beta and open to everyone. Sign up at https://app.bidirekt.com/signup: name your organization, confirm your email with the code you receive, and set a password.
 
-To use a broker on your own machine instead, start it as in [Run the broker](run-the-broker.md#local), which also signs the CLI in, and go on from step 3. The example participants of this guide stay in your organization until you [delete them](use-the-admin.md#delete-a-participant), `petstore_web` first, because it depends on `petstore_api`.
+To use a broker on your own machine instead, start it as in [Run the broker](run-the-broker.md#local), which also signs the CLI in, and go on from step 3. The example participants of this guide stay in your organization until you delete them: this guide deploys both to `production`, so [decommission](use-the-admin.md#decommission-a-participant) each one there first, then [delete](use-the-admin.md#delete-a-participant) it.
 
 ## 2. Sign the CLI in
 

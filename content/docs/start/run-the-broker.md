@@ -261,7 +261,7 @@ The broker migrates its database when it starts, and a migration does not go bac
 $ pg_dump --format=custom --file=bidirekt-$(date +%Y%m%d).dump 'postgres://bidirekt:<password>@db.example.com:5432/bidirekt'
 ```
 
-`pg_restore --clean --dbname='<the same URL>' bidirekt-<date>.dump` puts it back. After an upgrade, `/livez` shows the version running.
+After an upgrade, `/livez` shows the version running. To undo one, [go back to the version before](#go-back-to-the-version-before).
 
 ### Docker Compose
 
@@ -305,3 +305,21 @@ Download and check the new archive as in [Without Docker](#without-docker), repl
 ### The CLI
 
 Upgrade the broker first, then the CLI ([Install](install.md#upgrade)). A broker that no longer works with an older CLI says so on its first command, with the version to install: `bidirekt <version> doesn't work with this broker (<broker version>); upgrade bidirekt to <minimum version> or later`.
+
+### Go back to the version before
+
+The version before may not work on a database the new one migrated, so the backup goes back first. Whatever was published or recorded after the backup is lost. Stop the broker, empty the database, restore the backup into it, and start the version before:
+
+```
+$ psql '<the same URL>' -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
+$ pg_restore --dbname='<the same URL>' bidirekt-<date>.dump
+```
+
+With Docker Compose, change the broker's tag back in `docker-compose.yaml` before the last command:
+
+```
+$ docker compose stop broker
+$ docker compose exec -T postgres psql -U bidirekt bidirekt -c 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;'
+$ docker compose exec -T postgres pg_restore -U bidirekt --dbname=bidirekt < bidirekt-<date>.dump
+$ docker compose up -d
+```

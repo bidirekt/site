@@ -4,7 +4,7 @@ seoTitle: "Bidirekt in CI/CD: gate deploys with can-i-deploy"
 description: Run publish, can-i-deploy and record-deployment in a pipeline, so a version that breaks a deployed service never reaches production.
 ---
 
-A pipeline runs four steps per service, in this order: [`publish`](publish.md), [`can-i-deploy`](can-i-deploy.md), your deploy, and [`record-deployment`](record-deployment.md). `can-i-deploy` exits `1` when the answer is no, so the job stops before the deploy; `record-deployment` never blocks.
+A pipeline runs four steps per service, in this order: [`publish`](publish.md), [`can-i-deploy`](can-i-deploy.md), your deploy, and [`record-deployment`](record-deployment.md). `can-i-deploy` exits `1` when the answer is no, so the job stops before the deploy; `record-deployment` compares nothing, so a break never stops it.
 
 ## The workflow
 

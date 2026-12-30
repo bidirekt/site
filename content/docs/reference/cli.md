@@ -121,6 +121,14 @@ cannot post contract to broker: version "1.0 beta" has whitespace or a control c
 
 `can-i-deploy` prints it after `cannot query can-i-deploy from broker:`, and `record-deployment` after `cannot post deployment to broker:`. A version with build metadata, such as `1.0.0+build.5`, is accepted ([Version](../concepts/how-the-broker-works.md#version)).
 
+A participant that the admin [decommissioned](../start/use-the-admin.md#decommission-a-participant) in an environment is refused there by `can-i-deploy` and `record-deployment`. One decommissioned in every environment where it ran is refused everywhere, by `publish` too:
+
+```error title="CLI error"
+cannot query can-i-deploy from broker: petstore_web is decommissioned in staging
+cannot post deployment to broker: petstore_web is decommissioned in staging
+cannot post contract to broker: petstore_web is decommissioned
+```
+
 A broker that no longer works with this version of the CLI answers before doing anything, with the versions in its message. Install the version it names, or a newer one:
 
 ```error title="CLI error"
@@ -191,7 +199,7 @@ petstore_api participant created
 
 - `name`: the participant's [name](../concepts/how-the-broker-works.md#participant), lowercase letters and digits, words joined by a single `_` or `-` (`petstore_api`, `petstore-api`), at most 42 characters. Anything else fails with `cannot post participant to broker: participant name must be lowercase letters and digits, words joined by _ or -` or `cannot post participant to broker: participant name must be at most 42 characters`.
 
-Other participants' contracts refer to it by this name, so the name can't change later. A wrong name means creating another participant, and the admin can [delete the wrong one](../start/use-the-admin.md#delete-a-participant) while nobody depends on it.
+Other participants' contracts refer to it by this name, so the name can't change after the first publication. Before it, the admin can [rename the participant](../start/use-the-admin.md#rename-a-participant). After it, a new name means [creating another participant, moving the consumers and deleting the old one](../start/use-the-admin.md#rename-a-participant).
 
 Running it again for an existing name prints `petstore_api participant already exists` and exits `0`, so a pipeline can run it on every build.
 

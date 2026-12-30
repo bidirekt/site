@@ -20,7 +20,13 @@ compared with: petstore_api, petstore_reviews
 - `--version`: the published version you are about to deploy.
 - `--environment`: where you are about to deploy it.
 
-It exits `0` when the answer is yes and `1` when it is no; the report goes to stdout either way. Errors that stop the check go to stderr, checked in this order: an unknown participant fails with `cannot query can-i-deploy from broker: participant not found`, a version that was never published with `cannot query can-i-deploy from broker: contract not found`, and an environment that does not exist with `cannot query can-i-deploy from broker: environment not found`.
+It exits `0` when the answer is yes and `1` when it is no; the report goes to stdout either way. Errors that stop the check go to stderr, checked in this order, each after `cannot query can-i-deploy from broker:`:
+
+1. `participant not found`: the participant does not exist.
+2. `petstore_web is decommissioned`: it was [decommissioned](../start/use-the-admin.md#decommission-a-participant) in every environment where it ran.
+3. `contract not found`: the version was never published.
+4. `environment not found`: the environment does not exist.
+5. `petstore_web is decommissioned in production`: it was decommissioned in this environment.
 
 ## The report
 
