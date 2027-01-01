@@ -100,15 +100,15 @@ and
 { "id": 42 }
 ```
 
-This is how a consumer reads an OpenAPI provider's `type: [string, integer]` ([REST: OpenAPI](../rest/openapi.md#alternatives-become-unions)). A break inside a primitive member is written at that member, as `$.id(string)`. Any other type is not written inline: an `object`, an `array`, a `map`, an `enum`, a `union`, `any` or a `scalar` is declared under `schemas` and named with `ref`. GraphQL has no unions of scalars, so a primitive member is rejected in a schema that a GraphQL resource reaches: `GraphQL has no unions of scalars: member "string" needs a ref`.
+This is how a consumer reads an OpenAPI provider's `type: [string, integer]` ([REST: OpenAPI](../rest/openapi.md#alternatives-become-unions)). A break inside a primitive member is written at that member, as `$.id(string)`. Any other type is not written inline: an `object`, an `array`, a `map`, an `enum`, a `union`, `any` or a `scalar` is declared under `schemas` and named with `ref`. GraphQL has no unions of scalars, so a primitive member is rejected in a schema that a GraphQL resource reaches: `GraphQL has no unions of scalars: member "string" needs a ref at schemas Pet properties id`.
 
 A union that breaks these rules is rejected at publish:
 
 - without `members`: `"type: union" needs "members" at schemas Order properties payment: map each key to a ref or an inline primitive`
 - with `members: {}`: `"members" is empty at schemas Order properties payment: list at least one member`
 - with a member that has neither `ref` nor `type`: `member "card" needs a "ref" to a schema at schemas Order properties payment`
-- with an inline member that is not a primitive, as `card: {type: object, …}`: `member "card" is written inline as object: only string, integer, float, number or boolean can be, use ref`
-- with an inline primitive whose key is not its type, as `code: {type: string}`: `inline member "code" must be named after its type, "string"`
+- with an inline member that is not a primitive, as `card: {type: object, …}`: `member "card" is written inline as object at schemas Order properties payment: only string, integer, float, number or boolean can be, use ref`
+- with an inline primitive whose key is not its type, as `code: {type: string}`: `inline member "code" must be named after its type, "string" at schemas Order properties payment`
 - with `;` or a control character in a member key: `member key "card;x" must not contain ";" or control characters at schemas Order properties payment`
 
 Any other key in a member, such as `nullable` or `ref` beside `type`, is an unknown key, and a `ref` to a name that no schema declares is rejected as any `ref` is ([References](references.md)).

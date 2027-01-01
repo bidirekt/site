@@ -135,10 +135,10 @@ A broker that no longer works with this version of the CLI answers before doing 
 bidirekt <version> doesn't work with this broker (<broker version>); upgrade bidirekt to <minimum version> or later
 ```
 
-A `can-i-deploy` or `validate` report with breaks of a protocol this version of the CLI does not know stops with exit code `1` instead of leaving them out. Install a newer version:
+A broker older than 0.14.0 doesn't send the text the CLI prints for a report or for the errors of a contract file. Where one of them would be printed, the command stops with exit code `1`. [Upgrade the broker](../start/run-the-broker.md#upgrade):
 
 ```error title="CLI error"
-the broker reported protocol <key>, which this bidirekt doesn't know; update bidirekt
+this bidirekt needs a broker that sends the report text (0.14.0 or later); upgrade the broker
 ```
 
 ## Exit codes and output
