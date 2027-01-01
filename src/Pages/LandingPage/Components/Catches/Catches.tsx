@@ -42,7 +42,7 @@ const CATCHES: Array<Catch> = [
   },
   {
     title: 'A subgraph breaks the graph',
-    line: "petstore_web calls query pet, but petstore_graph can't be built in production: …",
+    line: "petstore_web calls query pet, but petstore_graph can't be built in production",
     graphql: true,
   },
 ]

@@ -66,7 +66,7 @@ Compatibility (`/compatibility`) shows every participant as a row and every envi
 
 ### Check
 
-![A check: petstore_api 2.0.0 can't go to dev, because petstore_web reads Pet.status, with the fix for each side](/media/admin/check.png)
+![A check: petstore_api 2.0.0 cannot be deployed to dev, because petstore_web reads Pet.status, with the fix for each side](/media/admin/check.png)
 
 A check (`/checks/<id>`) is one [can-i-deploy report](../ship/can-i-deploy.md#the-report), with the same lines the CLI prints: the answer, the breaks grouped by field, and each fix, side by side when both participants have one, the participant being deployed marked. A yes lists what it was compared with, or that nothing was deployed in the environment. A graph counterpart links to its graph page.
 

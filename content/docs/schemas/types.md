@@ -122,4 +122,4 @@ A reader of `any` accepts whatever the producer declares. A reader of a defined 
 | any type | `any` | compatible |
 | `any` | `string`, `object` or any other type | type mismatch: `petstore_web reads it as string, but petstore_api provides any` |
 
-An OpenAPI document writes `{}` and an object without properties this way ([REST: OpenAPI](../rest/openapi.md#schemas)). `any` is not a [primitive member](enums-and-unions.md#primitive-members) of a union, and GraphQL has no such type, so in a schema that a GraphQL resource reaches it is rejected with `"type: any" is not allowed in a schema GraphQL reaches`.
+An OpenAPI document writes `{}` and an object without properties this way ([REST: OpenAPI](../rest/openapi.md#schemas)). `any` is not a [primitive member](enums-and-unions.md#primitive-members) of a union, and GraphQL has no such type, so in a schema that a GraphQL resource reaches it is rejected with `"type: any" is not allowed in a schema GraphQL reaches at schemas Event properties payload`.
