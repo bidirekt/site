@@ -62,7 +62,15 @@ A publication (`/publications/<id>`, from **Published** in Activity) shows the p
 
 ![Compatibility: petstore_api 2.0.0 blocked in dev, opened to show it was checked against petstore_web](/media/admin/compatibility.png)
 
-Compatibility (`/compatibility`) shows every participant as a row and every environment as a column. Each cell says where the participant's newest version stands in that environment, with the version running there: **Deployed** (the newest version runs there), **Can deploy** (its last can-i-deploy there said yes, but it is not deployed yet), **Blocked** (its last can-i-deploy there said no, and which participants it breaks), **Not checked yet** (no can-i-deploy there yet) or **Decommissioned** ([the admin said it was turned off there](#decommission-a-participant)). The tabs are Needs attention, the default, with the participants that have a Blocked or Can deploy cell, then Blocked, Can deploy and All. An environment filter and a name filter narrow the list. Opening a row lists the participants its newest version was checked against, with each one's result per environment.
+On your own broker, Compatibility (`/compatibility`) shows every participant as a row and every environment as a column. Each cell says where the participant's newest version stands in that environment, with the version running there: **Deployed** (the newest version runs there), **Can deploy** (its last can-i-deploy there said yes, but it is not deployed yet), **Blocked** (its last can-i-deploy there said no, and which participants it breaks), **Not checked yet** (no can-i-deploy there yet) or **Decommissioned** ([the admin said it was turned off there](#decommission-a-participant)). The tabs are Needs attention, the default, with the participants that have a Blocked or Can deploy cell, then Blocked, Can deploy and All. An environment filter and a name filter narrow the list. Opening a row lists the participants its newest version was checked against, with each one's result per environment.
+
+On the hosted broker, Compatibility has the same states and tabs, for one environment at a time, in three columns:
+
+- **Can it go to production?**, with the name of the chosen environment: every participant and the state of its newest version there. One that is **Deployed** and whose last can-i-deploy said no also says how many participants it is incompatible with.
+- **Compatible with whom?**: the participants the chosen one was compared with, and the result of each.
+- **Why?**: the two versions compared, what breaks between them, and a link to the whole [check](#check).
+
+The link of the page keeps the participant and the comparison you chose, so you can share it.
 
 ### Check
 
