@@ -66,7 +66,7 @@ On your own broker, Compatibility (`/compatibility`) shows every participant as 
 
 On the hosted broker, Compatibility has the same states and tabs, for one environment at a time, in three columns:
 
-- **Can it go to production?**, with the name of the chosen environment: every participant and the state of its newest version there. One that is **Deployed** and whose last can-i-deploy said no also says how many participants it is incompatible with.
+- **Can it be deployed to production?**, with the name of the chosen environment: every participant and the state of its newest version there. One that is **Deployed** and whose last can-i-deploy said no also says how many participants it is incompatible with.
 - **Compatible with whom?**: the participants the chosen one was compared with, and the result of each.
 - **Why?**: the two versions compared, what breaks between them, and a link to the whole [check](#check).
 
